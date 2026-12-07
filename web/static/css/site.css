@@ -55,7 +55,6 @@ h1, h2, h3, .h1, .h2, .logo {
 .ico { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: var(--ink); cursor: pointer; }
 .menu-btn { display: none; }
 
-/* Плашки с эскизами: белый фон эскиза сливается с серым полем */
 /* Плашки с эскизами. Размер плашки задаёт aspect-ratio, а картинка вписывается в неё
    по центру с полями --pad-*, поэтому фото и эскизы любых пропорций выглядят одинаково. */
 .ph { --pad-y: 12%; --pad-x: 12%; display: block; position: relative; overflow: hidden; background: var(--field); }
@@ -112,7 +111,7 @@ h1, h2, h3, .h1, .h2, .logo {
 .cats .ph { aspect-ratio: 4 / 3; --pad-x: 18%; --pad-y: 10%; }
 .cats .lbl { display: block; padding: 10px 12px 22px; font-weight: 600; }
 .cats .lbl small { color: var(--faint); font-weight: 400; margin-left: 4px; }
-.cats a:hover .lbl { text-decoration: underline; }
+.cats a:hover .lbl, .cats a:focus-visible .lbl { text-decoration: underline; }
 
 /* Внутренние страницы */
 .crumbs { font-size: 13px; color: var(--muted); padding-top: 16px; padding-bottom: 16px; }

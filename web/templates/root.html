@@ -8,8 +8,8 @@
 <meta http-equiv="refresh" content="0; url={{ config.DEFAULT_LANG }}/">
 {% if not config.INDEXABLE %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="canonical" href="{{ config.SITE_URL }}/{{ config.DEFAULT_LANG }}/">
-<link rel="stylesheet" href="static/css/fonts.css">
-<link rel="stylesheet" href="static/css/site.css">
+<link rel="stylesheet" href="{{ versioned('static/css/fonts.css') }}">
+<link rel="stylesheet" href="{{ versioned('static/css/site.css') }}">
 </head>
 <body>
 <main class="page-head pad">

@@ -5,6 +5,7 @@
 """
 import argparse
 import datetime
+import hashlib
 import shutil
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
@@ -82,6 +83,10 @@ class Site:
         self.write(path + "index.html", html)
         self.pages.append(path)
 
+    def version(self, path):
+        """Короткий хеш содержимого файла: меняется вместе с файлом и сбрасывает кеш браузера."""
+        return hashlib.sha256((self.out / path).read_bytes()).hexdigest()[:10]
+
     def write(self, rel_path, text):
         target = self.out / rel_path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -91,6 +96,9 @@ class Site:
         if self.out.exists():
             shutil.rmtree(self.out)
         self.copy_assets()
+        # Ссылки на стили и скрипт получают ?v=<хеш>, чтобы после обновления сайта
+        # браузер не показывал старую версию из кеша (GitHub Pages кеширует файлы на 10 минут).
+        self.env.globals["versioned"] = lambda path: f"{path}?v={self.version(path)}"
         for lang in config.LANGS:
             self.render_language(lang)
         self.render_root_files()

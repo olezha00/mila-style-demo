@@ -16,11 +16,11 @@
 {% for code, path in alternates.items() %}
 <link rel="alternate" hreflang="{{ code }}" href="{{ config.SITE_URL }}/{{ path }}">
 {% endfor %}
-<link rel="icon" href="{{ url('static/favicon.svg') }}" type="image/svg+xml">
-<link rel="stylesheet" href="{{ url('static/css/fonts.css') }}">
-<link rel="stylesheet" href="{{ url('static/css/site.css') }}">
-<link rel="stylesheet" href="{{ url('static/css/colors.css') }}">
-<script src="{{ url('static/js/site.js') }}" defer></script>
+<link rel="icon" href="{{ url(versioned('static/favicon.svg')) }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url(versioned('static/css/fonts.css')) }}">
+<link rel="stylesheet" href="{{ url(versioned('static/css/site.css')) }}">
+<link rel="stylesheet" href="{{ url(versioned('static/css/colors.css')) }}">
+<script src="{{ url(versioned('static/js/site.js')) }}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{{ t.ui.skip }}</a>

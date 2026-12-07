@@ -58,7 +58,7 @@ def test_internal_links_resolve(site):
             parsed = urlparse(link)
             if parsed.scheme or link.startswith("#"):
                 continue
-            target = (page.parent / urldefrag(link).url).resolve()
+            target = (page.parent / urldefrag(link).url.split("?")[0]).resolve()
             if target.is_dir():
                 target = target / "index.html"
             if not target.exists():
@@ -102,3 +102,11 @@ def test_unknown_protection_code_fails_build(monkeypatch):
     from translate import Translator
     with pytest.raises(KeyError):
         Translator("ru").protection("НЕИЗВЕСТНЫЙ")
+
+
+def test_assets_are_versioned(site):
+    """Стили и скрипт подключаются с ?v=<хеш>, чтобы после публикации не показывался старый кеш."""
+    html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
+    expected = site.version("static/css/site.css")
+    assert f"static/css/site.css?v={expected}" in html
+    assert "static/js/site.js?v=" in html
