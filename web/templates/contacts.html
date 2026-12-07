@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.contacts_title }}{% endblock %}
+{% block description %}{{ t.ui.legal_name }}. {{ t.ui.address }}. {{ config.CONTACTS.phones[0].display }}.{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.contacts_title, None)]) }}
+<div class="two pad">
+  <div>
+    <h1 class="h1">{{ t.ui.contacts_title }}</h1>
+    <dl class="contacts">
+      <div><dt>{{ t.ui.legal_name_label }}</dt><dd>{{ t.ui.legal_name }}</dd></div>
+      <div><dt>{{ t.ui.address_label }}</dt><dd>{{ t.ui.address }}<br><a href="{{ config.CONTACTS.map_url }}" rel="noopener noreferrer" target="_blank">{{ t.ui.open_map }}</a></dd></div>
+      <div><dt>{{ t.ui.phones_label }}</dt><dd>
+        {% for phone in config.CONTACTS.phones %}<a href="tel:{{ phone.tel }}">{{ phone.display }}</a> — {{ t.ui.phone_roles[loop.index0] }}<br>{% endfor %}
+      </dd></div>
+      <div><dt>{{ t.ui.fax_label }}</dt><dd>{{ config.CONTACTS.fax }} — {{ t.ui.fax_role }}</dd></div>
+      <div><dt>{{ t.ui.email_label }}</dt><dd><a href="mailto:{{ config.CONTACTS.email }}">{{ config.CONTACTS.email }}</a></dd></div>
+      <div><dt>{{ t.ui.unp_label }}</dt><dd>{{ config.CONTACTS.unp }}</dd></div>
+    </dl>
+    <img class="photo" src="{{ url('media/site/slide1.jpg') }}" alt="{{ t.ui.building_alt }}" loading="lazy">
+  </div>
+  <section id="request">
+    <h2 class="h2">{{ t.ui.contacts_form_title }}</h2>
+    {{ m.inquiry_form(t, "contacts-form") }}
+  </section>
+</div>
+{% endblock %}

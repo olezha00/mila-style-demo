@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.about_title }}{% endblock %}
+{% block description %}{{ t.ui.about_text[0] }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.about_title, None)]) }}
+<div class="two pad">
+  <div class="prose">
+    <h1>{{ t.ui.about_title }}</h1>
+    {% for p in t.ui.about_text %}<p>{{ p }}</p>{% endfor %}
+    <p class="quote">{{ t.ui.about_quote }}</p>
+    <p><a class="btn" href="{{ lang_url('catalog/') }}">{{ t.ui.nav_catalog }} {{ m.icon("arrow") }}</a></p>
+  </div>
+  <img class="photo" src="{{ url('media/site/slide1.jpg') }}" alt="{{ t.ui.building_alt }}" loading="eager">
+</div>
+{% endblock %}

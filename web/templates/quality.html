@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.quality_title }}{% endblock %}
+{% block description %}{{ t.ui.quality_text[0] }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.quality_title, None)]) }}
+<div class="page-head pad prose">
+  <h1>{{ t.ui.quality_title }}</h1>
+  {% for p in t.ui.quality_text %}<p>{{ p }}</p>{% endfor %}
+</div>
+<section>
+  <div class="sh pad"><h2>{{ t.ui.certs_title }}</h2></div>
+  <div class="certs pad">
+    {% for file in certificates %}
+    <a href="{{ url('media/site/' ~ file) }}"><img src="{{ url('media/site/' ~ file) }}" alt="{{ t.ui.cert_alt.format(n=loop.index) }}" loading="lazy" decoding="async"></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

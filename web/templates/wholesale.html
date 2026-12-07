@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.ws_title }}{% endblock %}
+{% block description %}{{ t.ui.ws_page_lead }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.ws_title, None)]) }}
+<section class="opt opt-page">
+  <div class="copy">
+    <h1>{{ t.ui.ws_title }}</h1>
+    <p class="lead">{{ t.ui.ws_page_lead }}</p>
+    <ul>{% for title, text in t.ui.ws_items %}<li><b>{{ title }}</b>{{ text }}</li>{% endfor %}</ul>
+  </div>
+  <div class="ph">{{ m.product_image(wholesale_image, t, loading="eager") }}</div>
+</section>
+<div class="two pad">
+  <section>
+    <h2 class="h2">{{ t.ui.ws_how }}</h2>
+    <ol class="steps">{% for step in t.ui.ws_steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  </section>
+  <section id="request">
+    <h2 class="h2">{{ t.ui.ws_form_title }}</h2>
+    {{ m.inquiry_form(t, "wholesale-form", who="wholesale") }}
+  </section>
+</div>
+{% endblock %}

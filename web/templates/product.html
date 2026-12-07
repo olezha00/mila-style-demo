@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.name(product) }}{% if product.number %}, {{ t.title(product) }}{% endif %}{% endblock %}
+{% block description %}{{ t.title(product) }}. {% for s in product.specs[:1] %}{{ t.spec_label(s.key) }}: {{ t.spec_value(s.value) }}. {% endfor %}{{ t.ui.color_note }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.nav_catalog, 'catalog/'), (t.category(category), category.path), (t.name(product), None)]) }}
+<div class="pd">
+  <div class="ph pd-image">{{ m.product_image(product, t, loading="eager") }}</div>
+  <div class="buy">
+    <h1>{{ t.name(product) }}</h1>
+    {% if product.number %}<p class="t">{{ t.title(product) }}</p>{% endif %}
+    <p class="price">{{ t.ui.price }}</p>
+
+    {% if product.colors %}
+    <div>
+      <p class="label" id="colors-label">{{ t.ui.fabric_color }}</p>
+      <ul class="swl" aria-labelledby="colors-label">
+        {% for c in product.colors %}
+        <li><button type="button" class="sw" data-color="{{ c }}" aria-pressed="false" aria-label="{{ t.ui.color_option.format(n=loop.index, total=loop.length) }}"><span class="{{ color_class(c) }}"></span></button></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <p class="note">{{ t.ui.color_note }}</p>
+
+    <div class="actions">
+      <a class="btn" href="#request" data-open-form="retail">{{ t.ui.ask_price }} {{ m.icon("arrow") }}</a>
+      <a class="btn o" href="#request" data-open-form="wholesale">{{ t.ui.wholesale_order }}</a>
+    </div>
+
+    <div class="acc">
+      <details open>
+        <summary>{{ t.ui.materials }}</summary>
+        <dl>
+          {% for s in product.specs %}<div><dt>{{ t.spec_label(s.key) }}</dt><dd>{{ t.spec_value(s.value) }}</dd></div>{% endfor %}
+          {% if product.regulations %}<div><dt>{{ t.spec_label("regulations") }}</dt><dd>{% for r in product.regulations %}{{ t.regulation(r) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+        </dl>
+      </details>
+      {% if product.protection %}
+      <details>
+        <summary>{{ t.ui.protection }}</summary>
+        <ul class="pl">{% for code in product.protection %}<li><b>{{ code }}</b>{% if t.protection(code) %} {{ t.protection(code) }}{% endif %}</li>{% endfor %}</ul>
+      </details>
+      {% endif %}
+      <details>
+        <summary>{{ t.ui.branding }}</summary>
+        <p>{% if product.logo_note %}{{ t.ui.logo_option }} {% endif %}{{ t.ui.branding_text }}</p>
+      </details>
+      <details id="request">
+        <summary>{{ t.ui.leave_request }}</summary>
+        {{ m.inquiry_form(t, "product-form", model=t.name(product) ~ " — " ~ t.title(product) if product.number else t.name(product)) }}
+      </details>
+    </div>
+  </div>
+</div>
+{% if similar %}
+<section>
+  <div class="sh pad"><h2>{{ t.ui.similar }}</h2><a href="{{ lang_url(category.path) }}">{{ t.ui.all_in_category }}</a></div>
+  <div class="grid">{% for p in similar %}{{ m.item(p, t, lang_url) }}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

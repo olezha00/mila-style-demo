@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.ui.site_name }}</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="refresh" content="0; url={{ config.DEFAULT_LANG }}/">
+{% if not config.INDEXABLE %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="canonical" href="{{ config.SITE_URL }}/{{ config.DEFAULT_LANG }}/">
+<link rel="stylesheet" href="static/css/fonts.css">
+<link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+<main class="page-head pad">
+  <h1>{{ t.ui.site_name }}</h1>
+  <p>{% for code in config.LANGS %}<a href="{{ code }}/" hreflang="{{ code }}">{{ config.LANG_LABELS[code] }}</a> {% endfor %}</p>
+</main>
+</body>
+</html>

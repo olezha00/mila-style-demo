@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.nav_catalog }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.nav_catalog, None)]) }}
+<div class="page-head pad">
+  <h1>{{ t.ui.nav_catalog }}</h1>
+  <p>{{ t.ui.catalog_lead }}</p>
+</div>
+{% include "category_tiles.html" %}
+{% endblock %}
