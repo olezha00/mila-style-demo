@@ -95,3 +95,10 @@ def test_demo_is_not_indexed(site):
     if config.INDEXABLE:
         pytest.skip("индексация включена")
     assert (site.out / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n"
+
+
+def test_unknown_protection_code_fails_build(monkeypatch):
+    """Код защиты без записи в словаре не должен молча превращаться в пустую строку."""
+    from translate import Translator
+    with pytest.raises(KeyError):
+        Translator("ru").protection("НЕИЗВЕСТНЫЙ")

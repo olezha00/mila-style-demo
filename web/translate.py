@@ -66,7 +66,8 @@ class Translator:
         return value
 
     def protection(self, code):
-        return TERMS["protection"].get(code, {}).get(self.lang, "")
+        """Расшифровка кода защиты. Неизвестный код роняет сборку (KeyError), null — расшифровки нет."""
+        return TERMS["protection"][code][self.lang] or ""
 
     def regulation(self, reg):
         return reg.replace("ТР ТС", "TR CU") if self.lang == "en" else reg

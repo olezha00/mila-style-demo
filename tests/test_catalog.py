@@ -67,3 +67,30 @@ def test_ui_languages_have_same_keys():
 ])
 def test_plural(lang, n, form):
     assert plural_index(lang, n) == form
+
+
+def test_every_protection_code_has_entry(categories):
+    """Неизвестный код ронял бы сборку: у каждого кода должна быть запись на трёх языках (null — без расшифровки)."""
+    codes = {code for c in categories for p in c.products for code in p.protection}
+    for code in codes:
+        assert set(TERMS["protection"][code]) == {"ru", "be", "en"}, code
+
+
+def test_every_word_in_specs_has_term(categories):
+    """После замены всех терминов в составе не остаётся русских слов, значит перевод на be и en полный."""
+    terms = sorted(TERMS["terms"], key=len, reverse=True)
+    for product in (p for c in categories for p in c.products):
+        for spec in product.specs:
+            rest = spec.value
+            for term in terms:
+                rest = re.sub(rf"(?<!\w){re.escape(term)}(?!\w)", "", rest)
+            assert not CYRILLIC.search(rest), (product.slug, spec.value, rest)
+
+
+def test_dictionaries_are_complete():
+    for section in ("categories", "spec_labels", "protection"):
+        for key, langs in TERMS[section].items():
+            assert set(langs) == {"ru", "be", "en"}, (section, key)
+    for section in ("titles", "terms"):
+        for key, langs in TERMS[section].items():
+            assert {"be", "en"} <= set(langs), (section, key)

@@ -7,6 +7,7 @@ import argparse
 import datetime
 import shutil
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
@@ -32,7 +33,7 @@ def color_class(color):
 class Site:
     def __init__(self, out):
         self.out = Path(out)
-        self.categories, _ = catalog.load(CONTENT)
+        self.categories, self.content_pages = catalog.load(CONTENT)
         self.by_key = {(c.slug, p.slug): p for c in self.categories for p in c.products}
         self.by_slug = {c.slug: c for c in self.categories}
         self.env = Environment(
@@ -60,8 +61,8 @@ class Site:
         return sorted(p.name for p in (CONTENT / "images" / "site").glob("0[0-9][0-9].jpg"))
 
     def partner_logos(self):
-        _, pages = catalog.load(CONTENT)
-        return [Path(img["file"]).name for img in pages["partners"]["images"] if "logo.png" not in img["file"]]
+        images = self.content_pages["partners"]["images"]
+        return [Path(img["file"]).name for img in images if "logo.png" not in img["file"]]
 
     # --- вывод ---------------------------------------------------------------
 
@@ -128,7 +129,7 @@ class Site:
         self.write(".nojekyll", "")
         if config.INDEXABLE:
             self.write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {config.SITE_URL}/sitemap.xml\n")
-            urls = "".join(f"<url><loc>{config.SITE_URL}/{p}</loc></url>" for p in self.pages)
+            urls = "".join(f"<url><loc>{xml_escape(config.SITE_URL + '/' + p)}</loc></url>" for p in self.pages)
             self.write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>'
                        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
         else:

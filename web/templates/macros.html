@@ -66,7 +66,7 @@
   </div>
   <label>{{ t.ui.form_qty }}<input name="qty" type="number" min="1" max="100000" value="1" inputmode="numeric"></label>
   <label>{{ t.ui.form_msg }}<textarea name="message" rows="4" maxlength="2000" placeholder="{{ t.ui.form_msg_placeholder }}"></textarea></label>
-  {% if endpoint %}<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>{% endif %}
+  {% if endpoint %}<label class="hp" aria-hidden="true">Website<input name="_gotcha" tabindex="-1" autocomplete="off"></label>{# имя ловушки для ботов, которое понимает Formspree #}{% endif %}
   <p class="form-error" role="alert" hidden></p>
   <button type="submit">{{ t.ui.form_submit }}</button>
   {% if not endpoint %}<p class="form-hint">{{ t.ui.form_hint_mail.format(email=config.CONTACTS.email) }}</p>{% endif %}
