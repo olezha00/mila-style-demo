@@ -56,12 +56,19 @@ h1, h2, h3, .h1, .h2, .logo {
 .menu-btn { display: none; }
 
 /* Плашки с эскизами: белый фон эскиза сливается с серым полем */
-.ph { background: var(--field); display: grid; place-items: center; }
-.ph img { mix-blend-mode: multiply; max-height: 100%; object-fit: contain; }
+/* Плашки с эскизами. Размер плашки задаёт aspect-ratio, а картинка вписывается в неё
+   по центру с полями --pad-*, поэтому фото и эскизы любых пропорций выглядят одинаково. */
+.ph { --pad-y: 12%; --pad-x: 12%; display: block; position: relative; overflow: hidden; background: var(--field); }
+.ph img {
+  position: absolute; top: var(--pad-y); left: var(--pad-x);
+  width: calc(100% - 2 * var(--pad-x)); height: calc(100% - 2 * var(--pad-y));
+  object-fit: contain; mix-blend-mode: multiply;
+}
 
 /* Главная: две панели */
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.panel { position: relative; aspect-ratio: 1 / 1.05; padding: 10% 12% 26%; }
+.panel { aspect-ratio: 1 / 1.05; }
+.panel img { top: 8%; height: 58%; }
 .panel .txt { position: absolute; left: max(3vw, 20px); right: 16px; bottom: max(3vw, 20px); display: grid; gap: 14px; justify-items: start; }
 .panel h2 { font-size: clamp(34px, 4.4vw, 64px); }
 .panel p { margin: 0; font-size: 15px; max-width: 36ch; }
@@ -80,7 +87,7 @@ h1, h2, h3, .h1, .h2, .logo {
 /* Сетка товаров */
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .item { display: block; text-decoration: none; }
-.item .ph { aspect-ratio: 3 / 4; padding: 14%; }
+.item .ph { aspect-ratio: 3 / 4; }
 .item .info { display: block; padding: 10px 12px 22px; }
 .item b { display: block; font-weight: 600; }
 .item .info > span { color: var(--muted); }
@@ -96,16 +103,16 @@ h1, h2, h3, .h1, .h2, .logo {
 .opt ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
 .opt li { border-top: 1px solid #444; padding-top: 12px; color: #cfcfcf; }
 .opt li b { display: block; color: #fff; }
-.opt .ph { padding: 12%; }
+.opt .ph { min-height: 360px; }
 .opt-page { margin-top: 0; }
 
 /* Плитки категорий */
 .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 .cats a { position: relative; display: block; text-decoration: none; }
-.cats .ph { aspect-ratio: 4 / 3; padding: 8% 20% 16%; }
-.cats .lbl { position: absolute; left: 16px; bottom: 16px; right: 16px; justify-self: start; width: fit-content; background: #fff; padding: 8px 12px; font-weight: 600; }
+.cats .ph { aspect-ratio: 4 / 3; --pad-x: 18%; --pad-y: 10%; }
+.cats .lbl { display: block; padding: 10px 12px 22px; font-weight: 600; }
 .cats .lbl small { color: var(--faint); font-weight: 400; margin-left: 4px; }
-.cats a:hover .lbl { background: var(--ink); color: #fff; }
+.cats a:hover .lbl { text-decoration: underline; }
 
 /* Внутренние страницы */
 .crumbs { font-size: 13px; color: var(--muted); padding-top: 16px; padding-bottom: 16px; }
@@ -140,7 +147,7 @@ h1, h2, h3, .h1, .h2, .logo {
 
 /* Карточка товара */
 .pd { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4px 48px; align-items: start; }
-.pd-image { aspect-ratio: 1; padding: 10%; }
+.pd-image { aspect-ratio: 1; --pad-x: 10%; --pad-y: 10%; }
 .buy { position: sticky; top: 80px; padding: 8px max(3vw, 16px) 40px 0; display: grid; gap: 18px; }
 .buy h1 { font-size: clamp(40px, 4vw, 60px); }
 .buy .t { font-size: 16px; margin: -8px 0 0; }
@@ -222,10 +229,10 @@ dd { margin: 0; }
 }
 
 @media (max-width: 600px) {
-  .panel { aspect-ratio: auto; display: flex; flex-direction: column; align-items: stretch; padding: 32px 16px 28px; }
-  .panel img { max-height: 280px; margin: 0 auto; }
-  .panel .txt { position: static; margin-top: 24px; }
-  .opt ul, .cats, .fcols { grid-template-columns: 1fr; }
+  .panel { aspect-ratio: auto; padding: 300px 16px 28px; }
+  .panel img { top: 24px; left: 16px; width: calc(100% - 32px); height: 256px; }
+  .panel .txt { position: static; }
+  .opt ul, .fcols { grid-template-columns: 1fr; }
   .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   dl div, .contacts div { grid-template-columns: 1fr; gap: 0; }
   .inquiry .pair { grid-template-columns: 1fr; }
