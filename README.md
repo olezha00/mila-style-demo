@@ -31,7 +31,7 @@ python -m http.server -d _site 8000   # открыть http://localhost:8000/ru/
 ## Публикация на GitHub Pages
 
 Workflow `.github/workflows/pages.yml` на каждый pull request запускает тесты и пробную сборку,
-а после merge в `main` публикует сайт. Один раз нужно включить Pages:
+а после merge в `master` публикует сайт. Один раз нужно включить Pages:
 **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 Необязательные переменные (**Settings → Secrets and variables → Actions → Variables**):

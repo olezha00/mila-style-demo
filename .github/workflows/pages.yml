@@ -1,10 +1,10 @@
 # Проверка и публикация сайта на GitHub Pages.
-# Pull request: тесты и пробная сборка. Push в main: тесты, сборка и публикация.
+# Pull request: тесты и пробная сборка. Push в master: тесты, сборка и публикация.
 name: Сайт
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
