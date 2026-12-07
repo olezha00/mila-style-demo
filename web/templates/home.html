@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.tagline }}{% endblock %}
+{% block content %}
+<h1 class="vh">{{ t.ui.site_name }}: {{ t.ui.tagline }}</h1>
+<div class="hero">
+  {% for product in hero %}
+  {% set n = loop.index %}
+  <section class="ph panel">
+    {{ m.product_image(product, t, loading="eager") }}
+    <div class="txt">
+      <h2>{{ t.ui["hero%d_title" % n] }}</h2>
+      <p>{{ t.ui["hero%d_text" % n] }}</p>
+      <a class="btn" href="{{ lang_url('catalog/' ~ product.category_slug ~ '/') }}">{{ t.ui.view }} {{ m.icon("arrow") }}</a>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<nav class="chips pad" aria-label="{{ t.ui.categories }}">
+  <a href="{{ lang_url('catalog/') }}" class="on">{{ t.ui.full_catalog }}</a>
+  {% for c in categories %}<a href="{{ lang_url(c.path) }}">{{ t.category(c) }}</a>{% endfor %}
+</nav>
+
+<section>
+  <div class="sh pad"><h2>{{ t.ui.featured }}</h2><a href="{{ lang_url('catalog/') }}">{{ t.ui.full_catalog }}</a></div>
+  <div class="grid">{% for p in featured %}{{ m.item(p, t, lang_url) }}{% endfor %}</div>
+</section>
+
+<section class="opt">
+  <div class="copy">
+    <h2>{{ t.ui.ws_title }}</h2>
+    <ul>{% for title, text in t.ui.ws_items %}<li><b>{{ title }}</b>{{ text }}</li>{% endfor %}</ul>
+    <div><a class="btn w" href="{{ lang_url('wholesale/') }}#request">{{ t.ui.request_quote }} {{ m.icon("arrow") }}</a></div>
+  </div>
+  <div class="ph">{{ m.product_image(wholesale_image, t) }}</div>
+</section>
+
+<section>
+  <div class="sh pad"><h2>{{ t.ui.categories }}</h2><a href="{{ lang_url('catalog/') }}">{{ t.ui.all_categories }}</a></div>
+  {% include "category_tiles.html" %}
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+"""Сборка сайта целиком: число страниц, ссылки, экранирование, политика безопасности."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urldefrag, urlparse
+
+import pytest
+
+import config
+from build import Site, relative
+
+
+class LinkCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links, self.scripts, self.inline_styles = [], [], 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        for name in ("href", "src"):
+            if attrs.get(name):
+                self.links.append(attrs[name])
+        if tag == "script":
+            self.scripts.append(attrs.get("src"))
+        if "style" in attrs:
+            self.inline_styles += 1
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    site = Site(tmp_path_factory.mktemp("site") / "out")
+    site.build()
+    return site
+
+
+def html_files(site):
+    return sorted(site.out.rglob("*.html"))
+
+
+def test_relative():
+    assert relative("ru/", "static/a.css") == "../static/a.css"
+    assert relative("ru/catalog/x/", "ru/") == "../../../ru/"
+    assert relative("", "") == "./"
+
+
+def test_page_count(site):
+    per_lang = 1 + 1 + 15 + 176 + 5  # главная, каталог, категории, товары, страницы
+    assert len(site.pages) == per_lang * len(config.LANGS)
+
+
+def test_internal_links_resolve(site):
+    missing = []
+    for page in html_files(site):
+        if page.name == "404.html":
+            continue  # ссылки от корня домена, проверяются на опубликованном сайте
+        collector = LinkCollector()
+        collector.feed(page.read_text(encoding="utf-8"))
+        for link in collector.links:
+            parsed = urlparse(link)
+            if parsed.scheme or link.startswith("#"):
+                continue
+            target = (page.parent / urldefrag(link).url).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.exists():
+                missing.append(f"{page.relative_to(site.out)} → {link}")
+    assert not missing, missing[:10]
+
+
+def test_no_inline_scripts_or_styles(site):
+    """CSP запрещает встроенные скрипты и стили, поэтому их не должно быть в разметке."""
+    for page in html_files(site):
+        collector = LinkCollector()
+        collector.feed(page.read_text(encoding="utf-8"))
+        assert all(src for src in collector.scripts), page
+        assert collector.inline_styles == 0, page
+
+
+def test_csp_present(site):
+    for page in html_files(site):
+        assert "Content-Security-Policy" in page.read_text(encoding="utf-8"), page
+
+
+def test_catalog_text_is_escaped(tmp_path, monkeypatch):
+    """Текст из каталога не может стать разметкой: шаблоны экранируют всё автоматически."""
+    import translate
+    monkeypatch.setitem(translate.UI["ru"], "promo", '<script>alert(1)</script>')
+    site = Site(tmp_path / "out")
+    site.build()
+    html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
+    assert "<script>alert(1)" not in html
+    assert "&lt;script&gt;alert(1)" in html
+
+
+def test_demo_is_not_indexed(site):
+    if config.INDEXABLE:
+        pytest.skip("индексация включена")
+    assert (site.out / "robots.txt").read_text() == "User-agent: *\nDisallow: /\n"

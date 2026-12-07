@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.category(category) }}{% endblock %}
+{% block description %}{{ t.category(category) }}: {{ t.models(category.products | length) }}. {{ t.ui.catalog_lead }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.nav_catalog, 'catalog/'), (t.category(category), None)]) }}
+<div class="page-head pad">
+  <h1>{{ t.category(category) }}</h1>
+  <p>{{ t.models(category.products | length) }}</p>
+</div>
+<nav class="chips pad" aria-label="{{ t.ui.categories }}">
+  <a href="{{ lang_url('catalog/') }}">{{ t.ui.all_categories }}</a>
+  {% for c in categories %}<a href="{{ lang_url(c.path) }}"{% if c.slug == category.slug %} class="on" aria-current="page"{% endif %}>{{ t.category(c) }}</a>{% endfor %}
+</nav>
+<div class="grid">{% for p in category.products %}{{ m.item(p, t, lang_url) }}{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% macro icon(name) -%}
+{% if name == "menu" -%}
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+{%- elif name == "arrow" -%}
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+{%- endif %}
+{%- endmacro %}
+
+{% macro lang_switch(t, alternates, url, current) -%}
+<nav class="lang" aria-label="{{ t.ui.lang_label }}">
+{% for code, path in alternates.items() %}
+<a href="{{ url(path) }}" hreflang="{{ code }}" lang="{{ code }}"{% if code == current %} aria-current="true"{% endif %}>{{ config.LANG_LABELS[code] }}</a>
+{% endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro product_image(product, t, loading="lazy") -%}
+<img src="{{ url('media/' ~ product.image.removeprefix('images/')) }}" alt="{% if product.number %}{{ t.name(product) }}, {% endif %}{{ t.title(product) }}" loading="{{ loading }}" decoding="async">
+{%- endmacro %}
+
+{% macro color_dots(product, t) -%}
+{% if product.colors %}
+<span class="dots" aria-label="{{ t.ui.colors_label.format(n=product.colors | length) }}">
+{% for c in product.colors[:5] %}<i class="{{ color_class(c) }}"></i>{% endfor %}
+{% if product.colors | length > 5 %}<small>+{{ product.colors | length - 5 }}</small>{% endif %}
+</span>
+{% endif %}
+{%- endmacro %}
+
+{% macro item(product, t, lang_url) -%}
+<a class="item" href="{{ lang_url(product.path) }}">
+  <span class="ph">{{ product_image(product, t) }}</span>
+  <span class="info"><b>{{ t.name(product) }}</b><span>{{ t.title(product) }}</span>{{ color_dots(product, t) }}</span>
+</a>
+{%- endmacro %}
+
+{% macro crumbs(t, lang_url, trail) -%}
+<nav class="crumbs pad" aria-label="{{ t.ui.breadcrumbs }}">
+<a href="{{ lang_url('') }}">{{ t.ui.nav_home }}</a>
+{% for label, target in trail %} / {% if target %}<a href="{{ lang_url(target) }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}{% endfor %}
+</nav>
+{%- endmacro %}
+
+{#
+  Форма заявки. Без настроенного обработчика (config.FORM_ENDPOINT) заявка уходит письмом:
+  site.js собирает текст и открывает почтовую программу, а без JS браузер сам отправит форму на mailto.
+#}
+{% macro inquiry_form(t, form_id, model="", who="retail") -%}
+{% set endpoint = config.FORM_ENDPOINT %}
+<form class="inquiry" id="{{ form_id }}" method="post"
+  {% if endpoint %}action="{{ endpoint }}"{% else %}action="mailto:{{ config.CONTACTS.email }}" enctype="text/plain" data-mailto="{{ config.CONTACTS.email }}" data-subject="{{ t.ui.mail_subject }}"{% endif %}
+  data-need-contact="{{ t.ui.form_need_contact }}">
+  <fieldset class="who">
+    <legend>{{ t.ui.form_who }}</legend>
+    <label><input type="radio" name="who" value="{{ t.ui.form_retail }}"{% if who == "retail" %} checked{% endif %}> {{ t.ui.form_retail }}</label>
+    <label><input type="radio" name="who" value="{{ t.ui.form_wholesale }}"{% if who == "wholesale" %} checked{% endif %}> {{ t.ui.form_wholesale }}</label>
+  </fieldset>
+  {% if model %}
+  <label>{{ t.ui.form_model }}<input name="model" value="{{ model }}" readonly maxlength="120"></label>
+  <input type="hidden" name="color" value="" data-label="{{ t.ui.fabric_color }}">
+  {% endif %}
+  <label>{{ t.ui.form_name }}<input name="name" autocomplete="organization" required maxlength="120"></label>
+  <div class="pair">
+    <label>{{ t.ui.form_phone }}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" pattern="[0-9+()\- ]{7,30}"></label>
+    <label>{{ t.ui.form_email }}<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+  </div>
+  <label>{{ t.ui.form_qty }}<input name="qty" type="number" min="1" max="100000" value="1" inputmode="numeric"></label>
+  <label>{{ t.ui.form_msg }}<textarea name="message" rows="4" maxlength="2000" placeholder="{{ t.ui.form_msg_placeholder }}"></textarea></label>
+  {% if endpoint %}<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>{% endif %}
+  <p class="form-error" role="alert" hidden></p>
+  <button type="submit">{{ t.ui.form_submit }}</button>
+  {% if not endpoint %}<p class="form-hint">{{ t.ui.form_hint_mail.format(email=config.CONTACTS.email) }}</p>{% endif %}
+</form>
+{%- endmacro %}

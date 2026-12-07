@@ -1,0 +1,25 @@
+{# GitHub Pages отдаёт эту страницу по любому адресу, поэтому ссылки здесь от корня сайта (base). #}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — {{ t.ui.site_name }}</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ base }}static/css/fonts.css">
+<link rel="stylesheet" href="{{ base }}static/css/site.css">
+</head>
+<body>
+<main class="page-head pad not-found">
+  <p class="big">404</p>
+  <h1>{{ t.ui.not_found_title }}</h1>
+  <p>{{ t.ui.not_found_text }}</p>
+  <p class="actions-row">
+    <a class="btn" href="{{ base }}ru/">{{ t.ui.nav_home }}</a>
+    <a class="btn o" href="{{ base }}ru/catalog/">{{ t.ui.nav_catalog }}</a>
+  </p>
+  <p lang="en">Page not found. <a href="{{ base }}en/">Home</a> · <a href="{{ base }}be/" lang="be">Галоўная</a></p>
+</main>
+</body>
+</html>

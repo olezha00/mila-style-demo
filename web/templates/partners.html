@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.partners_title }}{% endblock %}
+{% block description %}{{ t.ui.partners_title }}. {{ t.ui.partners_text }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.partners_title, None)]) }}
+<div class="page-head pad">
+  <h1>{{ t.ui.partners_title }}</h1>
+  <p>{{ t.ui.partners_text }}</p>
+</div>
+<ul class="logos">
+  {% for file in logos %}<li><img src="{{ url('media/site/' ~ file) }}" alt="{{ t.ui.partner_alt }}" loading="lazy" decoding="async"></li>{% endfor %}
+</ul>
+{% endblock %}
