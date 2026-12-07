@@ -74,8 +74,13 @@ h1, h2, h3, .h1, .h2, .logo {
 
 /* Категории-чипсы */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 24px; padding-bottom: 24px; scrollbar-width: none; }
-.chips a { flex: none; text-decoration: none; border: 1px solid #d0d0d0; padding: 10px 16px; font-weight: 500; white-space: nowrap; }
-.chips a:hover { border-color: var(--ink); }
+.chips a {
+  flex: none; text-decoration: none; border: 1px solid #d0d0d0; padding: 10px 16px; font-weight: 500; white-space: nowrap;
+  /* Чёрная заливка «выезжает» слева при наведении: анимируется ширина фона. */
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0 100%;
+  transition: background-size .3s ease, color .3s ease, border-color .3s ease;
+}
+.chips a:hover, .chips a:focus-visible { background-size: 100% 100%; color: #fff; border-color: var(--ink); }
 .chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 /* Заголовок секции */
@@ -239,4 +244,5 @@ dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
+  .chips a { transition: none; }
 }
