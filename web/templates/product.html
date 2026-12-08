@@ -17,6 +17,13 @@
     <div class="gallery" data-color="{{ color }}"{% if not loop.first %} hidden{% endif %}>
       <div class="ph pd-image full-photo">
         <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+        {% if photos | length > 1 %}
+        {# Листание фото. Кнопки скрыты, пока site.js их не включит: без JS они бы не работали.
+           При одном фото их нет вовсе. #}
+        <button type="button" class="gnav" data-step="-1" aria-label="{{ t.ui.photo_prev }}" hidden>{{ m.icon("prev") }}</button>
+        <button type="button" class="gnav" data-step="1" aria-label="{{ t.ui.photo_next }}" hidden>{{ m.icon("next") }}</button>
+        <p class="vh" aria-live="polite"></p>
+        {% endif %}
       </div>
       <ul class="thumbs">
         {% for photo in photos %}
