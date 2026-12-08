@@ -21,6 +21,9 @@
 <img src="{{ url('media/' ~ (file or product.image.removeprefix('images/'))) }}" alt="{% if product.number %}{{ t.name(product) }}, {% endif %}{{ t.title(product) }}" loading="{{ loading }}" decoding="async">
 {%- endmacro %}
 
+{# Доп. класс рамки, если картинка — фото товара, а не схема #}
+{% macro photo_class(file) %}{% if file.startswith('photos/') %} full-photo{% endif %}{% endmacro %}
+
 {% macro color_dots(product, t) -%}
 {% if product.colors %}
 <span class="dots" aria-label="{{ t.ui.colors_label.format(n=product.colors | length) }}">
@@ -33,7 +36,7 @@
 {% macro item(product, t, lang_url) -%}
 <a class="item" href="{{ lang_url(product.path) }}">
   {% set file = cover(product) %}
-  <span class="ph{% if file.startswith('photos/') %} full-photo{% endif %}">{{ product_image(product, t, file=file) }}</span>
+  <span class="ph{{ photo_class(file) }}">{{ product_image(product, t, file=file) }}</span>
   <span class="info"><b>{{ t.name(product) }}</b><span>{{ t.title(product) }}</span>{{ color_dots(product, t) }}</span>
 </a>
 {%- endmacro %}

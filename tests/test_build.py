@@ -163,3 +163,12 @@ def test_gallery_script_uses_full_photo_class(site):
     script = (site.out / "static" / "js" / "site.js").read_text(encoding="utf-8")
     assert 'classList.toggle("full-photo"' in script
     assert 'toggle("photo"' not in script
+
+
+def test_home_blocks_show_first_photo(site):
+    """На главной панель и плитка «Куртки утеплённые» показывают первое фото модели 1396."""
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    first_photo = site.cover(product)
+    html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
+    assert '<section class="ph panel full-photo">' in html
+    assert html.count(first_photo) >= 2  # панель первого экрана и плитка категории
