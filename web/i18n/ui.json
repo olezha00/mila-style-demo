@@ -91,6 +91,10 @@
     ],
     "about_quote": "Мы ценим каждого клиента.",
     "building_alt": "Здание предприятия «Мила-Стиль» в Солигорске",
+    "intro_label": "О предприятии",
+    "intro_title": "Швейное производство в Солигорске",
+    "intro_text": "Более 20 лет шьём спецодежду, одежду для персонала, постельное и столовое бельё. Разрабатываем модели под задачи заказчика и наносим логотипы вышивкой и печатью.",
+    "intro_more": "Подробнее о компании",
     "quality_title": "Качество",
     "quality_text": [
       "Качество выпускаемой продукции подтверждено необходимыми сертификатами и декларациями.",
@@ -210,6 +214,10 @@
     ],
     "about_quote": "Мы цэнім кожнага кліента.",
     "building_alt": "Будынак прадпрыемства «Міла-Стыль» у Салігорску",
+    "intro_label": "Пра прадпрыемства",
+    "intro_title": "Швейная вытворчасць у Салігорску",
+    "intro_text": "Больш за 20 гадоў шыем спецадзенне, адзенне для персаналу, пасцельную і сталовую бялізну. Распрацоўваем мадэлі пад задачы заказчыка і наносім лагатыпы вышыўкай і друкам.",
+    "intro_more": "Больш пра кампанію",
     "quality_title": "Якасць",
     "quality_text": [
       "Якасць прадукцыі пацверджана неабходнымі сертыфікатамі і дэкларацыямі.",
@@ -329,6 +337,10 @@
     ],
     "about_quote": "We value every client.",
     "building_alt": "Mila-Style building in Soligorsk",
+    "intro_label": "About the company",
+    "intro_title": "Garment factory in Soligorsk",
+    "intro_text": "For more than 20 years we have been making workwear, staff uniforms, bed and table linen. We develop models for each client’s needs and apply logos by embroidery and printing.",
+    "intro_more": "More about the company",
     "quality_title": "Quality",
     "quality_text": [
       "The quality of our products is confirmed by the required certificates and declarations.",

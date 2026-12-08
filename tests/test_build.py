@@ -188,3 +188,12 @@ def test_home_blocks_show_first_photo(site):
     html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
     assert '<section class="ph panel full-photo">' in html
     assert html.count(first_photo) >= 2  # панель первого экрана и плитка категории
+
+
+@pytest.mark.parametrize("lang", config.LANGS)
+def test_home_starts_with_about_section(site, lang):
+    """Блок о предприятии идёт первым на главной, перед панелями с товарами."""
+    html = (site.out / lang / "index.html").read_text(encoding="utf-8")
+    assert 0 < html.index('class="intro"') < html.index('class="hero"')
+    assert "static/img/building-1200.jpg" in html
+    assert (site.out / "static/img/building-720.jpg").exists()
