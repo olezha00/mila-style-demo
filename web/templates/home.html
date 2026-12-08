@@ -31,7 +31,7 @@
   <div class="copy">
     <h2>{{ t.ui.ws_title }}</h2>
     <ul>{% for title, text in t.ui.ws_items %}<li><b>{{ title }}</b>{{ text }}</li>{% endfor %}</ul>
-    <div><a class="btn w" href="{{ lang_url('wholesale/') }}#request">{{ t.ui.request_quote }} {{ m.icon("arrow") }}</a></div>
+    <div><a class="btn" href="{{ lang_url('wholesale/') }}#request">{{ t.ui.request_quote }} {{ m.icon("arrow") }}</a></div>
   </div>
   <div class="ph">{{ m.product_image(wholesale_image, t) }}</div>
 </section>

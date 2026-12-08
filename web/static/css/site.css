@@ -1,4 +1,4 @@
-/* Мила-Стиль. Дизайн «Ритейл»: белый, чёрный, жирный узкий гротеск, сетка товаров от края до края.
+/* Мила-Стиль. Дизайн «Ритейл»: белый, чёрный и синие детали, жирный узкий гротеск, сетка товаров от края до края.
    Цвета образцов тканей лежат в colors.css (создаётся при сборке). */
 
 :root {
@@ -7,6 +7,9 @@
   --faint: #767676;
   --line: #e5e5e5;
   --field: #f2f2f2;
+  /* Акцент: только тени кнопок, линии выбора и рамки фокуса, без больших синих заливок. */
+  --accent: #3366ff;
+  --accent-on-dark: #7f9dff;
   --head: "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -16,7 +19,7 @@ html { scroll-padding-top: 80px; }
 body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.55 var(--body); overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pad { padding-left: max(3vw, 16px); padding-right: max(3vw, 16px); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 20; background: var(--ink); color: #fff; padding: 10px 14px; }
@@ -27,29 +30,30 @@ h1, h2, h3, .h1, .h2, .logo {
   letter-spacing: -.01em; line-height: .95; margin: 0;
 }
 
-/* Кнопки */
+/* Кнопки: белые в чёрной рамке с синей тенью. При наведении кнопка «вдавливается» в тень. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px;
-  background: var(--ink); color: #fff; text-decoration: none; border: 0; cursor: pointer;
+  background: #fff; color: var(--ink); text-decoration: none; border: 0; cursor: pointer;
   font: 600 14px var(--body); text-transform: uppercase; letter-spacing: .02em;
+  box-shadow: inset 0 0 0 2px var(--ink), 5px 5px 0 var(--accent);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.btn.w { background: #fff; color: var(--ink); }
-.btn.o { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn.o { box-shadow: inset 0 0 0 1px var(--ink); }
 
 /* Шапка */
 .promo { background: var(--ink); color: #fff; text-align: center; font-size: 13px; padding: 10px 16px; }
-.promo a { color: #fff; font-weight: 600; }
+.promo a { color: var(--accent-on-dark); font-weight: 600; }
 .site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
 .hd { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; height: 64px; }
 .logo { font-size: 24px; text-decoration: none; letter-spacing: -.02em; }
 .main-nav { display: flex; justify-content: center; gap: 24px; font-weight: 600; font-size: 14px; }
 .main-nav > a { text-decoration: none; padding: 20px 0; border-bottom: 2px solid transparent; }
-.main-nav > a[aria-current] { border-color: var(--ink); }
+.main-nav > a[aria-current] { border-color: var(--accent); }
 .main-nav .lang { display: none; }
 .tools { display: flex; align-items: center; gap: 12px; }
 .lang { display: flex; gap: 4px; font-size: 13px; }
 .lang a { text-decoration: none; color: var(--faint); padding: 8px 4px; }
-.lang a[aria-current] { color: var(--ink); font-weight: 600; }
+.lang a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
 .ico { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; color: var(--ink); cursor: pointer; }
 .menu-btn { display: none; }
 
@@ -74,12 +78,12 @@ h1, h2, h3, .h1, .h2, .logo {
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 24px; padding-bottom: 24px; scrollbar-width: none; }
 .chips a {
   flex: none; text-decoration: none; border: 1px solid #d0d0d0; padding: 10px 16px; font-weight: 500; white-space: nowrap;
-  /* Чёрная заливка «выезжает» слева при наведении: анимируется ширина фона. */
-  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0 100%;
-  transition: background-size .3s ease, color .3s ease, border-color .3s ease;
+  /* Светлая заливка «выезжает» слева при наведении (анимируется ширина фона), снизу — синяя линия. */
+  background: linear-gradient(var(--field), var(--field)) no-repeat left / 0 100%;
+  transition: background-size .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
-.chips a:focus-visible { background-size: 100% 100%; color: #fff; border-color: var(--ink); }
-.chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chips a:focus-visible { background-size: 100% 100%; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+.chips a.on { background: #fff; border: 2px solid var(--ink); padding: 9px 15px; box-shadow: 4px 4px 0 var(--accent); }
 
 /* Заголовок секции */
 .sh { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-top: 48px; padding-bottom: 20px; }
@@ -98,12 +102,12 @@ h1, h2, h3, .h1, .h2, .logo {
 
 /* Блок «Для предприятий» */
 .opt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 56px; }
-.opt .copy { background: var(--ink); color: #fff; padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.opt .copy { background: var(--field); padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 .opt h1, .opt h2 { font-size: clamp(40px, 5vw, 76px); }
-.opt .lead { margin: 0; color: #dcdcdc; font-size: 16px; max-width: 52ch; }
+.opt .lead { margin: 0; color: var(--muted); font-size: 16px; max-width: 52ch; }
 .opt ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
-.opt li { border-top: 1px solid #444; padding-top: 12px; color: #cfcfcf; }
-.opt li b { display: block; color: #fff; }
+.opt li { border-top: 1px solid #d0d0d0; padding-top: 12px; color: var(--muted); }
+.opt li b { display: block; color: var(--ink); }
 .opt .ph { min-height: 360px; }
 .opt-page { margin-top: 0; }
 
@@ -113,13 +117,12 @@ h1, h2, h3, .h1, .h2, .logo {
 .cats .ph { aspect-ratio: 4 / 3; --pad-x: 18%; --pad-y: 10%; }
 .cats .lbl {
   display: block; padding: 12px 14px; font-weight: 600;
-  /* Как у чипсов: чёрная заливка «выезжает» слева при наведении на всю плитку. */
-  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0 100%;
-  transition: background-size .3s ease, color .3s ease;
+  /* Как у чипсов: светлая заливка и синяя линия при наведении на всю плитку. */
+  background: linear-gradient(var(--field), var(--field)) no-repeat left / 0 100%;
+  transition: background-size .3s ease, box-shadow .3s ease;
 }
-.cats .lbl small { color: var(--faint); font-weight: 400; margin-left: 4px; transition: color .3s ease; }
-.cats a:focus-visible .lbl { background-size: 100% 100%; color: #fff; }
-.cats a:focus-visible .lbl small { color: #ccc; }
+.cats .lbl small { color: var(--faint); font-weight: 400; margin-left: 4px; }
+.cats a:focus-visible .lbl { background-size: 100% 100%; box-shadow: inset 0 -3px 0 var(--accent); }
 
 /* Внутренние страницы */
 .crumbs { font-size: 13px; color: var(--muted); padding-top: 16px; padding-bottom: 16px; }
@@ -131,7 +134,7 @@ h1, h2, h3, .h1, .h2, .logo {
 /* Поиск */
 .search { display: flex; gap: 8px; max-width: 720px; }
 .search input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #bdbdbd; border-radius: 0; color: var(--ink); }
-.search input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .search .btn { padding: 0 16px; }
 .search-status { color: var(--muted); padding-top: 16px; padding-bottom: 16px; margin: 0; }
 .h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 20px; }
@@ -188,14 +191,14 @@ dd { margin: 0; }
 /* Форма заявки */
 .inquiry { display: grid; gap: 14px; }
 .inquiry label { display: grid; gap: 4px; font-size: 13px; font-weight: 500; }
-.inquiry input:not([type="radio"]), .inquiry textarea {
+.inquiry input, .inquiry textarea {
   font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); padding: 12px; border: 1px solid #bdbdbd;
   background: #fff; min-height: 48px; border-radius: 0; width: 100%;
 }
 .inquiry input[readonly] { background: var(--field); }
-.inquiry input:focus, .inquiry textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.inquiry input:focus, .inquiry textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .inquiry .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.inquiry button { min-height: 52px; border: 0; background: var(--ink); color: #fff; font: 600 14px var(--body); text-transform: uppercase; letter-spacing: .02em; cursor: pointer; }
+.inquiry .btn { min-height: 52px; margin-right: 5px; }
 .form-hint { margin: 0; font-size: 13px; color: var(--muted); }
 .form-error { margin: 0; color: #b00020; font-weight: 600; }
 .hp { position: absolute; left: -10000px; }
@@ -212,13 +215,11 @@ dd { margin: 0; }
 /* Наведение мышью. На сенсорных экранах :hover «залипает» после касания и при прокрутке,
    поэтому эти стили включаются только там, где есть настоящий курсор. */
 @media (hover: hover) {
-  .btn:hover, .inquiry button:hover { background: #333; }
-  .btn.o:hover { background: var(--field); }
-  .btn.w:hover { background: #e6e6e6; }
-  .main-nav > a:hover { border-color: var(--ink); }
-  .chips a:hover { background-size: 100% 100%; color: #fff; border-color: var(--ink); }
-  .cats a:hover .lbl { background-size: 100% 100%; color: #fff; }
-  .cats a:hover .lbl small { color: #ccc; }
+  .btn:hover { transform: translate(3px, 3px); box-shadow: inset 0 0 0 2px var(--ink), 2px 2px 0 var(--accent); }
+  .btn.o:hover { transform: none; background: var(--field); box-shadow: inset 0 0 0 1px var(--ink); }
+  .main-nav > a:hover { border-color: var(--accent); }
+  .chips a:hover { background-size: 100% 100%; border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+  .cats a:hover .lbl { background-size: 100% 100%; box-shadow: inset 0 -3px 0 var(--accent); }
   .item:hover b, .crumbs a:hover, .fcols a:hover { text-decoration: underline; }
 }
 
@@ -258,5 +259,5 @@ dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
-  .chips a, .cats .lbl, .cats .lbl small { transition: none; }
+  .btn, .chips a, .cats .lbl { transition: none; }
 }
