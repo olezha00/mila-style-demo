@@ -21,6 +21,7 @@ MIN_SATURATION = 0.25  # серое и белое — не ткань
 MIN_VALUE = 0.06       # почти чёрное — тени, швы, кнопки
 SHADOW_VALUE = 0.35    # в тени (темнее этого) ткань может быть менее насыщенной,
 SHADOW_SATURATION = 0.12  # но не серой, как фурнитура и брюки
+SHADOW_REACH = 7       # на сколько пикселей от ткани ищем её тени (нечётное)
 
 
 def fabric_mask(photo, base_color):
@@ -31,11 +32,14 @@ def fabric_mask(photo, base_color):
     hue, sat, val = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     hue_distance = np.abs(hue - base_hue)
     hue_distance = np.minimum(hue_distance, 1 - hue_distance)  # оттенок — это круг
-    fabric = (hue_distance < HUE_TOLERANCE) & (sat > MIN_SATURATION) & (val > MIN_VALUE)
+    same_hue = hue_distance < HUE_TOLERANCE
+    fabric = same_hue & (sat > MIN_SATURATION) & (val > MIN_VALUE)
     # Складки и края силуэта в тени темнее и менее насыщенные, но оттенок у них тот же.
-    # Без них по краю куртки остаётся тёмная кромка исходного цвета.
-    shadow = (hue_distance < HUE_TOLERANCE) & (sat > SHADOW_SATURATION) & (val < SHADOW_VALUE)
-    fabric |= shadow
+    # Без них по краю куртки остаётся тёмная кромка исходного цвета. Берём такие пиксели
+    # только вплотную к ткани, чтобы не зацепить тёмные пятна в стороне (ботинки, брюки).
+    shadow = same_hue & (sat > SHADOW_SATURATION) & (val < SHADOW_VALUE)
+    near_fabric = Image.fromarray(fabric.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(SHADOW_REACH))
+    fabric |= shadow & (np.asarray(near_fabric) > 0)
 
     mask = Image.fromarray(fabric.astype(np.uint8) * 255)
     # Убираем одиночные точки, затем закрываем мелкие дырки от шума JPEG и складок
