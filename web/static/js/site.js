@@ -89,11 +89,16 @@
         : searchForm.dataset.empty;
     };
 
-    searchInput.value = new URLSearchParams(window.location.search).get("q") || "";
+    var query = new URLSearchParams(window.location.search).get("q") || "";
+    searchInput.value = query.slice(0, searchInput.maxLength);
     searchInput.focus();
     fetch(searchForm.dataset.index)
-      .then(function (response) { return response.json(); })
-      .then(function (entries) { searchIndex = entries; showResults(); });
+      .then(function (response) {
+        if (!response.ok) throw new Error("search index: HTTP " + response.status);
+        return response.json();
+      })
+      .then(function (entries) { searchIndex = entries; showResults(); })
+      .catch(function () { searchStatus.textContent = searchForm.dataset.error; });
 
     searchInput.addEventListener("input", showResults);
     searchForm.addEventListener("submit", function (event) {
