@@ -19,6 +19,8 @@ from PIL import Image, ImageFilter
 HUE_TOLERANCE = 0.08   # ±29° по кругу оттенков
 MIN_SATURATION = 0.25  # серое и белое — не ткань
 MIN_VALUE = 0.06       # почти чёрное — тени, швы, кнопки
+SHADOW_VALUE = 0.35    # в тени (темнее этого) ткань может быть менее насыщенной,
+SHADOW_SATURATION = 0.12  # но не серой, как фурнитура и брюки
 
 
 def fabric_mask(photo, base_color):
@@ -30,15 +32,20 @@ def fabric_mask(photo, base_color):
     hue_distance = np.abs(hue - base_hue)
     hue_distance = np.minimum(hue_distance, 1 - hue_distance)  # оттенок — это круг
     fabric = (hue_distance < HUE_TOLERANCE) & (sat > MIN_SATURATION) & (val > MIN_VALUE)
+    # Складки и края силуэта в тени темнее и менее насыщенные, но оттенок у них тот же.
+    # Без них по краю куртки остаётся тёмная кромка исходного цвета.
+    shadow = (hue_distance < HUE_TOLERANCE) & (sat > SHADOW_SATURATION) & (val < SHADOW_VALUE)
+    fabric |= shadow
 
     mask = Image.fromarray(fabric.astype(np.uint8) * 255)
     # Убираем одиночные точки, затем закрываем мелкие дырки от шума JPEG и складок
     mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
     mask = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
-    # Мягкий край, чтобы граница перекраски не была зубчатой. Сначала сужаем маску
-    # на пиксель: иначе размытый край захватит светлый фон и вокруг ткани будет ореол.
-    mask = mask.filter(ImageFilter.MinFilter(3))
-    return mask.filter(ImageFilter.GaussianBlur(1.2))
+    # Расширяем маску на пиксель, чтобы захватить переходные пиксели на краю ткани,
+    # и делаем край мягким. Ореол на светлом фоне не появится: на краю маски site.js
+    # не делает ткань светлее среднего (см. recolorToBlobUrl).
+    mask = mask.filter(ImageFilter.MaxFilter(3))
+    return mask.filter(ImageFilter.GaussianBlur(1.0))
 
 
 def main():
