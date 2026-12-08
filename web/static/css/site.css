@@ -85,8 +85,11 @@ h1, h2, h3, .h1, .h2, .logo {
 .panel img { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; padding: 8% 12% 0; }
 .panel.full-photo img { padding: 0; }
 .panel .txt { padding: 24px 16px max(3vw, 20px) max(3vw, 20px); display: grid; gap: 14px; justify-items: start; }
-.panel h2 { font-size: clamp(34px, 4.4vw, 64px); }
-.panel p { margin: 0; font-size: 15px; max-width: 36ch; }
+/* Заголовок и подпись в одну строку: тогда блок текста в обеих панелях одной высоты,
+   и фото над ним тоже. Размер заголовка подобран так, чтобы самый длинный влезал в панель. */
+.panel h2, .panel p { white-space: nowrap; }
+.panel h2 { font-size: clamp(28px, 3.4vw, 54px); }
+.panel p { margin: 0; font-size: 15px; }
 
 /* Категории-чипсы */
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-top: 24px; padding-bottom: 24px; scrollbar-width: none; }
@@ -277,6 +280,7 @@ dd { margin: 0; }
 
 @media (max-width: 600px) {
   .panel { aspect-ratio: auto; }
+  .panel h2, .panel p { white-space: normal; } /* на узком экране панели идут столбиком, перенос не мешает */
   .intro img { height: 220px; }
   .panel img { flex: none; height: 280px; padding: 24px 16px 0; }
   .panel .txt { padding: 20px 16px 28px; }
