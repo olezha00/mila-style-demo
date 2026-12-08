@@ -134,6 +134,7 @@ def test_product_gallery_by_color(site):
         assert photos[-1]["file"] == product.image.removeprefix("images/")
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
     assert html.count('class="gallery"') == len(product.colors)
+    assert "data-scheme" not in html  # фото есть у всех цветов
     assert html.count(" hidden>") >= len(product.colors) - 1
 
 
@@ -148,7 +149,8 @@ def test_product_gallery_single_color(site):
     assert list(gallery) == ["#ffffff"]
     assert [p["view"] for p in gallery["#ffffff"]] == ["front", "back", "front-close", "detail", "scheme"]
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
-    assert html.count('class="gallery"') == 1
+    assert html.count('class="gallery" data-color') == 1
+    assert html.count('class="gallery" data-scheme hidden') == 1  # схема для остальных цветов
     assert f"Цвет 1 из {len(product.colors)}, детали" in html
 
 

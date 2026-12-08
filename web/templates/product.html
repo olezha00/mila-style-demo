@@ -25,6 +25,12 @@
       </ul>
     </div>
     {% endfor %}
+    {% if gallery | length < product.colors | length %}
+    {# Для цветов без фото — схема: фото другого цвета ввело бы в заблуждение #}
+    <div class="gallery" data-scheme hidden>
+      <div class="ph pd-image">{{ m.product_image(product, t) }}</div>
+    </div>
+    {% endif %}
   </div>
   {% else %}
   <div class="ph pd-image">{{ m.product_image(product, t, loading="eager") }}</div>

@@ -27,12 +27,15 @@
     });
   });
 
-  // Галерея фото: при выборе цвета показываем фото этого цвета (если они есть)
+  // Галерея фото: при выборе цвета показываем фото этого цвета,
+  // а если их нет — галерею со схемой (data-scheme)
   function showGallery(color) {
-    var galleries = document.querySelectorAll(".gallery[data-color]");
+    var galleries = document.querySelectorAll(".gallery");
+    if (!galleries.length) return;
     var match = Array.prototype.some.call(galleries, function (g) { return g.dataset.color === color; });
-    if (!match) return; // для этого цвета фото нет: оставляем текущие
-    galleries.forEach(function (g) { g.hidden = g.dataset.color !== color; });
+    galleries.forEach(function (g) {
+      g.hidden = match ? g.dataset.color !== color : !g.hasAttribute("data-scheme");
+    });
   }
 
   // Миниатюра открывает фото в большой рамке, а не отдельной страницей
