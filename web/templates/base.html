@@ -7,7 +7,7 @@
 <title>{% block title %}{% endblock %} — {{ t.ui.site_name }}</title>
 <meta name="description" content="{% block description %}{{ t.ui.meta_description }}{% endblock %}">
 {# GitHub Pages не даёт задать HTTP-заголовки, поэтому политика безопасности задаётся мета-тегом. #}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:{% if config.FORM_ENDPOINT %} {{ config.FORM_ENDPOINT }}{% endif %}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:{% if config.FORM_ENDPOINT %} {{ config.FORM_ENDPOINT }}{% endif %}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {% if not config.INDEXABLE %}
 <meta name="robots" content="noindex, nofollow">
