@@ -47,16 +47,11 @@
   Форма заявки. Без настроенного обработчика (config.FORM_ENDPOINT) заявка уходит письмом:
   site.js собирает текст и открывает почтовую программу, а без JS браузер сам отправит форму на mailto.
 #}
-{% macro inquiry_form(t, form_id, model="", who="retail") -%}
+{% macro inquiry_form(t, form_id, model="") -%}
 {% set endpoint = config.FORM_ENDPOINT %}
 <form class="inquiry" id="{{ form_id }}" method="post"
   {% if endpoint %}action="{{ endpoint }}"{% else %}action="mailto:{{ config.CONTACTS.email }}" enctype="text/plain" data-mailto="{{ config.CONTACTS.email }}" data-subject="{{ t.ui.mail_subject }}"{% endif %}
   data-need-contact="{{ t.ui.form_need_contact }}">
-  <fieldset class="who">
-    <legend>{{ t.ui.form_who }}</legend>
-    <label><input type="radio" name="who" value="{{ t.ui.form_retail }}"{% if who == "retail" %} checked{% endif %}> {{ t.ui.form_retail }}</label>
-    <label><input type="radio" name="who" value="{{ t.ui.form_wholesale }}"{% if who == "wholesale" %} checked{% endif %}> {{ t.ui.form_wholesale }}</label>
-  </fieldset>
   {% if model %}
   <label>{{ t.ui.form_model }}<input name="model" value="{{ model }}" readonly maxlength="120"></label>
   <input type="hidden" name="color" value="" data-label="{{ t.ui.fabric_color }}">

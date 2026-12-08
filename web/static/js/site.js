@@ -26,16 +26,13 @@
     });
   });
 
-  // Кнопки «Запросить цену» и «Оптовый заказ» раскрывают форму и выбирают тип заказчика
+  // Кнопка «Запросить цену» раскрывает форму заявки и ставит курсор в первое поле
   document.querySelectorAll("[data-open-form]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       var details = document.getElementById("request");
       if (!details) return;
       event.preventDefault();
       details.open = true;
-      var radios = details.querySelectorAll('input[name="who"]');
-      var index = link.dataset.openForm === "wholesale" ? 1 : 0;
-      if (radios[index]) radios[index].checked = true;
       details.scrollIntoView({ block: "start" });
       var nameField = details.querySelector('input[name="name"]');
       if (nameField) nameField.focus({ preventScroll: true });
@@ -143,9 +140,7 @@
   // Текст письма: «Подпись поля: значение» для каждого заполненного поля
   function letterBody(form) {
     var lines = [];
-    var who = form.querySelector('input[name="who"]:checked');
-    if (who) lines.push(form.querySelector("legend").textContent.trim() + ": " + who.value);
-    form.querySelectorAll("label > input:not([type=radio]), label > textarea, input[name=color]").forEach(function (field) {
+    form.querySelectorAll("label > input, label > textarea, input[name=color]").forEach(function (field) {
       var value = field.value.trim();
       if (!value) return;
       var label = field.dataset.label || labelText(field.parentElement);
