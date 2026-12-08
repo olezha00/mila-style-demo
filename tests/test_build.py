@@ -141,3 +141,17 @@ def test_products_without_photos_keep_scheme(site):
     product = site.by_key[("kurtki-uteplennye", "model-1396")]
     others = [p for c in site.categories for p in c.products if p is not product]
     assert all(site.gallery(p) == {} for p in others)
+
+
+def test_card_shows_first_photo(site):
+    """Карточка модели 1396 показывает первое фото галереи, остальные товары — схему."""
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    first_photo = next(iter(site.gallery(product).values()))[0]["file"]
+    assert site.cover(product) == first_photo
+    others = [p for c in site.categories for p in c.products if p is not product]
+    assert all(site.cover(p) == p.image.removeprefix("images/") for p in others)
+    html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
+    assert 'class="ph full-photo"' in html and first_photo in html
+    search_page = site.out / "ru" / "search"
+    entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
+    assert any(entry["image"].endswith(first_photo) for entry in entries)

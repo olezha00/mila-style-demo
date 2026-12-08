@@ -14,7 +14,7 @@
     {% set first = photos[0] %}
     {% set color_label = t.ui.color_option.format(n=loop.index, total=loop.length) %}
     <div class="gallery" data-color="{{ color }}"{% if not loop.first %} hidden{% endif %}>
-      <div class="ph pd-image photo">
+      <div class="ph pd-image full-photo">
         <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
       </div>
       <ul class="thumbs">

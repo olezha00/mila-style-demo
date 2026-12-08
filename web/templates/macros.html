@@ -16,8 +16,9 @@
 </nav>
 {%- endmacro %}
 
-{% macro product_image(product, t, loading="lazy") -%}
-<img src="{{ url('media/' ~ product.image.removeprefix('images/')) }}" alt="{% if product.number %}{{ t.name(product) }}, {% endif %}{{ t.title(product) }}" loading="{{ loading }}" decoding="async">
+{# file — путь внутри media/; по умолчанию схема товара #}
+{% macro product_image(product, t, loading="lazy", file=None) -%}
+<img src="{{ url('media/' ~ (file or product.image.removeprefix('images/'))) }}" alt="{% if product.number %}{{ t.name(product) }}, {% endif %}{{ t.title(product) }}" loading="{{ loading }}" decoding="async">
 {%- endmacro %}
 
 {% macro color_dots(product, t) -%}
@@ -31,7 +32,8 @@
 
 {% macro item(product, t, lang_url) -%}
 <a class="item" href="{{ lang_url(product.path) }}">
-  <span class="ph">{{ product_image(product, t) }}</span>
+  {% set file = cover(product) %}
+  <span class="ph{% if file.startswith('photos/') %} full-photo{% endif %}">{{ product_image(product, t, file=file) }}</span>
   <span class="info"><b>{{ t.name(product) }}</b><span>{{ t.title(product) }}</span>{{ color_dots(product, t) }}</span>
 </a>
 {%- endmacro %}

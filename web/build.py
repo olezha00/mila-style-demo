@@ -45,7 +45,8 @@ class Site:
             trim_blocks=True,
             lstrip_blocks=True,
         )
-        self.env.globals.update(config=config, year=datetime.date.today().year, color_class=color_class)
+        self.env.globals.update(config=config, year=datetime.date.today().year, color_class=color_class,
+                                cover=self.cover)
         self.pages = []  # пути всех страниц для sitemap
 
     # --- данные для шаблонов -------------------------------------------------
@@ -76,6 +77,14 @@ class Site:
                            "view": f.stem.split("-", 1)[1]} for f in files]
                 result[color] = photos + [scheme]
         return result
+
+    def cover(self, product):
+        """Картинка для карточки товара: первое фото галереи, а без фото — схема."""
+        gallery = self.gallery(product)
+        if gallery:
+            first_color = next(iter(gallery.values()))
+            return first_color[0]["file"]
+        return product.image.removeprefix("images/")
 
     def certificates(self):
         return sorted(p.name for p in (CONTENT / "images" / "site").glob("0[0-9][0-9].jpg"))
@@ -159,7 +168,7 @@ class Site:
                 "title": t.title(product),
                 "category": t.category(category),
                 "url": relative(search_page, f"{lang}/{product.path}"),
-                "image": relative(search_page, "media/" + product.image.removeprefix("images/")),
+                "image": relative(search_page, "media/" + self.cover(product)),
             }
             for category in self.categories
             for product in category.products
