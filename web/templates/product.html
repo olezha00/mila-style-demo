@@ -8,24 +8,27 @@
   {% if gallery %}
   {# Галерея на каждый цвет ткани. Видна галерея первого цвета; site.js показывает
      галерею выбранного цвета. Фото скрытых галерей с loading="lazy" не грузятся,
-     пока цвет не выбран. Без JS миниатюры — обычные ссылки на полные фото. #}
+     пока цвет не выбран. Без JS миниатюры — обычные ссылки на полные фото.
+     Если модель в config.RECOLOR, галерея одна (data-recolor): для других цветов
+     site.js перекрашивает её фото по маске ткани (data-mask) и показывает пометку. #}
   <div class="pd-media">
     {% for color, photos in gallery.items() %}
     {% set first = photos[0] %}
     {# Номер цвета — как у кнопки цвета: фото может быть не у всех цветов #}
-    {% set color_label = t.ui.color_option.format(n=product.colors.index(color) + 1, total=product.colors | length) %}
-    <div class="gallery" data-color="{{ color }}"{% if not loop.first %} hidden{% endif %}>
+    {# В перекрашиваемой галерее цвет фото меняется, поэтому номер цвета в подписи не пишем #}
+    {% set color_label = "" if recolor else t.ui.color_option.format(n=product.colors.index(color) + 1, total=product.colors | length) ~ ", " %}
+    <div class="gallery" data-color="{{ color }}"{% if recolor %} data-recolor{% endif %}{% if not loop.first %} hidden{% endif %}>
       <div class="ph pd-image full-photo">
-        <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+        <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}{{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
       </div>
       <ul class="thumbs">
         {% for photo in photos %}
-        <li><a href="{{ url('media/' ~ photo.file) }}" data-kind="{{ 'scheme' if photo.view == 'scheme' else 'photo' }}" aria-label="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[photo.view] }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ url('media/' ~ photo.file) }}" alt="" loading="lazy" decoding="async"></a></li>
+        <li><a href="{{ url('media/' ~ photo.file) }}" data-kind="{{ 'scheme' if photo.view == 'scheme' else 'photo' }}"{% if recolor and photo.mask %} data-mask="{{ url('media/' ~ photo.mask) }}"{% endif %} aria-label="{{ t.name(product) }}, {{ color_label }}{{ t.ui.photo_views[photo.view] }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ url('media/' ~ photo.file) }}" alt="" loading="lazy" decoding="async"></a></li>
         {% endfor %}
       </ul>
     </div>
     {% endfor %}
-    {% if gallery | length < product.colors | length %}
+    {% if gallery | length < product.colors | length and not recolor %}
     {# Для цветов без фото — схема: фото другого цвета ввело бы в заблуждение #}
     <div class="gallery" data-scheme hidden>
       <div class="ph pd-image">{{ m.product_image(product, t) }}</div>
@@ -51,6 +54,7 @@
     </div>
     {% endif %}
     <p class="note">{{ t.ui.color_note }}</p>
+    {% if recolor %}<p class="note recolor-note" hidden>{{ t.ui.recolor_note }}</p>{% endif %}
 
     <div class="actions">
       <a class="btn" href="#request" data-open-form>{{ t.ui.ask_price }} {{ m.icon("arrow") }}</a>
