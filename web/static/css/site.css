@@ -111,12 +111,18 @@ h1, h2, h3, .h1, .h2, .logo {
 .opt-page { margin-top: 0; }
 
 /* Плитки категорий */
-.cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 4px; }
 .cats a { position: relative; display: block; text-decoration: none; }
 .cats .ph { aspect-ratio: 4 / 3; --pad-x: 18%; --pad-y: 10%; }
-.cats .lbl { display: block; padding: 10px 12px 22px; font-weight: 600; }
-.cats .lbl small { color: var(--faint); font-weight: 400; margin-left: 4px; }
-.cats a:hover .lbl, .cats a:focus-visible .lbl { text-decoration: underline; }
+.cats .lbl {
+  display: block; padding: 12px 14px; font-weight: 600;
+  /* Как у чипсов: чёрная заливка «выезжает» слева при наведении на всю плитку. */
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0 100%;
+  transition: background-size .3s ease, color .3s ease;
+}
+.cats .lbl small { color: var(--faint); font-weight: 400; margin-left: 4px; transition: color .3s ease; }
+.cats a:hover .lbl, .cats a:focus-visible .lbl { background-size: 100% 100%; color: #fff; }
+.cats a:hover .lbl small, .cats a:focus-visible .lbl small { color: #ccc; }
 
 /* Внутренние страницы */
 .crumbs { font-size: 13px; color: var(--muted); padding-top: 16px; padding-bottom: 16px; }
@@ -244,5 +250,5 @@ dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
-  .chips a { transition: none; }
+  .chips a, .cats .lbl, .cats .lbl small { transition: none; }
 }
