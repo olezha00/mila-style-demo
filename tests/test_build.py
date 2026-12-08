@@ -154,4 +154,5 @@ def test_card_shows_first_photo(site):
     assert 'class="ph full-photo"' in html and first_photo in html
     search_page = site.out / "ru" / "search"
     entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
-    assert any(entry["image"].endswith(first_photo) for entry in entries)
+    photo_entries = [entry for entry in entries if entry["photo"]]
+    assert len(photo_entries) == 1 and photo_entries[0]["image"].endswith(first_photo)

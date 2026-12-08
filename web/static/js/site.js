@@ -143,7 +143,7 @@
     link.className = "item";
     link.href = entry.url;
     var frame = document.createElement("span");
-    frame.className = "ph";
+    frame.className = entry.photo ? "ph full-photo" : "ph";
     var image = document.createElement("img");
     image.src = entry.image;
     image.alt = entry.name;

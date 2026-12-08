@@ -162,17 +162,18 @@ class Site:
         """Индекс для поиска в браузере: по записи на товар, ссылки относительно страницы поиска."""
         t = Translator(lang)
         search_page = f"{lang}/search/"
-        entries = [
-            {
-                "name": t.name(product),
-                "title": t.title(product),
-                "category": t.category(category),
-                "url": relative(search_page, f"{lang}/{product.path}"),
-                "image": relative(search_page, "media/" + self.cover(product)),
-            }
-            for category in self.categories
-            for product in category.products
-        ]
+        entries = []
+        for category in self.categories:
+            for product in category.products:
+                cover = self.cover(product)
+                entries.append({
+                    "name": t.name(product),
+                    "title": t.title(product),
+                    "category": t.category(category),
+                    "url": relative(search_page, f"{lang}/{product.path}"),
+                    "image": relative(search_page, "media/" + cover),
+                    "photo": cover.startswith("photos/"),
+                })
         self.write(search_page + "index.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
 
     def render_root_files(self):
