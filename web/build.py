@@ -6,6 +6,7 @@
 import argparse
 import datetime
 import hashlib
+import json
 import shutil
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
@@ -127,6 +128,25 @@ class Site:
         self.render(lang, "quality/", "quality.html", certificates=self.certificates(), **common)
         self.render(lang, "partners/", "partners.html", logos=self.partner_logos(), **common)
         self.render(lang, "contacts/", "contacts.html", **common)
+        self.render(lang, "search/", "search.html", **common)
+        self.write_search_index(lang)
+
+    def write_search_index(self, lang):
+        """Индекс для поиска в браузере: по записи на товар, ссылки относительно страницы поиска."""
+        t = Translator(lang)
+        search_page = f"{lang}/search/"
+        entries = [
+            {
+                "name": t.name(product),
+                "title": t.title(product),
+                "category": t.category(category),
+                "url": relative(search_page, f"{lang}/{product.path}"),
+                "image": relative(search_page, "media/" + product.image.removeprefix("images/")),
+            }
+            for category in self.categories
+            for product in category.products
+        ]
+        self.write(search_page + "index.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
 
     def render_root_files(self):
         root = self.env.get_template("root.html").render(t=Translator(config.DEFAULT_LANG), url=lambda t: t)

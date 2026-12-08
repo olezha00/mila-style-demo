@@ -17,7 +17,7 @@
       <div><dt>{{ t.ui.email_label }}</dt><dd><a href="mailto:{{ config.CONTACTS.email }}">{{ config.CONTACTS.email }}</a></dd></div>
       <div><dt>{{ t.ui.unp_label }}</dt><dd>{{ config.CONTACTS.unp }}</dd></div>
     </dl>
-    <img class="photo" src="{{ url('media/site/slide1.jpg') }}" alt="{{ t.ui.building_alt }}" loading="lazy">
+    <img class="photo" src="{{ url('media/site/slide1.jpg') }}" alt="{{ t.ui.building_alt }}" loading="lazy" decoding="async">
   </div>
   <section id="request">
     <h2 class="h2">{{ t.ui.contacts_form_title }}</h2>

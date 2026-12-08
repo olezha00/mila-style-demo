@@ -66,6 +66,75 @@
     });
   });
 
+  // Поиск по каталогу: индекс index.json собирается при сборке сайта, фильтруем прямо в браузере.
+  // Результаты строим через createElement и textContent, поэтому текст из индекса не может стать HTML.
+  var searchForm = document.querySelector("form.search");
+  if (searchForm) {
+    var searchInput = searchForm.elements.q;
+    var searchStatus = document.querySelector(".search-status");
+    var searchResults = document.querySelector(".search-results");
+    var searchIndex = [];
+
+    var showResults = function () {
+      var words = normalize(searchInput.value).split(" ").filter(Boolean);
+      searchResults.textContent = "";
+      if (!words.length) { searchStatus.textContent = ""; return; }
+      var found = searchIndex.filter(function (entry) {
+        var text = normalize(entry.name + " " + entry.title + " " + entry.category);
+        return words.every(function (word) { return text.indexOf(word) !== -1; });
+      });
+      found.forEach(function (entry) { searchResults.appendChild(resultCard(entry)); });
+      searchStatus.textContent = found.length
+        ? searchForm.dataset.found.replace("{n}", found.length)
+        : searchForm.dataset.empty;
+    };
+
+    searchInput.value = new URLSearchParams(window.location.search).get("q") || "";
+    searchInput.focus();
+    fetch(searchForm.dataset.index)
+      .then(function (response) { return response.json(); })
+      .then(function (entries) { searchIndex = entries; showResults(); });
+
+    searchInput.addEventListener("input", showResults);
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      // Запрос сохраняется в адресе, чтобы ссылкой на результаты можно было поделиться
+      var url = new URL(window.location.href);
+      url.searchParams.set("q", searchInput.value.trim());
+      window.history.replaceState(null, "", url);
+      showResults();
+    });
+  }
+
+  // Строчные буквы, «ё» как «е», без лишних пробелов: «Куртка  Утеплённая» → «куртка утепленная»
+  function normalize(text) {
+    return text.toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  }
+
+  // Карточка как в каталоге: картинка, номер модели и название
+  function resultCard(entry) {
+    var link = document.createElement("a");
+    link.className = "item";
+    link.href = entry.url;
+    var frame = document.createElement("span");
+    frame.className = "ph";
+    var image = document.createElement("img");
+    image.src = entry.image;
+    image.alt = entry.name;
+    image.loading = "lazy";
+    image.decoding = "async";
+    frame.appendChild(image);
+    var info = document.createElement("span");
+    info.className = "info";
+    var name = document.createElement("b");
+    name.textContent = entry.name;
+    var title = document.createElement("span");
+    title.textContent = entry.title;
+    info.append(name, title);
+    link.append(frame, info);
+    return link;
+  }
+
   // Текст письма: «Подпись поля: значение» для каждого заполненного поля
   function letterBody(form) {
     var lines = [];

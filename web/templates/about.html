@@ -11,6 +11,6 @@
     <p class="quote">{{ t.ui.about_quote }}</p>
     <p><a class="btn" href="{{ lang_url('catalog/') }}">{{ t.ui.nav_catalog }} {{ m.icon("arrow") }}</a></p>
   </div>
-  <img class="photo" src="{{ url('media/site/slide1.jpg') }}" alt="{{ t.ui.building_alt }}" loading="eager">
+  <img class="photo" src="{{ url('media/site/slide1.jpg') }}" alt="{{ t.ui.building_alt }}" loading="eager" decoding="async">
 </div>
 {% endblock %}
