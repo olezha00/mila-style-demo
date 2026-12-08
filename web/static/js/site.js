@@ -115,6 +115,9 @@
       var alpha = weights.data[i] / 255;
       if (!alpha) continue;
       var shade = Math.pow(luma(data, i) / meanLuma, RECOLOR_CONTRAST);
+      // На мягком краю маски часть пикселя — светлый фон. Не даём ему стать ярче
+      // средней ткани, иначе вокруг силуэта появится светлый ореол.
+      if (alpha < 1) shade = Math.min(shade, 1);
       for (var c = 0; c < 3; c++) {
         var source = TO_LINEAR[data[i + c]];
         data[i + c] = toSrgb(source * (1 - alpha) + fabric[c] * shade * alpha);
