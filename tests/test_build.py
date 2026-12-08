@@ -124,42 +124,18 @@ def test_search_index(site, lang):
         assert (search_page / entry["image"]).resolve().is_file()
 
 
-def test_product_gallery_by_color(site, monkeypatch):
-    """Без перекраски у модели 1396 своя галерея на каждый цвет: 4 фото в нужном порядке и схема последней."""
-    monkeypatch.setattr(config, "RECOLOR", set())
+def test_product_gallery_by_color(site):
+    """У модели 1396 своя галерея на каждый цвет: 4 фото в нужном порядке и схема последней."""
     product = site.by_key[("kurtki-uteplennye", "model-1396")]
     gallery = site.gallery(product)
     assert list(gallery) == product.colors
     for photos in gallery.values():
         assert [p["view"] for p in photos] == ["front", "back", "front-close", "sleeve", "scheme"]
         assert photos[-1]["file"] == product.image.removeprefix("images/")
-
-
-def test_product_gallery_recolor(site):
-    """Модель 1396 в config.RECOLOR: одна галерея основного цвета с масками, остальные цвета перекрашивает браузер."""
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
-    gallery = site.gallery(product)
-    assert list(gallery) == [product.colors[0]]
-    photos = gallery[product.colors[0]]
-    assert [p["view"] for p in photos] == ["front", "back", "front-close", "sleeve", "scheme"]
-    assert all(p["mask"] for p in photos[:-1]) and photos[-1]["mask"] is None
-    for photo in photos[:-1]:
-        assert (site.out / "media" / photo["mask"]).exists()
-
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
-    assert html.count('class="gallery"') == 1
-    assert "data-recolor" in html and "data-scheme" not in html
-    assert html.count("data-mask=") == 4
-    assert 'class="note recolor-note" hidden' in html
-    assert "Цвет 1 из" not in html.split('class="buy"')[0]  # цвет на фото меняется, номер не пишем
-
-
-def test_recolor_masks_only_for_listed_models(site):
-    """Маски выводятся в разметку только для моделей из config.RECOLOR."""
-    for category in site.categories:
-        for product in category.products:
-            html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
-            assert ("data-mask=" in html) == site.recolor(product), product.slug
+    assert html.count('class="gallery"') == len(product.colors)
+    assert "data-scheme" not in html  # фото есть у всех цветов
+    assert html.count(" hidden>") >= len(product.colors) - 1
 
 
 # Товары, для которых загружены фото (content/images/photos/)

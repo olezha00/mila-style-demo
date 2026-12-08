@@ -68,26 +68,15 @@ class Site:
         (ключ photo_views в ui.json). Схема товара всегда последняя.
         """
         folder = Path("photos") / product.category_slug / product.slug
-        scheme = {"file": product.image.removeprefix("images/"), "view": "scheme", "mask": None}
+        scheme = {"file": product.image.removeprefix("images/"), "view": "scheme"}
         result = {}
         for color in product.colors:
             files = sorted((CONTENT / "images" / folder / color.lstrip("#")).glob("*.jpg"))
             if files:
-                photos = [self.photo(folder / color.lstrip("#") / f.name) for f in files]
+                photos = [{"file": (folder / color.lstrip("#") / f.name).as_posix(),
+                           "view": f.stem.split("-", 1)[1]} for f in files]
                 result[color] = photos + [scheme]
-                if self.recolor(product):
-                    break  # остальные цвета браузер перекрасит из фото этого цвета
         return result
-
-    def photo(self, path):
-        """Фото для галереи: файл, ракурс и маска ткани, если она есть."""
-        mask = path.with_suffix(".mask.png")
-        return {"file": path.as_posix(), "view": path.stem.split("-", 1)[1],
-                "mask": mask.as_posix() if (CONTENT / "images" / mask).exists() else None}
-
-    def recolor(self, product):
-        """Перекрашивать ли фото этой модели в браузере (config.RECOLOR)."""
-        return (product.category_slug, product.slug) in config.RECOLOR
 
     def cover(self, product):
         """Картинка для карточки товара: первое фото галереи, а без фото — схема."""
@@ -159,8 +148,7 @@ class Site:
             self.render(lang, category.path, "category.html", category=category, **common)
             for product in category.products:
                 self.render(lang, product.path, "product.html", product=product, category=category,
-                            similar=self.similar(product), gallery=self.gallery(product),
-                            recolor=self.recolor(product), **common)
+                            similar=self.similar(product), gallery=self.gallery(product), **common)
         self.render(lang, "wholesale/", "wholesale.html",
                     wholesale_image=self.by_key[config.WHOLESALE_IMAGE], **common)
         self.render(lang, "about/", "about.html", **common)

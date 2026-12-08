@@ -27,143 +27,15 @@
     });
   });
 
-  // Галерея фото: при выборе цвета показываем фото этого цвета. Если их нет —
-  // перекрашиваемую галерею (data-recolor), а если нет и её — галерею со схемой (data-scheme).
+  // Галерея фото: при выборе цвета показываем фото этого цвета,
+  // а если их нет — галерею со схемой (data-scheme)
   function showGallery(color) {
-    var galleries = Array.prototype.slice.call(document.querySelectorAll(".gallery"));
+    var galleries = document.querySelectorAll(".gallery");
     if (!galleries.length) return;
-    var target = galleries.find(function (g) { return g.dataset.color === color; }) ||
-      galleries.find(function (g) { return g.hasAttribute("data-recolor"); }) ||
-      galleries.find(function (g) { return g.hasAttribute("data-scheme"); });
-    galleries.forEach(function (g) { g.hidden = g !== target; });
-    if (target && target.hasAttribute("data-recolor")) {
-      paintGallery(target, target.dataset.color === color ? null : color);
-    }
-  }
-
-  // Перекраска фото в браузере: ткань (белое на маске) получает выбранный цвет,
-  // а светотень берётся из исходного фото. Готовые картинки хранятся как blob-адреса.
-  // color = null возвращает исходные фото.
-  function paintGallery(gallery, color) {
-    gallery.dataset.paint = color || "";
-    var note = document.querySelector(".recolor-note");
-    if (note) note.hidden = !color;
-    var mainImage = gallery.querySelector(".pd-image img");
-    gallery.querySelectorAll(".thumbs a[data-mask]").forEach(function (link) {
-      var thumb = link.querySelector("img");
-      var ready = color ? recolored(link.href, link.dataset.mask, color) : Promise.resolve(link.href);
-      ready.then(function (src) {
-        if (gallery.dataset.paint !== (color || "")) return; // пока считали, выбрали другой цвет
-        thumb.src = src;
-        if (link.hasAttribute("aria-current")) mainImage.src = src;
-      }).catch(function () {
-        // Не удалось перекрасить: лучше показать схему, чем фото чужого цвета
-        if (gallery.dataset.paint === (color || "")) showScheme(gallery);
-      });
+    var match = Array.prototype.some.call(galleries, function (g) { return g.dataset.color === color; });
+    galleries.forEach(function (g) {
+      g.hidden = match ? g.dataset.color !== color : !g.hasAttribute("data-scheme");
     });
-  }
-
-  function showScheme(gallery) {
-    var scheme = gallery.querySelector('.thumbs a[data-kind="scheme"]');
-    if (scheme) scheme.click();
-  }
-
-  var recolorCache = {};
-  function recolored(photoUrl, maskUrl, color) {
-    var key = photoUrl + " " + color;
-    if (!recolorCache[key]) {
-      recolorCache[key] = Promise.all([loadImage(photoUrl), loadImage(maskUrl)]).then(function (images) {
-        return recolorToBlobUrl(images[0], images[1], color);
-      });
-      recolorCache[key].catch(function () { delete recolorCache[key]; });
-    }
-    return recolorCache[key];
-  }
-
-  function loadImage(url) {
-    return new Promise(function (resolve, reject) {
-      var image = new Image();
-      image.onload = function () { resolve(image); };
-      image.onerror = function () { reject(new Error("image: " + url)); };
-      image.src = url;
-    });
-  }
-
-  // Настройки подобраны по фото модели 1396 в жёлтом, оранжевом и красном цвете
-  var RECOLOR_TONE = 0.55;      // ткань на фото в среднем темнее образца цвета
-  var RECOLOR_CONTRAST = 0.85;  // светотень мягче, чтобы на светлых цветах не проступал шум JPEG
-  var LUMA = [0.2126, 0.7152, 0.0722];
-
-  function recolorToBlobUrl(photo, mask, color) {
-    var width = photo.naturalWidth, height = photo.naturalHeight;
-    var pixels = drawPixels(photo, width, height);
-    var weights = drawPixels(mask, width, height);
-    var data = pixels.data;
-
-    // Средняя яркость ткани на исходном фото: от неё считаем, где ткань светлее или темнее
-    var sum = 0, total = 0, i;
-    for (i = 0; i < data.length; i += 4) {
-      var weight = weights.data[i] / 255;
-      if (weight) { sum += weight * luma(data, i); total += weight; }
-    }
-    if (!total) throw new Error("recolor: empty mask");
-    var meanLuma = sum / total;
-
-    var fabric = hexToLinear(color).map(function (c) { return c * RECOLOR_TONE; });
-
-    for (i = 0; i < data.length; i += 4) {
-      var alpha = weights.data[i] / 255;
-      if (!alpha) continue;
-      var shade = Math.pow(luma(data, i) / meanLuma, RECOLOR_CONTRAST);
-      // На мягком краю маски часть пикселя — светлый фон. Не даём ему стать ярче
-      // средней ткани, иначе вокруг силуэта появится светлый ореол.
-      if (alpha < 1) shade = Math.min(shade, 1);
-      for (var c = 0; c < 3; c++) {
-        var source = TO_LINEAR[data[i + c]];
-        data[i + c] = toSrgb(source * (1 - alpha) + fabric[c] * shade * alpha);
-      }
-    }
-
-    var canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    canvas.getContext("2d").putImageData(pixels, 0, 0);
-    return new Promise(function (resolve, reject) {
-      canvas.toBlob(function (blob) {
-        if (blob) resolve(URL.createObjectURL(blob)); else reject(new Error("recolor: toBlob"));
-      }, "image/jpeg", 0.9);
-    });
-  }
-
-  function drawPixels(image, width, height) {
-    var canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    var context = canvas.getContext("2d", { willReadFrequently: true });
-    context.drawImage(image, 0, 0, width, height);
-    return context.getImageData(0, 0, width, height);
-  }
-
-  // Цвета считаем в линейном RGB: так смешивание и светотень выглядят естественно
-  var TO_LINEAR = [];
-  for (var v = 0; v < 256; v++) {
-    var x = v / 255;
-    TO_LINEAR[v] = x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
-  }
-
-  function toSrgb(linear) {
-    var x = Math.min(Math.max(linear, 0), 1);
-    x = x <= 0.0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - 0.055;
-    return Math.round(x * 255);
-  }
-
-  function luma(data, i) {
-    return LUMA[0] * TO_LINEAR[data[i]] + LUMA[1] * TO_LINEAR[data[i + 1]] + LUMA[2] * TO_LINEAR[data[i + 2]];
-  }
-
-  function hexToLinear(color) {
-    if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error("recolor: bad color " + color);
-    return [1, 3, 5].map(function (start) { return TO_LINEAR[parseInt(color.substr(start, 2), 16)]; });
   }
 
   // Миниатюра открывает фото в большой рамке, а не отдельной страницей
@@ -173,8 +45,7 @@
       var gallery = link.closest(".gallery");
       var frame = gallery.querySelector(".pd-image");
       var image = frame.querySelector("img");
-      // Берём картинку миниатюры: в перекрашенной галерее это уже фото нужного цвета
-      image.src = link.querySelector("img").src;
+      image.src = link.href;
       image.alt = link.getAttribute("aria-label");
       frame.classList.toggle("full-photo", link.dataset.kind === "photo");
       gallery.querySelectorAll(".thumbs a").forEach(function (other) { other.removeAttribute("aria-current"); });
