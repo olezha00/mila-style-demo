@@ -68,6 +68,15 @@ h1, h2, h3, .h1, .h2, .logo {
   object-fit: contain; mix-blend-mode: multiply;
 }
 
+/* Главная: короткий блок о предприятии над панелями */
+.intro { display: grid; grid-template-columns: 7fr 5fr; border-bottom: 1px solid var(--line); }
+.intro img { width: 100%; height: clamp(260px, 30vw, 440px); object-fit: cover; }
+.intro .copy { padding: clamp(24px, 4vw, 56px) max(3vw, 16px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.intro .eyebrow { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.intro h2 { font-size: clamp(28px, 3vw, 44px); }
+.intro .copy > p:not(.eyebrow) { margin: 0; font-size: 16px; color: var(--muted); max-width: 46ch; }
+.intro .more { display: inline-flex; align-items: center; gap: 8px; align-self: start; color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: inset 0 -2px 0 var(--accent); padding: 4px 0; }
+
 /* Главная: две панели */
 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 /* Колонка: картинка занимает всё место над текстом, поэтому длинный заголовок её не перекрывает */
@@ -258,7 +267,7 @@ dd { margin: 0; }
   .js .site-header.open .main-nav > a { padding: 12px 0; border: 0; font-size: 18px; }
   .js .site-header.open .hd { height: auto; padding-top: 10px; }
   .js .menu-btn { display: grid; }
-  .hero, .opt, .pd, .two { grid-template-columns: 1fr; }
+  .hero, .opt, .pd, .two, .intro { grid-template-columns: 1fr; }
   .grid, .cats, .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fcols { grid-template-columns: 1fr 1fr; }
   .buy { position: static; padding: 8px max(3vw, 16px) 24px; }
@@ -267,6 +276,7 @@ dd { margin: 0; }
 
 @media (max-width: 600px) {
   .panel { aspect-ratio: auto; }
+  .intro img { height: 220px; }
   .panel img { flex: none; height: 280px; padding: 24px 16px 0; }
   .panel .txt { padding: 20px 16px 28px; }
   .opt ul, .fcols { grid-template-columns: 1fr; }
