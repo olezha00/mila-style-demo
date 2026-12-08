@@ -3,7 +3,7 @@
 
 :root {
   --ink: #3d3e40;
-  --muted: #555;
+  --muted: #666;
   --faint: #767676;
   --line: #e5e5e5;
   --field: #f2f2f2;
@@ -49,7 +49,7 @@ h1, h2, h3, .h1, .h2, .logo {
 .logo { font-size: 24px; text-decoration: none; letter-spacing: -.02em; }
 .main-nav { display: flex; justify-content: center; gap: 24px; font-weight: 600; font-size: 14px; }
 .main-nav > a { text-decoration: none; padding: 20px 0; border-bottom: 2px solid transparent; }
-.main-nav > a[aria-current] { border-color: var(--accent); }
+.main-nav > a[aria-current] { border-color: var(--ink); } /* текущий пункт: васильковый на белом только 2,97:1 */
 .main-nav .lang { display: none; }
 .tools { display: flex; align-items: center; gap: 12px; }
 .lang { display: flex; gap: 4px; font-size: 13px; }
