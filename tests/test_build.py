@@ -141,3 +141,25 @@ def test_products_without_photos_keep_scheme(site):
     product = site.by_key[("kurtki-uteplennye", "model-1396")]
     others = [p for c in site.categories for p in c.products if p is not product]
     assert all(site.gallery(p) == {} for p in others)
+
+
+def test_card_shows_first_photo(site):
+    """Карточка модели 1396 показывает первое фото галереи, остальные товары — схему."""
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    first_photo = next(iter(site.gallery(product).values()))[0]["file"]
+    assert site.cover(product) == first_photo
+    others = [p for c in site.categories for p in c.products if p is not product]
+    assert all(site.cover(p) == p.image.removeprefix("images/") for p in others)
+    html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
+    assert 'class="ph full-photo"' in html and first_photo in html
+    search_page = site.out / "ru" / "search"
+    entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
+    photo_entries = [entry for entry in entries if entry["photo"]]
+    assert len(photo_entries) == 1 and photo_entries[0]["image"].endswith(first_photo)
+
+
+def test_gallery_script_uses_full_photo_class(site):
+    """Переключение фото/схема в site.js включает тот же класс, что стоит в шаблоне товара."""
+    script = (site.out / "static" / "js" / "site.js").read_text(encoding="utf-8")
+    assert 'classList.toggle("full-photo"' in script
+    assert 'toggle("photo"' not in script

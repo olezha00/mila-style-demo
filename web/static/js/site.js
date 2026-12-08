@@ -44,7 +44,7 @@
       var image = frame.querySelector("img");
       image.src = link.href;
       image.alt = link.getAttribute("aria-label");
-      frame.classList.toggle("photo", link.dataset.kind === "photo");
+      frame.classList.toggle("full-photo", link.dataset.kind === "photo");
       gallery.querySelectorAll(".thumbs a").forEach(function (other) { other.removeAttribute("aria-current"); });
       link.setAttribute("aria-current", "true");
     });
@@ -143,7 +143,7 @@
     link.className = "item";
     link.href = entry.url;
     var frame = document.createElement("span");
-    frame.className = "ph";
+    frame.className = entry.photo ? "ph full-photo" : "ph";
     var image = document.createElement("img");
     image.src = entry.image;
     image.alt = entry.name;

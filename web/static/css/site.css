@@ -171,8 +171,9 @@ h1, h2, h3, .h1, .h2, .logo {
 .pd-media { display: grid; gap: 4px; }
 .gallery { display: grid; gap: 4px; }
 .gallery[hidden] { display: none; }
-.pd-image.photo { --pad-x: 0%; --pad-y: 0%; }
-.pd-image.photo img { mix-blend-mode: normal; object-fit: cover; }
+/* Фото товара (не схема) — во всю плитку */
+.ph.full-photo { --pad-x: 0%; --pad-y: 0%; }
+.ph.full-photo img { mix-blend-mode: normal; object-fit: cover; }
 .thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .thumbs a { display: block; aspect-ratio: 1; background: var(--field); box-shadow: inset 0 0 0 2px transparent; }
 .thumbs a[aria-current] { box-shadow: inset 0 0 0 2px var(--ink); }
