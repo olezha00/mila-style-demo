@@ -5,7 +5,29 @@
 {% block content %}
 {{ m.crumbs(t, lang_url, [(t.ui.nav_catalog, 'catalog/'), (t.category(category), category.path), (t.name(product), None)]) }}
 <div class="pd">
+  {% if gallery %}
+  {# Галерея на каждый цвет ткани. Видна галерея первого цвета; site.js показывает
+     галерею выбранного цвета. Фото скрытых галерей с loading="lazy" не грузятся,
+     пока цвет не выбран. Без JS миниатюры — обычные ссылки на полные фото. #}
+  <div class="pd-media">
+    {% for color, photos in gallery.items() %}
+    {% set first = photos[0] %}
+    {% set color_label = t.ui.color_option.format(n=loop.index, total=loop.length) %}
+    <div class="gallery" data-color="{{ color }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="ph pd-image photo">
+        <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+      </div>
+      <ul class="thumbs">
+        {% for photo in photos %}
+        <li><a href="{{ url('media/' ~ photo.file) }}" data-kind="{{ 'scheme' if photo.view == 'scheme' else 'photo' }}" aria-label="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[photo.view] }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ url('media/' ~ photo.file) }}" alt="" loading="lazy" decoding="async"></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
   <div class="ph pd-image">{{ m.product_image(product, t, loading="eager") }}</div>
+  {% endif %}
   <div class="buy">
     <h1>{{ t.name(product) }}</h1>
     {% if product.number %}<p class="t">{{ t.title(product) }}</p>{% endif %}

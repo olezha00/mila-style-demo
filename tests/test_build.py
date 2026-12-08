@@ -122,3 +122,22 @@ def test_search_index(site, lang):
     for entry in entries:
         assert (search_page / entry["url"] / "index.html").resolve().is_file()
         assert (search_page / entry["image"]).resolve().is_file()
+
+
+def test_product_gallery_by_color(site):
+    """У модели 1396 своя галерея на каждый цвет: 4 фото в нужном порядке и схема последней."""
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    gallery = site.gallery(product)
+    assert list(gallery) == product.colors
+    for photos in gallery.values():
+        assert [p["view"] for p in photos] == ["front", "back", "front-close", "sleeve", "scheme"]
+        assert photos[-1]["file"] == product.image.removeprefix("images/")
+    html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
+    assert html.count('class="gallery"') == len(product.colors)
+    assert html.count(" hidden>") >= len(product.colors) - 1
+
+
+def test_products_without_photos_keep_scheme(site):
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    others = [p for c in site.categories for p in c.products if p is not product]
+    assert all(site.gallery(p) == {} for p in others)

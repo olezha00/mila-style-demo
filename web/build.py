@@ -59,6 +59,24 @@ class Site:
         others = siblings[start + 1:] + siblings[:start]
         return others[: config.SIMILAR_COUNT]
 
+    def gallery(self, product):
+        """Фото товара по цветам: {цвет: [фото..., схема]}.
+
+        Фото лежат в content/images/photos/<категория>/<модель>/<цвет без #>/ и идут
+        по имени файла: «1-front.jpg», «2-back.jpg»… Часть после номера — ракурс
+        (ключ photo_views в ui.json). Схема товара всегда последняя.
+        """
+        folder = Path("photos") / product.category_slug / product.slug
+        scheme = {"file": product.image.removeprefix("images/"), "view": "scheme"}
+        result = {}
+        for color in product.colors:
+            files = sorted((CONTENT / "images" / folder / color.lstrip("#")).glob("*.jpg"))
+            if files:
+                photos = [{"file": (folder / color.lstrip("#") / f.name).as_posix(),
+                           "view": f.stem.split("-", 1)[1]} for f in files]
+                result[color] = photos + [scheme]
+        return result
+
     def certificates(self):
         return sorted(p.name for p in (CONTENT / "images" / "site").glob("0[0-9][0-9].jpg"))
 
@@ -121,7 +139,7 @@ class Site:
             self.render(lang, category.path, "category.html", category=category, **common)
             for product in category.products:
                 self.render(lang, product.path, "product.html", product=product, category=category,
-                            similar=self.similar(product), **common)
+                            similar=self.similar(product), gallery=self.gallery(product), **common)
         self.render(lang, "wholesale/", "wholesale.html",
                     wholesale_image=self.by_key[config.WHOLESALE_IMAGE], **common)
         self.render(lang, "about/", "about.html", **common)
