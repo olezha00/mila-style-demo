@@ -23,6 +23,30 @@
       button.setAttribute("aria-pressed", "true");
       var colorField = document.querySelector('.inquiry input[name="color"]');
       if (colorField) colorField.value = button.dataset.color;
+      showGallery(button.dataset.color);
+    });
+  });
+
+  // Галерея фото: при выборе цвета показываем фото этого цвета (если они есть)
+  function showGallery(color) {
+    var galleries = document.querySelectorAll(".gallery[data-color]");
+    var match = Array.prototype.some.call(galleries, function (g) { return g.dataset.color === color; });
+    if (!match) return; // для этого цвета фото нет: оставляем текущие
+    galleries.forEach(function (g) { g.hidden = g.dataset.color !== color; });
+  }
+
+  // Миниатюра открывает фото в большой рамке, а не отдельной страницей
+  document.querySelectorAll(".thumbs a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var gallery = link.closest(".gallery");
+      var frame = gallery.querySelector(".pd-image");
+      var image = frame.querySelector("img");
+      image.src = link.href;
+      image.alt = link.getAttribute("aria-label");
+      frame.classList.toggle("photo", link.dataset.kind === "photo");
+      gallery.querySelectorAll(".thumbs a").forEach(function (other) { other.removeAttribute("aria-current"); });
+      link.setAttribute("aria-current", "true");
     });
   });
 
