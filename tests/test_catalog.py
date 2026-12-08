@@ -61,6 +61,15 @@ def test_ui_languages_have_same_keys():
     assert keys["ru"] == keys["be"] == keys["en"]
 
 
+@pytest.mark.parametrize("lang", ["ru", "be", "en"])
+def test_hero_texts_fit_one_line(lang):
+    """На главной заголовок и подпись панелей в одну строку (white-space: nowrap),
+    иначе фото в двух панелях разной высоты. Длины проверены в браузере от 901 px."""
+    for n in (1, 2):
+        assert len(UI[lang][f"hero{n}_title"]) <= 20
+        assert len(UI[lang][f"hero{n}_text"]) <= 42
+
+
 @pytest.mark.parametrize("lang, n, form", [
     ("ru", 1, 0), ("ru", 3, 1), ("ru", 5, 2), ("ru", 11, 2), ("ru", 21, 0), ("ru", 22, 1),
     ("be", 14, 2), ("en", 1, 0), ("en", 36, 1),
