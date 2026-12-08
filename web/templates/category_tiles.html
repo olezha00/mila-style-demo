@@ -2,7 +2,8 @@
 <div class="cats">
   {% for c in categories %}
   <a href="{{ lang_url(c.path) }}">
-    <span class="ph">{{ m.product_image(c.products[0], t) }}</span>
+    {% set file = cover(c.products[0]) %}
+    <span class="ph{{ m.photo_class(file) }}">{{ m.product_image(c.products[0], t, file=file) }}</span>
     <span class="lbl">{{ t.category(c) }} <small>{{ c.products | length }}</small></span>
   </a>
   {% endfor %}
