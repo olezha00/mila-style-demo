@@ -197,3 +197,18 @@ def test_home_starts_with_about_section(site, lang):
     assert 0 < html.index('class="intro"') < html.index('class="hero"')
     assert "static/img/building-1200.jpg" in html
     assert (site.out / "static/img/building-720.jpg").exists()
+
+
+@pytest.mark.parametrize("lang", config.LANGS)
+def test_gallery_nav_buttons(site, lang):
+    """Кнопки листания есть у каждой галереи с несколькими фото, подписаны на языке страницы
+    и скрыты до запуска site.js. У товаров без фото кнопок нет."""
+    ui = json.loads((Path(config.__file__).parent / "i18n" / "ui.json").read_text(encoding="utf-8"))[lang]
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    html = (site.out / lang / product.path / "index.html").read_text(encoding="utf-8")
+    galleries = len(site.gallery(product))
+    assert html.count(f'data-step="-1" aria-label="{ui["photo_prev"]}" hidden>') == galleries
+    assert html.count(f'data-step="1" aria-label="{ui["photo_next"]}" hidden>') == galleries
+    without_photos = next(p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS)
+    html = (site.out / lang / without_photos.path / "index.html").read_text(encoding="utf-8")
+    assert 'class="gnav"' not in html

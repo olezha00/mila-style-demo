@@ -38,19 +38,74 @@
     });
   }
 
+  // Показать в большой рамке галереи фото, на которое ведёт миниатюра
+  function showPhoto(link) {
+    var gallery = link.closest(".gallery");
+    var frame = gallery.querySelector(".pd-image");
+    var image = frame.querySelector("img");
+    image.src = link.href;
+    image.alt = link.getAttribute("aria-label");
+    frame.classList.toggle("full-photo", link.dataset.kind === "photo");
+    gallery.querySelectorAll(".thumbs a").forEach(function (other) { other.removeAttribute("aria-current"); });
+    link.setAttribute("aria-current", "true");
+  }
+
+  // Соседнее фото галереи: step = -1 (назад) или 1 (вперёд), по кругу.
+  // Возвращает миниатюру нового фото.
+  function stepPhoto(gallery, step) {
+    var links = Array.prototype.slice.call(gallery.querySelectorAll(".thumbs a"));
+    var current = links.indexOf(gallery.querySelector(".thumbs a[aria-current]"));
+    var next = links[(current + step + links.length) % links.length];
+    showPhoto(next);
+    // Скринридер зачитает подпись нового фото
+    var status = gallery.querySelector(".pd-image [aria-live]");
+    if (status) status.textContent = next.getAttribute("aria-label");
+    return next;
+  }
+
   // Миниатюра открывает фото в большой рамке, а не отдельной страницей
   document.querySelectorAll(".thumbs a").forEach(function (link) {
     link.addEventListener("click", function (event) {
       event.preventDefault();
-      var gallery = link.closest(".gallery");
-      var frame = gallery.querySelector(".pd-image");
-      var image = frame.querySelector("img");
-      image.src = link.href;
-      image.alt = link.getAttribute("aria-label");
-      frame.classList.toggle("full-photo", link.dataset.kind === "photo");
-      gallery.querySelectorAll(".thumbs a").forEach(function (other) { other.removeAttribute("aria-current"); });
-      link.setAttribute("aria-current", "true");
+      showPhoto(link);
     });
+  });
+
+  // Кнопки «назад/вперёд», стрелки клавиатуры и свайп по фото.
+  // Кнопки есть в разметке только у галерей, где больше одного фото.
+  document.querySelectorAll(".gallery").forEach(function (gallery) {
+    var buttons = gallery.querySelectorAll(".gnav");
+    if (!buttons.length) return;
+    buttons.forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        stepPhoto(gallery, Number(button.dataset.step));
+      });
+    });
+
+    // Стрелки влево/вправо, когда фокус на кнопке листания или миниатюре
+    gallery.addEventListener("keydown", function (event) {
+      var step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step || !event.target.closest(".gnav, .thumbs a")) return;
+      event.preventDefault();
+      var next = stepPhoto(gallery, step);
+      if (event.target.closest(".thumbs a")) next.focus(); // фокус идёт за выбранной миниатюрой
+    });
+
+    // Свайп по большому фото на телефоне: горизонтальный жест длиннее 40px
+    var frame = gallery.querySelector(".pd-image");
+    var startX = null, startY = null;
+    frame.addEventListener("touchstart", function (event) {
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    frame.addEventListener("touchend", function (event) {
+      if (startX === null) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      var dy = event.changedTouches[0].clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) stepPhoto(gallery, dx < 0 ? 1 : -1);
+    }, { passive: true });
   });
 
   // Кнопка «Запросить цену» раскрывает форму заявки и ставит курсор в первое поле
