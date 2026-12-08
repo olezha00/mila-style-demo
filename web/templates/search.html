@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "macros.html" as m with context %}
+{% block title %}{{ t.ui.search }}{% endblock %}
+{% block content %}
+{{ m.crumbs(t, lang_url, [(t.ui.search, None)]) }}
+<div class="page-head pad">
+  <h1>{{ t.ui.search }}</h1>
+</div>
+{# Поиск работает в браузере по готовому индексу index.json, сервер не нужен. #}
+<form class="search pad" role="search" data-index="{{ lang_url('search/index.json') }}"
+      data-found="{{ t.ui.search_found }}" data-empty="{{ t.ui.search_empty }}">
+  <input type="search" name="q" aria-label="{{ t.ui.search }}" placeholder="{{ t.ui.search_placeholder }}" autocomplete="off" maxlength="100">
+  <button class="btn" type="submit" aria-label="{{ t.ui.search }}">{{ m.icon("search") }}</button>
+</form>
+<noscript><p class="pad">{{ t.ui.search_nojs }} <a href="{{ lang_url('catalog/') }}">{{ t.ui.nav_catalog }}</a></p></noscript>
+<p class="search-status pad" aria-live="polite"></p>
+<div class="grid search-results"></div>
+{% endblock %}

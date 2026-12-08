@@ -1,4 +1,5 @@
 """Сборка сайта целиком: число страниц, ссылки, экранирование, политика безопасности."""
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urldefrag, urlparse
@@ -43,7 +44,7 @@ def test_relative():
 
 
 def test_page_count(site):
-    per_lang = 1 + 1 + 15 + 176 + 5  # главная, каталог, категории, товары, страницы
+    per_lang = 1 + 1 + 15 + 176 + 5 + 1  # главная, каталог, категории, товары, страницы, поиск
     assert len(site.pages) == per_lang * len(config.LANGS)
 
 
@@ -110,3 +111,14 @@ def test_assets_are_versioned(site):
     expected = site.version("static/css/site.css")
     assert f"static/css/site.css?v={expected}" in html
     assert "static/js/site.js?v=" in html
+
+
+@pytest.mark.parametrize("lang", config.LANGS)
+def test_search_index(site, lang):
+    """В индексе поиска есть каждый товар, и все ссылки и картинки ведут на существующие файлы."""
+    search_page = site.out / lang / "search"
+    entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
+    assert len(entries) == sum(len(c.products) for c in site.categories)
+    for entry in entries:
+        assert (search_page / entry["url"] / "index.html").resolve().is_file()
+        assert (search_page / entry["image"]).resolve().is_file()
