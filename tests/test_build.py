@@ -137,25 +137,39 @@ def test_product_gallery_by_color(site):
     assert html.count(" hidden>") >= len(product.colors) - 1
 
 
+# Товары, для которых загружены фото (content/images/photos/)
+PHOTO_MODELS = {("kurtki-uteplennye", "model-1396"), ("odezhda-dlya-personala-i-medicinskaya", "model-1781")}
+
+
+def test_product_gallery_single_color(site):
+    """У модели 1781 фото только для белого цвета; подпись галереи — «Цвет 1 из N», как у кнопки."""
+    product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", "model-1781")]
+    gallery = site.gallery(product)
+    assert list(gallery) == ["#ffffff"]
+    assert [p["view"] for p in gallery["#ffffff"]] == ["front", "back", "front-close", "detail", "scheme"]
+    html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
+    assert html.count('class="gallery"') == 1
+    assert f"Цвет 1 из {len(product.colors)}, детали" in html
+
+
 def test_products_without_photos_keep_scheme(site):
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
-    others = [p for c in site.categories for p in c.products if p is not product]
+    others = [p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS]
     assert all(site.gallery(p) == {} for p in others)
 
 
 def test_card_shows_first_photo(site):
-    """Карточка модели 1396 показывает первое фото галереи, остальные товары — схему."""
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
-    first_photo = next(iter(site.gallery(product).values()))[0]["file"]
-    assert site.cover(product) == first_photo
-    others = [p for c in site.categories for p in c.products if p is not product]
+    """Карточки товаров с фото показывают первое фото галереи, остальные товары — схему."""
+    for key in PHOTO_MODELS:
+        product = site.by_key[key]
+        first_photo = next(iter(site.gallery(product).values()))[0]["file"]
+        assert site.cover(product) == first_photo
+        html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
+        assert 'class="ph full-photo"' in html and first_photo in html
+    others = [p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS]
     assert all(site.cover(p) == p.image.removeprefix("images/") for p in others)
-    html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
-    assert 'class="ph full-photo"' in html and first_photo in html
     search_page = site.out / "ru" / "search"
     entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
-    photo_entries = [entry for entry in entries if entry["photo"]]
-    assert len(photo_entries) == 1 and photo_entries[0]["image"].endswith(first_photo)
+    assert sum(entry["photo"] for entry in entries) == len(PHOTO_MODELS)
 
 
 def test_gallery_script_uses_full_photo_class(site):
