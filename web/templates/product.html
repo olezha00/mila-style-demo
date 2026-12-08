@@ -12,7 +12,8 @@
   <div class="pd-media">
     {% for color, photos in gallery.items() %}
     {% set first = photos[0] %}
-    {% set color_label = t.ui.color_option.format(n=loop.index, total=loop.length) %}
+    {# Номер цвета — как у кнопки цвета: фото может быть не у всех цветов #}
+    {% set color_label = t.ui.color_option.format(n=product.colors.index(color) + 1, total=product.colors | length) %}
     <div class="gallery" data-color="{{ color }}"{% if not loop.first %} hidden{% endif %}>
       <div class="ph pd-image full-photo">
         <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
