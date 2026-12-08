@@ -139,19 +139,25 @@ def test_product_gallery_by_color(site):
 
 
 # Товары, для которых загружены фото (content/images/photos/)
-PHOTO_MODELS = {("kurtki-uteplennye", "model-1396"), ("odezhda-dlya-personala-i-medicinskaya", "model-1781")}
+PHOTO_MODELS = {
+    ("kurtki-uteplennye", "model-1396"),
+    ("odezhda-dlya-personala-i-medicinskaya", "model-1781"),
+    ("odezhda-dlya-personala-i-medicinskaya", "model-1573"),
+}
 
 
-def test_product_gallery_single_color(site):
-    """У модели 1781 фото только для белого цвета; подпись галереи — «Цвет 1 из N», как у кнопки."""
-    product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", "model-1781")]
+@pytest.mark.parametrize("slug", ["model-1781", "model-1573"])
+def test_product_gallery_single_color(site, slug):
+    """Фото только для белого цвета; подпись галереи — «Цвет K из N», как у кнопки цвета."""
+    product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", slug)]
     gallery = site.gallery(product)
     assert list(gallery) == ["#ffffff"]
     assert [p["view"] for p in gallery["#ffffff"]] == ["front", "back", "front-close", "detail", "scheme"]
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
     assert html.count('class="gallery" data-color') == 1
     assert html.count('class="gallery" data-scheme hidden') == 1  # схема для остальных цветов
-    assert f"Цвет 1 из {len(product.colors)}, детали" in html
+    white_number = product.colors.index("#ffffff") + 1
+    assert f"Цвет {white_number} из {len(product.colors)}, детали" in html
 
 
 def test_products_without_photos_keep_scheme(site):
@@ -188,6 +194,15 @@ def test_home_blocks_show_first_photo(site):
     html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
     assert '<section class="ph panel full-photo">' in html
     assert html.count(first_photo) >= 2  # панель первого экрана и плитка категории
+
+
+def test_home_staff_panel_shows_model_1573(site):
+    """Панель «Форма для персонала» на главной показывает первое фото модели 1573."""
+    product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", "model-1573")]
+    html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
+    hero = html[html.index('class="hero"'):html.index('class="chips')]
+    assert site.cover(product) in hero
+    assert "model-1781" not in hero
 
 
 @pytest.mark.parametrize("lang", config.LANGS)

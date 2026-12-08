@@ -38,7 +38,7 @@ CONTACTS = {
 }
 
 # Витрина на главной: (категория, модель).
-HERO = [("kurtki-uteplennye", "model-1396"), ("odezhda-dlya-personala-i-medicinskaya", "model-1781")]
+HERO = [("kurtki-uteplennye", "model-1396"), ("odezhda-dlya-personala-i-medicinskaya", "model-1573")]
 WHOLESALE_IMAGE = ("kostyumy-rabochie", "model-1740")
 FEATURED = [
     ("kurtki-uteplennye", "model-1396"),
