@@ -7,8 +7,8 @@
   <h1>{{ t.ui.search }}</h1>
 </div>
 {# Поиск работает в браузере по готовому индексу index.json, сервер не нужен. #}
-<form class="search pad" role="search" data-index="{{ lang_url('search/index.json') }}"
-      data-found="{{ t.ui.search_found }}" data-empty="{{ t.ui.search_empty }}">
+<form class="search pad" role="search" data-index="{{ url(versioned(lang ~ '/search/index.json')) }}"
+      data-found="{{ t.ui.search_found }}" data-empty="{{ t.ui.search_empty }}" data-error="{{ t.ui.search_error }}">
   <input type="search" name="q" aria-label="{{ t.ui.search }}" placeholder="{{ t.ui.search_placeholder }}" autocomplete="off" maxlength="100">
   <button class="btn" type="submit" aria-label="{{ t.ui.search }}">{{ m.icon("search") }}</button>
 </form>

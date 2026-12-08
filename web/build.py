@@ -128,8 +128,8 @@ class Site:
         self.render(lang, "quality/", "quality.html", certificates=self.certificates(), **common)
         self.render(lang, "partners/", "partners.html", logos=self.partner_logos(), **common)
         self.render(lang, "contacts/", "contacts.html", **common)
+        self.write_search_index(lang)  # до страницы поиска: ей нужен хеш индекса для ?v=
         self.render(lang, "search/", "search.html", **common)
-        self.write_search_index(lang)
 
     def write_search_index(self, lang):
         """Индекс для поиска в браузере: по записи на товар, ссылки относительно страницы поиска."""
