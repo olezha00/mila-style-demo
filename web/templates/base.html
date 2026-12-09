@@ -27,7 +27,7 @@
 <div class="promo">{{ t.ui.promo }} <a href="{{ lang_url('wholesale/') }}#request">{{ t.ui.promo_link }}</a></div>
 <header class="site-header">
   <div class="pad hd">
-    <a class="logo" href="{{ lang_url('') }}">{{ t.ui.site_name }}</a>
+    <a class="logo" href="{{ lang_url('') }}"><img src="{{ url(versioned('static/img/logo.svg')) }}" alt="{{ t.ui.site_name }}" width="177" height="36"></a>
     <nav class="main-nav" id="main-nav" aria-label="{{ t.ui.nav_label }}">
       {% for key, target in [("nav_catalog", "catalog/"), ("nav_wholesale", "wholesale/"), ("nav_about", "about/"), ("nav_quality", "quality/"), ("nav_partners", "partners/"), ("nav_contacts", "contacts/")] %}
       <a href="{{ lang_url(target) }}"{% if page.startswith(target) %} aria-current="page"{% endif %}>{{ t.ui[key] }}</a>
