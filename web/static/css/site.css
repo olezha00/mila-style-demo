@@ -8,9 +8,9 @@
   --line: #e5e5e5;
   --field: #f2f2f2;
   /* Акцент: тени кнопок, линии выбора и рамки фокуса, без больших синих заливок.
-     #335197 на белом — 7,6:1, на #f2f2f2 — 6,8:1. */
-  --accent: #335197;
-  --accent-on-dark: #9fb3e0; /* на --ink: 5,1:1 (сам --accent дал бы 1,4:1) */
+     Синий из логотипа #0026a6: на белом — 11,5:1, на #f2f2f2 — 10,3:1. */
+  --accent: #0026a6;
+  --accent-on-dark: #a8b8f0; /* на --ink: 5,5:1 (сам --accent дал бы 1,1:1) */
   --head: "Roboto Condensed", "Arial Narrow", sans-serif;
   --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -27,7 +27,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .skip { position: absolute; left: 8px; top: -60px; z-index: 20; background: var(--ink); color: #fff; padding: 10px 14px; }
 .skip:focus { top: 8px; }
 
-h1, h2, h3, .h1, .h2, .logo {
+h1, h2, h3, .h1, .h2 {
   font-family: var(--head); font-weight: 800; text-transform: uppercase;
   letter-spacing: -.01em; line-height: .95; margin: 0;
 }
@@ -47,7 +47,9 @@ h1, h2, h3, .h1, .h2, .logo {
 .promo a { color: var(--accent-on-dark); font-weight: 600; }
 .site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
 .hd { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; height: 64px; }
-.logo { font-size: 24px; text-decoration: none; letter-spacing: -.02em; }
+/* Логотип — вектор, перерисованный с фирменного знака; его синий взят как --accent. */
+.logo { display: block; line-height: 0; }
+.logo img { display: block; width: auto; height: 36px; }
 .main-nav { display: flex; justify-content: center; gap: 24px; font-weight: 600; font-size: 14px; }
 .main-nav > a { text-decoration: none; padding: 20px 0; border-bottom: 2px solid transparent; }
 .main-nav > a[aria-current] { border-color: var(--accent); }
