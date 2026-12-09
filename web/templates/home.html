@@ -4,10 +4,7 @@
 {% block content %}
 <h1 class="vh">{{ t.ui.site_name }}: {{ t.ui.tagline }}</h1>
 <section class="intro" aria-labelledby="intro-title">
-  <img src="{{ url('static/img/building-1200.jpg') }}"
-       srcset="{{ url('static/img/building-720.jpg') }} 720w, {{ url('static/img/building-1200.jpg') }} 1200w"
-       sizes="(max-width: 900px) 100vw, 58vw" width="1200" height="783"
-       alt="{{ t.ui.building_alt }}" loading="eager" decoding="async">
+  {{ m.building_photo(t, sizes="(max-width: 900px) 100vw, 58vw", loading="eager") }}
   <div class="copy">
     <p class="eyebrow">{{ t.ui.intro_label }}</p>
     <h2 id="intro-title">{{ t.ui.intro_title }}</h2>
