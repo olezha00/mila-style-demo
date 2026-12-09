@@ -307,3 +307,10 @@ dd { margin: 0; }
   * { scroll-behavior: auto !important; }
   .btn, .chips a, .cats .lbl { transition: none; }
 }
+
+/* Самые узкие экраны (320 px): Comfortaa широкий, и длинные слова вроде «прадпрыемстваў»
+   иначе рвались бы посреди слова. Уменьшаем крупные заголовки, чтобы слова влезали целиком. */
+@media (max-width: 360px) {
+  .h1, .h2,
+  .opt h1, .opt h2, .page-head h1, .prose h1, .buy h1, .panel h2, .intro h2, .sh h2 { font-size: 26px; }
+}
