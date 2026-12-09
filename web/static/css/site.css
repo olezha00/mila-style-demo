@@ -107,7 +107,8 @@ h1, h2, h3, .h1, .h2 {
 .chips a.on { background: #fff; border: 2px solid var(--ink); padding: 9px 15px; box-shadow: 4px 4px 0 var(--accent); }
 
 /* Заголовок секции */
-.sh { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-top: 48px; padding-bottom: 20px; }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 16px; padding-top: 48px; padding-bottom: 20px; }
+/* flex-wrap: на узком экране ссылка «Весь каталог» уходит под заголовок, а не за край экрана */
 .sh h2 { font-size: clamp(30px, 3.2vw, 44px); }
 .sh a { font-weight: 600; white-space: nowrap; }
 
@@ -251,7 +252,7 @@ dd { margin: 0; }
 .fcols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .fcols h2 { font-size: 18px; margin-bottom: 14px; }
 .fcols a { display: block; text-decoration: none; padding: 3px 0; }
-.site-footer address { font-style: normal; }
+.site-footer address { font-style: normal; overflow-wrap: anywhere; } /* длинный e-mail переносится, а не раздвигает колонку */
 .site-footer address p { margin: 0 0 6px; }
 .fbot { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid #d9d9d9; margin-top: 40px; padding-top: 16px; color: var(--muted); flex-wrap: wrap; }
 
