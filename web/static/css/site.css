@@ -49,7 +49,7 @@ h1, h2, h3, .h1, .h2 {
 .hd { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; height: 64px; }
 /* Логотип — вектор, перерисованный с фирменного знака; его синий взят как --accent. */
 .logo { display: block; line-height: 0; }
-.logo img { display: block; width: auto; height: 36px; }
+.logo img { display: block; height: auto; } /* 177×36 из атрибутов; на узком экране сужается без искажения */
 .main-nav { display: flex; justify-content: center; gap: 24px; font-weight: 600; font-size: 14px; }
 .main-nav > a { text-decoration: none; padding: 20px 0; border-bottom: 2px solid transparent; }
 .main-nav > a[aria-current] { border-color: var(--accent); }
