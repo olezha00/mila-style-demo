@@ -78,3 +78,11 @@
   {% if not endpoint %}<p class="form-hint">{{ t.ui.form_hint_mail.format(email=config.CONTACTS.email) }}</p>{% endif %}
 </form>
 {%- endmacro %}
+
+{# Фото здания предприятия: два размера, браузер сам выбирает подходящий по sizes #}
+{% macro building_photo(t, sizes, loading="lazy", class=None) -%}
+<img{% if class %} class="{{ class }}"{% endif %} src="{{ url('static/img/building-1200.jpg') }}"
+     srcset="{{ url('static/img/building-720.jpg') }} 720w, {{ url('static/img/building-1200.jpg') }} 1200w"
+     sizes="{{ sizes }}" width="1200" height="783"
+     alt="{{ t.ui.building_alt }}" loading="{{ loading }}" decoding="async">
+{%- endmacro %}
