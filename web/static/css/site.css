@@ -74,7 +74,8 @@ h1, h2, h3, .h1, .h2 {
 /* Главная: короткий блок о предприятии над панелями.
    Серая плитка с зазором 4px, как у панелей ниже, чтобы блок читался частью той же сетки. */
 .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 4px; margin-bottom: 4px; }
-.intro img { width: 100%; height: clamp(260px, 30vw, 440px); object-fit: cover; }
+/* Фото тянется на всю высоту блока: если текст справа выше, снизу не остаётся белой полосы */
+.intro img { width: 100%; height: 100%; min-height: clamp(260px, 30vw, 440px); object-fit: cover; }
 .intro .copy { background: var(--field); padding: clamp(24px, 4vw, 56px) max(3vw, 16px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .intro .eyebrow { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .intro h2 { font-size: clamp(28px, 3vw, 44px); }
@@ -285,6 +286,7 @@ dd { margin: 0; }
   .js .site-header.open .hd { height: auto; padding-top: 10px; }
   .js .menu-btn { display: grid; }
   .hero, .opt, .pd, .two, .intro { grid-template-columns: 1fr; }
+  .intro img { height: clamp(260px, 30vw, 440px); min-height: 0; } /* в столбик фото снова фиксированной высоты */
   .grid, .cats, .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fcols { grid-template-columns: 1fr 1fr; }
   .buy { position: static; padding: 8px max(3vw, 16px) 24px; }
@@ -294,7 +296,7 @@ dd { margin: 0; }
 @media (max-width: 600px) {
   .panel { aspect-ratio: auto; }
   .panel h2, .panel p { white-space: normal; } /* на узком экране панели идут столбиком, перенос не мешает */
-  .intro img { height: 220px; }
+  .intro img { height: 220px; min-height: 0; }
   .panel img { flex: none; height: 280px; padding: 24px 16px 0; }
   .panel .txt { padding: 20px 16px 28px; }
   .opt ul, .fcols { grid-template-columns: 1fr; }
