@@ -1,4 +1,4 @@
-/* Мила-Стиль. Дизайн «Ритейл»: белый, чёрный и синие детали, жирный узкий гротеск, сетка товаров от края до края.
+/* Мила-Стиль. Дизайн «Ритейл»: белый, чёрный и синие детали, округлый шрифт заголовков в тон рукописному логотипу, сетка товаров от края до края.
    Цвета образцов тканей лежат в colors.css (создаётся при сборке). */
 
 :root {
@@ -11,7 +11,7 @@
      Синий из логотипа #0026a6: на белом — 11,5:1, на #f2f2f2 — 10,3:1. */
   --accent: #0026a6;
   --accent-on-dark: #a8b8f0; /* на --ink: 5,5:1 (сам --accent дал бы 1,1:1) */
-  --head: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --head: Comfortaa, var(--body); /* округлый, с «л» домиком, как в логотипе */
   --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -28,8 +28,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .skip:focus { top: 8px; }
 
 h1, h2, h3, .h1, .h2 {
-  font-family: var(--head); font-weight: 800; text-transform: uppercase;
-  letter-spacing: -.01em; line-height: .95; margin: 0;
+  font-family: var(--head); font-weight: 700;
+  letter-spacing: -.02em; line-height: 1.1; margin: 0;
+  overflow-wrap: break-word; /* страховка: длинное слово переносится, а не вылезает за край */
 }
 
 /* Кнопки: белые в чёрной рамке с синей тенью. При наведении кнопка «вдавливается» в тень. */
@@ -122,7 +123,7 @@ h1, h2, h3, .h1, .h2 {
 /* Блок «Для предприятий» */
 .opt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 56px; }
 .opt .copy { background: var(--field); padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
-.opt h1, .opt h2 { font-size: clamp(40px, 5vw, 76px); }
+.opt h1, .opt h2 { font-size: clamp(32px, 4vw, 60px); } /* Comfortaa широкий: так «Для прадпрыемстваў» влезает в колонку */
 .opt .lead { margin: 0; color: var(--muted); font-size: 16px; max-width: 52ch; }
 .opt ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
 .opt li { border-top: 1px solid #d0d0d0; padding-top: 12px; color: var(--muted); }
@@ -161,12 +162,12 @@ h1, h2, h3, .h1, .h2 {
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-top: 48px; padding-bottom: 24px; align-items: start; }
 .prose p { font-size: 16px; max-width: 64ch; }
 .prose h1 { font-size: clamp(40px, 5vw, 72px); margin-bottom: 20px; }
-.quote { font-family: var(--head); font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1; }
+.quote { font-family: var(--head); font-weight: 700; font-size: 28px; line-height: 1.15; }
 .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 24px; }
 .two > .photo { margin-top: 0; aspect-ratio: auto; height: 100%; min-height: 320px; }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 4px; }
 .steps li { counter-increment: step; background: var(--field); padding: 20px 20px 20px 72px; position: relative; font-size: 16px; }
-.steps li::before { content: counter(step); position: absolute; left: 20px; top: 12px; font: 800 36px/1 var(--head); }
+.steps li::before { content: counter(step); position: absolute; left: 20px; top: 12px; font: 700 36px/1 var(--head); }
 .certs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .certs a { display: block; background: var(--field); padding: 8px; }
 .certs img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
@@ -178,7 +179,7 @@ h1, h2, h3, .h1, .h2 {
 .contacts dt { color: var(--faint); }
 .contacts dd { margin: 0; }
 .not-found { padding-top: 12vh; padding-bottom: 12vh; }
-.not-found .big { font: 800 120px/1 var(--head); margin: 0; }
+.not-found .big { font: 700 120px/1 var(--head); margin: 0; }
 .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* Карточка товара */
