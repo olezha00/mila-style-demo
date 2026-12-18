@@ -60,6 +60,7 @@ def test_manual_spec_translation_wins():
     {"scheme": "javascript:alert(1)//.jpg"},
     {"scheme": "https://example.com/x.jpg"},
     {"scheme": "/media/products/model-1.html"},
+    {"scheme": "/media/products/model-1.svg"},  # SVG может содержать скрипт
     {"slug": "../model-1"},
     {"slug": "Model 1"},
     {"category": "nope"},
@@ -120,3 +121,41 @@ def test_invalid_phone_stops_build(tmp_path):
     path.write_text(json.dumps(contacts), encoding="utf-8")
     with pytest.raises(ValueError):
         config.load_contacts(path)
+
+
+
+def texts_and_ui():
+    import translate
+    return translate.load_json(translate.TEXTS_FILE), translate.load_json(translate.I18N / "ui.json")
+
+
+def test_texts_are_valid():
+    import translate
+    translate.check_texts(*texts_and_ui())
+
+
+def missing_translation(texts):
+    del texts["en"]["promo"]
+
+
+def overrides_interface_label(texts):
+    for values in texts.values():
+        values["nav_home"] = "Главная"
+
+
+def string_became_list(texts):
+    texts["ru"]["promo"] = ["список"]
+
+
+def list_became_string(texts):
+    texts["ru"]["about_text"] = "строка"
+
+
+@pytest.mark.parametrize("change", [missing_translation, overrides_interface_label,
+                                    string_became_list, list_became_string])
+def test_invalid_texts_stop_build(change):
+    import translate
+    texts, ui = texts_and_ui()
+    change(texts)
+    with pytest.raises(ValueError):
+        translate.check_texts(texts, ui)

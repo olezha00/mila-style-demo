@@ -14,7 +14,8 @@ HEX_COLOR = re.compile(r"#[0-9a-f]{6}")
 REGULATION = re.compile(r"ТР ТС 0\d\d/2011")
 # Путь картинки, как его пишет админка: «/media/products/x.jpg».
 # Только простые имена без «..», чтобы путь не вышел за папку content/images.
-MEDIA_PATH = re.compile(r"/media/((?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:jpe?g|png|gif|webp|svg))")
+# SVG не принимаем: открытый напрямую, он выполняет скрипты на том же адресе, что и админка.
+MEDIA_PATH = re.compile(r"/media/((?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:jpe?g|png|gif|webp))")
 LANGS = ("ru", "be", "en")
 
 

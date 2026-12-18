@@ -102,6 +102,7 @@ def test_admin_page_is_safe():
     assert 'crossorigin="anonymous"' in attrs
     csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html)[1]
     assert "'unsafe-eval'" not in csp
-    assert "script-src 'self' https://unpkg.com;" in csp
+    # Скрипты только из пакетов, которые подгружает сама CMS, а не любой пакет с unpkg
+    assert "script-src 'self' https://unpkg.com/@sveltia/ https://unpkg.com/@shikijs/ https://unpkg.com/@sindresorhus/;" in csp
     assert "object-src 'none'" in csp and "base-uri 'none'" in csp
     assert '<meta name="robots" content="noindex">' in html

@@ -12,9 +12,28 @@ def load_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+# Тексты из админки могут быть строкой или списком строк (абзацы, шаги).
+LIST_TEXTS = {"ws_steps", "about_text", "quality_text"}
+
+
+def check_texts(texts, ui):
+    """Тексты из админки: те же ключи на каждом языке, без пересечения с надписями интерфейса."""
+    keys = set(texts["ru"])
+    for lang in ui:
+        if set(texts.get(lang, {})) != keys:
+            raise ValueError(f"{TEXTS_FILE}: на языке «{lang}» другой набор текстов, чем на русском")
+        if keys & set(ui[lang]):
+            raise ValueError(f"{TEXTS_FILE}: ключи {sorted(keys & set(ui[lang]))} уже есть в ui.json")
+        for key, value in texts[lang].items():
+            is_list = isinstance(value, list) and all(isinstance(item, str) for item in value)
+            if not (is_list if key in LIST_TEXTS else isinstance(value, str)):
+                raise ValueError(f"{TEXTS_FILE}: неверный тип значения «{key}» ({lang})")
+
+
 def load_ui():
     """Надписи интерфейса вместе с текстами страниц: {язык: {ключ: текст}}."""
     ui, texts = load_json(I18N / "ui.json"), load_json(TEXTS_FILE)
+    check_texts(texts, ui)
     return {lang: {**labels, **texts[lang]} for lang, labels in ui.items()}
 
 

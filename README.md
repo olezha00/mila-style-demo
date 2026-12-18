@@ -49,7 +49,8 @@ python -m http.server -d _site 8000   # открыть http://localhost:8000/ru/
 
 1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. **Repository access**: *Only select repositories* → `mila-style-demo`.
-3. **Permissions → Repository permissions → Contents**: *Read and write*. Остальное не нужно.
+3. **Permissions → Repository permissions → Contents**: *Read and write*. Остальное не нужно,
+   в том числе право **Workflows**: без него токен не может изменить сборку сайта.
 4. Срок действия — например, 90 дней. Скопируйте токен.
 5. На странице `/admin/` нажмите **Sign In Using Access Token** и вставьте токен.
    Кнопка «Sign In with GitHub» требует отдельного сервера авторизации и пока не настроена.
