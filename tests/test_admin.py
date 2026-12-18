@@ -97,9 +97,10 @@ def test_media_paths_match_build():
 def test_admin_page_is_safe():
     html = (ADMIN / "index.html").read_text(encoding="utf-8")
     scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", html, re.S)
-    assert len(scripts) == 1
-    attrs, body = scripts[0]
-    assert body.strip() == ""  # без встроенного кода
+    # CMS с unpkg и наши проверки перед сохранением; встроенного кода нет
+    assert [(attrs.split('src="')[1].split('"')[0], body.strip()) for attrs, body in scripts] == [
+        ("https://unpkg.com/@sveltia/cms@5.11.0/dist/sveltia-cms.js", ""), ("checks.js", "")]
+    attrs = scripts[0][0]
     # Версия закреплена, файл проверяется по хешу: подменённый на CDN код не запустится
     assert re.search(r'src="https://unpkg\.com/@sveltia/cms@\d+\.\d+\.\d+/dist/sveltia-cms\.js"', attrs)
     assert re.search(r'integrity="sha384-[A-Za-z0-9+/=]{64}"', attrs)
@@ -107,6 +108,6 @@ def test_admin_page_is_safe():
     csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html)[1]
     assert "'unsafe-eval'" not in csp
     # Скрипты только из пакетов, которые подгружает сама CMS, а не любой пакет с unpkg
-    assert "script-src 'self' https://unpkg.com/@sveltia/ https://unpkg.com/@shikijs/ https://unpkg.com/@sindresorhus/;" in csp
+    assert "script-src 'self' https://unpkg.com/@sveltia/ https://unpkg.com/@shikijs/ https://unpkg.com/@sindresorhus/ https://unpkg.com/immutable@5.2.1/;" in csp
     assert "object-src 'none'" in csp and "base-uri 'none'" in csp
     assert '<meta name="robots" content="noindex">' in html
