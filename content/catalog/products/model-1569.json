@@ -1,0 +1,30 @@
+{
+  "slug": "model-1569",
+  "category": "fartuki",
+  "order": 110,
+  "number": "1569",
+  "title_ru": "Фартук",
+  "title_be": "Фартух",
+  "title_en": "Apron",
+  "scheme": "/media/products/fartuki__model-1569.jpg",
+  "colors": [
+    "#a67458",
+    "#ffe0c1",
+    "#7be41a",
+    "#a5f2db"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 53%, полиэфир 44%, спандекс 3%, плотность 160 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "model--017",
+  "category": "rukavicy",
+  "order": 10,
+  "number": "017",
+  "title_ru": "Рукавицы с поролоном",
+  "title_be": "Рукавіцы з паралонам",
+  "title_en": "Foam-padded mittens",
+  "scheme": "/media/products/rukavicy__model--017.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 60%, полиэфир 40%, плотность 245 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Мв"
+  ],
+  "logo_note": false
+}

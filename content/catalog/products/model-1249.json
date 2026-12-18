@@ -1,0 +1,25 @@
+{
+  "slug": "model-1249",
+  "category": "fartuki",
+  "order": 30,
+  "number": "1249",
+  "title_ru": "Фартук клеенчатый",
+  "title_be": "Фартух цыратавы",
+  "title_en": "Oilcloth apron",
+  "scheme": "/media/products/fartuki__model-1249.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "material",
+      "value": "клеенка столовая виниллайт",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

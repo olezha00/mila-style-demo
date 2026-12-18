@@ -1,0 +1,33 @@
+{
+  "slug": "model-1794",
+  "category": "kostyumy-rabochie",
+  "order": 250,
+  "number": "1794",
+  "title_ru": "Костюм мужской (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі (куртка, штаны)",
+  "title_en": "Men's suit (jacket, trousers)",
+  "scheme": "/media/products/kostyumy-rabochie__model-1794.jpg",
+  "colors": [
+    "#71717a",
+    "#003399",
+    "#000000",
+    "#d3edff",
+    "#ff0000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 74%, полиэфир 26%, плотность 250 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "ЗМи"
+  ],
+  "logo_note": false
+}

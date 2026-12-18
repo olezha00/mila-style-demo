@@ -1,0 +1,31 @@
+{
+  "slug": "komplekt-suvenirnyj",
+  "category": "bele-stolovoe",
+  "order": 10,
+  "number": "",
+  "title_ru": "Комплект сувенирный",
+  "title_be": "Сувенірны камплект",
+  "title_en": "Souvenir set",
+  "scheme": "/media/products/bele-stolovoe__komplekt-suvenirnyj.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "set",
+      "value": "салфетка 40×80 — 1 шт, салфетка 33×33 — 6 шт",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "fabric",
+      "value": "лен 100%, плотность 170 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

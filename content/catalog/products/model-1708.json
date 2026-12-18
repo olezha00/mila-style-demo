@@ -1,0 +1,37 @@
+{
+  "slug": "model-1708",
+  "category": "kostyumy-rabochie",
+  "order": 210,
+  "number": "1708",
+  "title_ru": "Костюм мужской (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі (куртка, штаны)",
+  "title_en": "Men's suit (jacket, trousers)",
+  "scheme": "/media/products/kostyumy-rabochie__model-1708.jpg",
+  "colors": [
+    "#000000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "рамид 100%, плотность 240 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Нл",
+    "Нм",
+    "С"
+  ],
+  "logo_note": false
+}

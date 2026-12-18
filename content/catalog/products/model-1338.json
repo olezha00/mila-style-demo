@@ -1,0 +1,48 @@
+{
+  "slug": "model-1338",
+  "category": "kurtki-uteplennye",
+  "order": 80,
+  "number": "1338",
+  "title_ru": "Куртка утепленная",
+  "title_be": "Куртка ўцепленая",
+  "title_en": "Insulated jacket",
+  "scheme": "/media/products/kurtki-uteplennye__model-1338.jpg",
+  "colors": [
+    "#336666",
+    "#990033"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 74%, полиэфир 26%, плотность 295 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

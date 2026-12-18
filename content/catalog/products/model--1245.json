@@ -1,0 +1,25 @@
+{
+  "slug": "model--1245",
+  "category": "golovnye-ubory",
+  "order": 60,
+  "number": "1245",
+  "title_ru": "Подшлемник трикотажный",
+  "title_be": "Падшлемнік трыкатажны",
+  "title_en": "Knitted balaclava",
+  "scheme": "/media/products/golovnye-ubory__model--1245.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "knit",
+      "value": "хлопок 95%, лайкра 5%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

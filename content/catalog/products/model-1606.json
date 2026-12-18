@@ -1,0 +1,31 @@
+{
+  "slug": "model-1606",
+  "category": "golovnye-ubory",
+  "order": 70,
+  "number": "1606",
+  "title_ru": "Шапка утепленная",
+  "title_be": "Шапка ўцепленая",
+  "title_en": "Insulated hat",
+  "scheme": "/media/products/golovnye-ubory__model-1606.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "knit",
+      "value": "ПАН 70%, шерсть 30%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "флис",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

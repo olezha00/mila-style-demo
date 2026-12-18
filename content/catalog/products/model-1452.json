@@ -1,0 +1,27 @@
+{
+  "slug": "model-1452",
+  "category": "golovnye-ubory",
+  "order": 150,
+  "number": "1452",
+  "title_ru": "Кепка",
+  "title_be": "Кепка",
+  "title_en": "Cap",
+  "scheme": "/media/products/golovnye-ubory__model-1452.jpg",
+  "colors": [
+    "#ffffff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

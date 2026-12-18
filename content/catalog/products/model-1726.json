@@ -1,0 +1,33 @@
+{
+  "slug": "model-1726",
+  "category": "zhilety",
+  "order": 70,
+  "number": "1726",
+  "title_ru": "Жилет сигнальный",
+  "title_be": "Камізэлька сігнальная",
+  "title_en": "High-visibility vest",
+  "scheme": "/media/products/zhilety__model-1726.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Со"
+  ],
+  "logo_note": false
+}

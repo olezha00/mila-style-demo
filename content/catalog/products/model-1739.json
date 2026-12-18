@@ -1,0 +1,30 @@
+{
+  "slug": "model-1739",
+  "category": "xalaty",
+  "order": 90,
+  "number": "1739",
+  "title_ru": "Халат женский",
+  "title_be": "Халат жаночы",
+  "title_en": "Women's work coat",
+  "scheme": "/media/products/xalaty__model-1739.jpg",
+  "colors": [
+    "#ffffff",
+    "#ffe0c1",
+    "#33cc66",
+    "#a5f2db"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 53%, полиэфир 44%, спандекс 3%, плотность 160 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "model-1179-2a",
+  "category": "golovnye-ubory",
+  "order": 10,
+  "number": "1179-2А",
+  "title_ru": "Кепка х/б",
+  "title_be": "Кепка баваўняная",
+  "title_en": "Cotton cap",
+  "scheme": "/media/products/golovnye-ubory__model-1179-2a.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "ЗМи"
+  ],
+  "logo_note": false
+}

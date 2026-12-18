@@ -1,0 +1,33 @@
+{
+  "slug": "model-1720",
+  "category": "zhilety",
+  "order": 90,
+  "number": "1720",
+  "title_ru": "Жилет сигнальный",
+  "title_be": "Камізэлька сігнальная",
+  "title_en": "High-visibility vest",
+  "scheme": "/media/products/zhilety__model-1720.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 100%, плотность 100 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [
+    "Со"
+  ],
+  "logo_note": false
+}

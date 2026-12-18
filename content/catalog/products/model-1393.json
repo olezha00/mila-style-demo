@@ -1,0 +1,42 @@
+{
+  "slug": "model-1393",
+  "category": "kostyumy-rabochie",
+  "order": 20,
+  "number": "1393",
+  "title_ru": "Костюм мужской (куртка, полукомбинезон)",
+  "title_be": "Касцюм мужчынскі (куртка, паўкамбінезон)",
+  "title_en": "Men's suit (jacket, bib overalls)",
+  "scheme": "/media/products/kostyumy-rabochie__model-1393.jpg",
+  "colors": [
+    "#006666",
+    "#71717a",
+    "#911b3c",
+    "#003399",
+    "#ffcc00",
+    "#ffff00",
+    "#3366cc",
+    "#ff0000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 270 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "ЗМи"
+  ],
+  "logo_note": false
+}

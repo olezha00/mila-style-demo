@@ -1,53 +1,51 @@
-"""Загрузка каталога из content/catalog.json и приведение данных в аккуратный вид.
+"""Каталог из content/catalog/: категории и по файлу на модель.
 
-Исходные описания на старом сайте набраны вручную: разные тире и пробелы, опечатки,
-регламенты то в отдельной строке, то внутри значения. Здесь всё это разбирается
-в структуру, с которой удобно работать в шаблонах и переводить на другие языки.
+Файлы правятся в админке (Sveltia CMS, см. web/admin/config.yml), поэтому всё,
+что в них записано, считается непроверенным вводом. Ошибка в данных останавливает
+сборку с понятным сообщением, и сломанный каталог не попадает на сайт.
 """
 import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+SLUG = re.compile(r"[a-z0-9]+(-+[a-z0-9]+)*")
 HEX_COLOR = re.compile(r"#[0-9a-f]{6}")
-REGULATION = re.compile(r"т[рp]\s*тс\s*(0\d\d)\s*/\s*2011", re.IGNORECASE)
+REGULATION = re.compile(r"ТР ТС 0\d\d/2011")
+# Путь картинки, как его пишет админка: «/media/products/x.jpg».
+# Только простые имена без «..», чтобы путь не вышел за папку content/images.
+MEDIA_PATH = re.compile(r"/media/((?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:jpe?g|png|gif|webp|svg))")
+LANGS = ("ru", "be", "en")
 
-# Подпись в описании → ключ характеристики. Ключи переводятся в i18n/catalog_terms.json.
-SPEC_LABELS = {
-    "ткань": "fabric",
-    "основная ткань": "fabric",
-    "ткань верха": "outer",
-    "ткань защитных накладок": "pads",
-    "подкладка": "lining",
-    "сьемная подстежка": "liner",
-    "съемная подстежка": "liner",
-    "утеплитель": "insulation",
-    "прикладные материалы": "trims",
-    "материал": "material",
-    "материал - трикотаж": "knit",
-    "материал- трикотаж": "knit",
-    "защитные свойства": "protection",
-}
 
-# Опечатки в названиях изделий на старом сайте.
-TITLE_FIXES = {"кур": "куртка утепленная", "кутрка утепленная": "куртка утепленная"}
+class ContentError(ValueError):
+    """Ошибка в файлах контента: сообщение говорит, какой файл и какое поле поправить."""
 
 
 @dataclass
 class Spec:
     key: str
-    value: str  # нормализованный текст на русском
+    value: str  # текст на русском
+    translations: dict  # перевод, заданный вручную: {"be": ..., "en": ...}; пусто — переводит словарь
+
+
+@dataclass
+class Photo:
+    color: str
+    view: str  # ракурс, ключ photo_views в ui.json
+    file: str  # путь относительно content/images
 
 
 @dataclass
 class Product:
     slug: str
     category_slug: str
+    order: int
     number: str  # «1396» из «Модель 1396»; пусто, если у изделия собственное имя
-    name_ru: str
-    title_key: str  # нормализованное название изделия, ключ для перевода
-    image: str  # путь относительно content/
+    titles: dict  # {"ru": ..., "be": ..., "en": ...}
+    image: str  # схема изделия, путь относительно content/images
     colors: list
+    photos: list
     specs: list
     regulations: list
     protection: list
@@ -61,115 +59,140 @@ class Product:
 @dataclass
 class Category:
     slug: str
-    name_ru: str
+    names: dict  # {"ru": ..., "be": ..., "en": ...}
     products: list = field(default_factory=list)
 
     @property
     def path(self):
         return f"catalog/{self.slug}/"
 
-    @property
-    def cover(self):
-        return self.products[0].image
+
+def read_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ContentError(f"{path}: файл повреждён ({error})") from error
 
 
-def normalize_value(text):
-    """Единое написание составов: «хлопок - 51 %» → «хлопок 51%», «г/м2» → «г/м²»."""
-    text = text.replace("полиэстер", "полиэфир").replace("лён", "лен")
-    text = re.sub(r"(?<=[^\W\d])\s*-\s*(?=\d)", " ", text)  # «хлопок - 51%», но не «40х80 - 1 шт»
-    text = re.sub(r"(\d)\s*%", r"\1%", text)
-    text = re.sub(r"г/м\s*[2²]", "г/м²", text)
-    text = re.sub(r"(\d)\s*г/м²", "\\1\u00a0г/м²", text)  # неразрывный пробел перед единицей
-    text = re.sub(r",?\s*плотность\s*-?\s*(?=,|$)", "", text)  # «плотность» без числа
-    text = re.sub(r"\s*(?<!\d),(?!\d)[\s,]*", ", ", text)  # запятая в «0,45» остаётся
-    text = re.sub(r"(\d)\s*[хx]\s*(\d)", r"\1×\2", text)  # размеры «40х80» → «40×80»
-    text = re.sub(r"\s+-\s+", " — ", text)  # оставшийся дефис с пробелами — это тире
-    text = re.sub(r"[^\S\u00a0]+", " ", text)  # схлопываем пробелы, кроме неразрывного
-    return text.strip(" ,.")
+def text(record, key, where, required=True):
+    value = record.get(key)
+    if value is None:
+        value = ""
+    if not isinstance(value, str):
+        raise ContentError(f"{where}: поле «{key}» должно быть текстом")
+    value = value.strip()
+    if required and not value:
+        raise ContentError(f"{where}: не заполнено поле «{key}»")
+    return value
 
 
-def normalize_title(title):
-    key = re.sub(r"\s+", " ", title.strip().lower())
-    key = re.sub(r"\(\s+", "(", key)
-    key = re.sub(r",(?=\S)", ", ", key)
-    return TITLE_FIXES.get(key, key)
+def translations(record, prefix, where):
+    return {lang: text(record, f"{prefix}_{lang}", where) for lang in LANGS}
 
 
-def parse_description(lines):
-    """Разбирает строки описания (без первой, где повторяется название)."""
-    specs, regulations, logo_note = [], [], False
-
-    def take_regulations(text):
-        for number in REGULATION.findall(text):
-            reg = f"ТР ТС {number}/2011"
-            if reg not in regulations:
-                regulations.append(reg)
-        return REGULATION.sub("", text)
-
-    for raw in lines:
-        line = take_regulations(raw.strip())
-        if not line.strip(" ,."):
-            continue
-        lower = line.lower()
-        if lower.startswith("цвет") or lower.startswith("возможен"):
-            continue  # цвета показываем образцами, а про выбор цвета пишем всегда
-        if "логотип" in lower:
-            logo_note = True
-            continue
-        label, sep, value = line.partition(":")
-        key = SPEC_LABELS.get(label.strip().lower()) if sep else None
-        if key:
-            value = normalize_value(value)
-            if value:
-                specs.append(Spec(key, value))
-        elif lower.startswith("плотность") and specs:
-            specs[-1].value = normalize_value(f"{specs[-1].value}, {line}")
-        else:
-            specs.append(Spec("set", normalize_value(line.strip("() "))))
-    return specs, regulations, logo_note
+def media_file(value, content_dir, where):
+    """«/media/products/x.jpg» → «products/x.jpg». Файл должен лежать в content/images."""
+    match = MEDIA_PATH.fullmatch(value or "")
+    if not match:
+        raise ContentError(f"{where}: неверный путь к картинке «{value}»")
+    if not (Path(content_dir) / "images" / match[1]).is_file():
+        raise ContentError(f"{where}: нет файла {value}")
+    return match[1]
 
 
-def split_protection(specs):
-    """Коды защитных свойств выносим из списка характеристик в отдельное поле."""
-    codes = []
-    for spec in specs:
-        if spec.key == "protection":
-            codes += [c.strip(" .") for c in spec.value.split(",") if c.strip(" .")]
-    return [s for s in specs if s.key != "protection"], codes
+def choice(value, allowed, where, name):
+    if value not in allowed:
+        raise ContentError(f"{where}: недопустимое значение «{value}» в поле «{name}»")
+    return value
 
 
-def unique_colors(raw):
-    colors = []
-    for color in raw:
-        color = color.lower()
-        if HEX_COLOR.fullmatch(color) and color not in colors:
-            colors.append(color)
-    return colors
+def unique(values, where, name):
+    if len(set(values)) != len(values):
+        raise ContentError(f"{where}: в поле «{name}» есть повторы")
+    return values
 
 
-def load(content_dir):
-    data = json.loads((Path(content_dir) / "catalog.json").read_text(encoding="utf-8"))
+def load_categories(content_dir):
+    where = "content/catalog/categories.json"
     categories = []
-    for raw_cat in data["categories"]:
-        category = Category(raw_cat["slug"], raw_cat["name"].strip())
-        for raw in raw_cat["products"]:
-            lines = raw["description"].split("\n")
-            specs, regulations, logo_note = parse_description(lines[1:])
-            specs, protection = split_protection(specs)
-            name = raw["name"].strip()
-            number = name.removeprefix("Модель ").strip() if name.startswith("Модель ") else ""
-            category.products.append(Product(
-                slug=raw["slug"],
-                category_slug=category.slug,
-                number=number,
-                name_ru=name,
-                title_key=normalize_title(raw["title"] or lines[0]),
-                image=raw["images"][0]["file"],
-                colors=unique_colors(raw["color_swatches"]),
-                specs=specs,
-                regulations=regulations,
-                protection=protection,
-                logo_note=logo_note,
-            ))
-        categories.append(category)
-    return categories, data["pages"]
+    for raw in read_json(Path(content_dir) / "catalog" / "categories.json")["categories"]:
+        slug = text(raw, "slug", where)
+        if not SLUG.fullmatch(slug):
+            raise ContentError(f"{where}: адрес категории «{slug}» — только латиница, цифры и дефис")
+        categories.append(Category(slug, translations(raw, "name", f"{where}, «{slug}»")))
+    unique([c.slug for c in categories], where, "slug")
+    return categories
+
+
+def load_product(path, content_dir, rules):
+    raw = read_json(path)
+    where = f"content/catalog/products/{path.name}"
+    slug = text(raw, "slug", where)
+    if not SLUG.fullmatch(slug):
+        raise ContentError(f"{where}: адрес модели «{slug}» — только латиница, цифры и дефис")
+    order = raw.get("order", 0)
+    if not isinstance(order, int) or isinstance(order, bool):
+        raise ContentError(f"{where}: порядок должен быть целым числом")
+
+    colors = [c.lower() for c in raw.get("colors") or []]
+    for color in colors:
+        if not HEX_COLOR.fullmatch(color):
+            raise ContentError(f"{where}: цвет «{color}» должен быть в виде #rrggbb")
+    unique(colors, where, "colors")
+
+    photos = []
+    for photo in raw.get("photos") or []:
+        color = text(photo, "color", where).lower()
+        photos.append(Photo(
+            color=choice(color, colors, where, "фото: цвет (сначала добавьте цвет в список цветов)"),
+            view=choice(text(photo, "view", where), rules["views"], where, "фото: ракурс"),
+            file=media_file(photo.get("image"), content_dir, where),
+        ))
+
+    specs = []
+    for spec in raw.get("specs") or []:
+        manual = {lang: text(spec, f"value_{lang}", where, required=False) for lang in ("be", "en")}
+        specs.append(Spec(
+            key=choice(text(spec, "key", where), rules["spec_keys"], where, "характеристика"),
+            value=text(spec, "value", where),
+            translations={lang: value for lang, value in manual.items() if value},
+        ))
+
+    regulations = unique(raw.get("regulations") or [], where, "regulations")
+    for reg in regulations:
+        if not isinstance(reg, str) or not REGULATION.fullmatch(reg):
+            raise ContentError(f"{where}: регламент «{reg}» должен быть в виде «ТР ТС 019/2011»")
+    protection = unique(raw.get("protection") or [], where, "protection")
+    for code in protection:
+        choice(code, rules["protection"], where, "защитные свойства")
+
+    return Product(
+        slug=slug,
+        category_slug=text(raw, "category", where),
+        order=order,
+        number=text(raw, "number", where, required=False),
+        titles=translations(raw, "title", where),
+        image=media_file(raw.get("scheme"), content_dir, where),
+        colors=colors,
+        photos=photos,
+        specs=specs,
+        regulations=regulations,
+        protection=protection,
+        logo_note=raw.get("logo_note") is True,
+    )
+
+
+def load(content_dir, rules):
+    """Категории с товарами по порядку. rules — допустимые значения полей:
+    {"views": ракурсы фото, "spec_keys": ключи характеристик, "protection": коды защиты}."""
+    categories = load_categories(content_dir)
+    by_slug = {c.slug: c for c in categories}
+    products = [load_product(p, content_dir, rules)
+                for p in sorted((Path(content_dir) / "catalog" / "products").glob("*.json"))]
+    unique([p.slug for p in products], "content/catalog/products", "slug")
+    for product in sorted(products, key=lambda p: (p.order, p.slug)):
+        category = by_slug.get(product.category_slug)
+        if category is None:
+            raise ContentError(f"Модель {product.slug}: нет категории «{product.category_slug}»")
+        category.products.append(product)
+    return [c for c in categories if c.products]  # пустую категорию не показываем, пока в ней нет моделей

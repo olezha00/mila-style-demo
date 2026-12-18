@@ -1,0 +1,44 @@
+{
+  "slug": "model-1529a",
+  "category": "zhilety",
+  "order": 60,
+  "number": "1529А",
+  "title_ru": "Жилет женский утепленный",
+  "title_be": "Камізэлька жаночая ўцепленая",
+  "title_en": "Women's insulated vest",
+  "scheme": "/media/products/zhilety__model-1529a.jpg",
+  "colors": [
+    "#c8cdd0",
+    "#003399",
+    "#660033",
+    "#663366"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "полиэфир 100%, плотность 170 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

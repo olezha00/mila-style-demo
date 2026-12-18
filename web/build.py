@@ -1,6 +1,7 @@
 """Сборка статического сайта: python web/build.py --out _site
 
-Каталог и тексты берутся из content/ и web/i18n/, шаблоны — из web/templates/.
+Каталог и тексты страниц берутся из content/ (их правят в админке, web/admin/),
+надписи интерфейса — из web/i18n/, шаблоны — из web/templates/.
 Все ссылки относительные, поэтому сайт работает и в подпапке GitHub Pages, и локально.
 """
 import argparse
@@ -15,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 import catalog
 import config
-from translate import Translator
+from translate import TERMS, UI, Translator
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -32,12 +33,23 @@ def color_class(color):
     return "c-" + color.lstrip("#")
 
 
+def catalog_rules():
+    """Допустимые значения полей товара: те, для которых есть подписи и переводы."""
+    return {
+        "views": set(UI[config.DEFAULT_LANG]["photo_views"]) - {"scheme"},
+        "spec_keys": set(TERMS["spec_labels"]) - {"regulations"},
+        "protection": set(TERMS["protection"]),
+    }
+
+
 class Site:
     def __init__(self, out):
         self.out = Path(out)
-        self.categories, self.content_pages = catalog.load(CONTENT)
+        self.categories = catalog.load(CONTENT, catalog_rules())
         self.by_key = {(c.slug, p.slug): p for c in self.categories for p in c.products}
         self.by_slug = {c.slug: c for c in self.categories}
+        self.product_by_slug = {p.slug: p for c in self.categories for p in c.products}
+        self.home = json.loads((CONTENT / "home.json").read_text(encoding="utf-8"))
         self.env = Environment(
             loader=FileSystemLoader(WEB / "templates"),
             autoescape=select_autoescape(["html", "xml"]),
@@ -51,8 +63,15 @@ class Site:
 
     # --- данные для шаблонов -------------------------------------------------
 
-    def products(self, keys):
-        return [self.by_key[k] for k in keys]
+    def product(self, slug):
+        """Модель, выбранная в настройках главной (content/home.json)."""
+        if slug not in self.product_by_slug:
+            raise catalog.ContentError(f"content/home.json: нет модели «{slug}»")
+        return self.product_by_slug[slug]
+
+    def products(self, slugs):
+        """Модели для витрины; удалённые из каталога пропускаем, чтобы не ломать главную."""
+        return [self.product_by_slug[s] for s in slugs if s in self.product_by_slug]
 
     def similar(self, product):
         siblings = self.by_slug[product.category_slug].products
@@ -61,20 +80,15 @@ class Site:
         return others[: config.SIMILAR_COUNT]
 
     def gallery(self, product):
-        """Фото товара по цветам: {цвет: [фото..., схема]}.
+        """Фото товара по цветам в порядке списка цветов: {цвет: [фото..., схема]}.
 
-        Фото лежат в content/images/photos/<категория>/<модель>/<цвет без #>/ и идут
-        по имени файла: «1-front.jpg», «2-back.jpg»… Часть после номера — ракурс
-        (ключ photo_views в ui.json). Схема товара всегда последняя.
+        Фото идут в том порядке, в каком их расставили в админке. Схема товара всегда последняя.
         """
-        folder = Path("photos") / product.category_slug / product.slug
-        scheme = {"file": product.image.removeprefix("images/"), "view": "scheme"}
+        scheme = {"file": product.image, "view": "scheme"}
         result = {}
         for color in product.colors:
-            files = sorted((CONTENT / "images" / folder / color.lstrip("#")).glob("*.jpg"))
-            if files:
-                photos = [{"file": (folder / color.lstrip("#") / f.name).as_posix(),
-                           "view": f.stem.split("-", 1)[1]} for f in files]
+            photos = [{"file": p.file, "view": p.view} for p in product.photos if p.color == color]
+            if photos:
                 result[color] = photos + [scheme]
         return result
 
@@ -84,14 +98,14 @@ class Site:
         if gallery:
             first_color = next(iter(gallery.values()))
             return first_color[0]["file"]
-        return product.image.removeprefix("images/")
+        return product.image
 
     def certificates(self):
         return sorted(p.name for p in (CONTENT / "images" / "site").glob("0[0-9][0-9].jpg"))
 
     def partner_logos(self):
-        images = self.content_pages["partners"]["images"]
-        return [Path(img["file"]).name for img in images if "logo.png" not in img["file"]]
+        logos = json.loads((CONTENT / "partners.json").read_text(encoding="utf-8"))["logos"]
+        return [catalog.media_file(logo, CONTENT, "content/partners.json") for logo in logos]
 
     # --- вывод ---------------------------------------------------------------
 
@@ -133,6 +147,7 @@ class Site:
 
     def copy_assets(self):
         shutil.copytree(WEB / "static", self.out / "static")
+        shutil.copytree(WEB / "admin", self.out / "admin")  # админка: страница CMS и её настройки
         shutil.copytree(CONTENT / "images", self.out / "media")
         colors = sorted({c for cat in self.categories for p in cat.products for c in p.colors})
         rules = "".join(f".{color_class(c)}{{background:{c}}}\n" for c in colors)
@@ -140,17 +155,17 @@ class Site:
 
     def render_language(self, lang):
         common = {"categories": self.categories}
-        self.render(lang, "", "home.html", hero=self.products(config.HERO),
-                    featured=self.products(config.FEATURED),
-                    wholesale_image=self.by_key[config.WHOLESALE_IMAGE], **common)
+        wholesale_image = self.product(self.home["wholesale_image"])
+        self.render(lang, "", "home.html", hero=[self.product(slug) for slug in self.home["hero"]],
+                    featured=self.products(self.home["featured"]),
+                    wholesale_image=wholesale_image, **common)
         self.render(lang, "catalog/", "catalog.html", **common)
         for category in self.categories:
             self.render(lang, category.path, "category.html", category=category, **common)
             for product in category.products:
                 self.render(lang, product.path, "product.html", product=product, category=category,
                             similar=self.similar(product), gallery=self.gallery(product), **common)
-        self.render(lang, "wholesale/", "wholesale.html",
-                    wholesale_image=self.by_key[config.WHOLESALE_IMAGE], **common)
+        self.render(lang, "wholesale/", "wholesale.html", wholesale_image=wholesale_image, **common)
         self.render(lang, "about/", "about.html", **common)
         self.render(lang, "quality/", "quality.html", certificates=self.certificates(), **common)
         self.render(lang, "partners/", "partners.html", logos=self.partner_logos(), **common)

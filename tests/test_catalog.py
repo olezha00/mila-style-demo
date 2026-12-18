@@ -1,10 +1,10 @@
-"""Разбор и перевод данных каталога."""
+"""Данные каталога из content/catalog/ и их переводы."""
 import re
 
 import pytest
 
 import catalog
-from build import CONTENT
+from build import CONTENT, catalog_rules
 from translate import TERMS, UI, Translator, plural_index
 
 CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
@@ -12,22 +12,10 @@ CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
 
 @pytest.fixture(scope="module")
 def categories():
-    cats, _ = catalog.load(CONTENT)
-    return cats
+    return catalog.load(CONTENT, catalog_rules())
 
 
-@pytest.mark.parametrize("raw, expected", [
-    ("хлопок -51%, полиэфир -49%, плотность -210 г/м2,", "хлопок 51%, полиэфир 49%, плотность 210 г/м²"),
-    ("полиэстер - 100 %", "полиэфир 100%"),
-    ("хлопок - 50%, полиэфир - 50%,, плотность - ,", "хлопок 50%, полиэфир 50%"),
-    ("винилискожа , толщина - 0,45 см", "винилискожа, толщина 0,45 см"),
-    ("салфетка 40х80 - 1 шт", "салфетка 40×80 — 1 шт"),
-])
-def test_normalize_value(raw, expected):
-    assert catalog.normalize_value(raw) == expected
-
-
-def test_regulations_are_extracted(categories):
+def test_regulations_are_separate(categories):
     product = next(p for c in categories for p in c.products if p.slug == "model-1396")
     assert product.regulations == ["ТР ТС 019/2011"]
     assert product.protection == ["Тн"]
@@ -50,9 +38,9 @@ def test_every_product_is_translated(categories, lang):
     for category in categories:
         assert t.category(category)
         for product in category.products:
-            assert product.title_key in TERMS["titles"], product.title_key
+            assert t.title(product), product.slug
             if lang == "en":
-                texts = [t.name(product), t.title(product)] + [t.spec_value(s.value) for s in product.specs]
+                texts = [t.name(product), t.title(product)] + [t.spec_value(s) for s in product.specs]
                 assert not any(CYRILLIC.search(text) for text in texts), (product.slug, texts)
 
 
@@ -97,9 +85,8 @@ def test_every_word_in_specs_has_term(categories):
 
 
 def test_dictionaries_are_complete():
-    for section in ("categories", "spec_labels", "protection"):
+    for section in ("spec_labels", "protection"):
         for key, langs in TERMS[section].items():
             assert set(langs) == {"ru", "be", "en"}, (section, key)
-    for section in ("titles", "terms"):
-        for key, langs in TERMS[section].items():
-            assert {"be", "en"} <= set(langs), (section, key)
+    for key, langs in TERMS["terms"].items():
+        assert {"be", "en"} <= set(langs), ("terms", key)

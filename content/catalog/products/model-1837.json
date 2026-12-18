@@ -1,0 +1,28 @@
+{
+  "slug": "model-1837",
+  "category": "bele-natelnoe",
+  "order": 30,
+  "number": "1837",
+  "title_ru": "Белье нательное",
+  "title_be": "Бялізна нацельная",
+  "title_en": "Thermal underwear set",
+  "scheme": "/media/products/bele-natelnoe__model-1837.jpg",
+  "colors": [
+    "#a6bfae",
+    "#d1dad6"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 92%, спандекс 2%, плотность 200 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

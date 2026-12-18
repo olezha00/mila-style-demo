@@ -1,0 +1,27 @@
+{
+  "slug": "model-014",
+  "category": "rukavicy",
+  "order": 30,
+  "number": "014",
+  "title_ru": "Рукавицы хлопчатобумажные",
+  "title_be": "Рукавіцы баваўняныя",
+  "title_en": "Cotton mittens",
+  "scheme": "/media/products/rukavicy__model-014.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 60%, полиэфир 40%, плотность 245 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Ми"
+  ],
+  "logo_note": false
+}

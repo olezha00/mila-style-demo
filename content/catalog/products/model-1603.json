@@ -1,0 +1,27 @@
+{
+  "slug": "model-1603",
+  "category": "xalaty",
+  "order": 70,
+  "number": "1603",
+  "title_ru": "Халат махровый",
+  "title_be": "Халат махровы",
+  "title_en": "Terry bathrobe",
+  "scheme": "/media/products/xalaty__model-1603.jpg",
+  "colors": [
+    "#ffffff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 400 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

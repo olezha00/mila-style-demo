@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<!--
+  Админка сайта: Sveltia CMS. Правки сохраняются коммитами в репозиторий GitHub,
+  после чего сайт пересобирается автоматически. Настройки полей — в config.yml рядом.
+
+  Политика безопасности шире, чем у страниц сайта, потому что редактору нужны:
+  код CMS с unpkg.com (версия закреплена, файл проверяется по integrity),
+  шрифты интерфейса с cdn.jsdelivr.net и API GitHub для чтения и записи файлов.
+  Встроенных скриптов нет; 'unsafe-inline' для стилей требует сама CMS.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com; media-src blob:; frame-src blob:; worker-src 'self' blob:; manifest-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Мила-Стиль — редактор сайта</title>
+</head>
+<body>
+<script src="https://unpkg.com/@sveltia/cms@5.11.0/dist/sveltia-cms.js"
+        integrity="sha384-lvueH2Qq3wYqRnw9MGtyYNjfsp52NaQJvOnizAHQimrdy2gAzha5ATSRIKya9u8f"
+        crossorigin="anonymous"></script>
+</body>
+</html>

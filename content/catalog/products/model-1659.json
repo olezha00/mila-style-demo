@@ -1,0 +1,31 @@
+{
+  "slug": "model-1659",
+  "category": "odezhda-dlya-personala-i-medicinskaya",
+  "order": 220,
+  "number": "1659",
+  "title_ru": "Костюм женский (куртка, брюки)",
+  "title_be": "Касцюм жаночы (куртка, штаны)",
+  "title_en": "Women's suit (jacket, trousers)",
+  "scheme": "/media/products/odezhda-dlya-personala-i-medicinskaya__model-1659.jpg",
+  "colors": [
+    "#c8cdd0",
+    "#ffe0c1",
+    "#ffffff",
+    "#a5f2db",
+    "#33cc66"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 53%, полиэфир 44%, спандекс 3%, плотность 160 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

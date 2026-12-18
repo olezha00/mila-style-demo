@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Настройки админки сайта (Sveltia CMS): какие файлы из content/ редактируются и какими полями.
+# Документация: https://sveltiacms.app/docs
+#
+# Списки вариантов (ракурсы фото, характеристики, коды защиты) совпадают со словарями
+# web/i18n/ui.json и web/i18n/catalog_terms.json — это проверяет tests/test_admin.py.
+# Новый вариант сначала добавляют в словарь с переводами, потом сюда.
+
+backend:
+  name: github
+  repo: olezha00/mila-style-demo
+  branch: master
+  commit_messages:
+    create: "Сайт: добавлено «{{slug}}» ({{collection}})"
+    update: "Сайт: изменено «{{slug}}» ({{collection}})"
+    delete: "Сайт: удалено «{{slug}}» ({{collection}})"
+    uploadMedia: "Сайт: загружен файл {{path}}"
+    deleteMedia: "Сайт: удалён файл {{path}}"
+
+# Картинки лежат в content/images/ и на сайте доступны как /media/...
+media_folder: content/images
+public_folder: /media
+media_libraries:
+  default:
+    config:
+      max_file_size: 10000000 # 10 МБ
+      slugify_filename: true # имена файлов латиницей, без пробелов
+      transformations:
+        raster_image: # фото уменьшаются до 2000 px и сжимаются в WebP
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+  stock_assets:
+    providers: [] # без фотобанков: картинки только свои
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+i18n:
+  structure: single_file
+  locales: [ru, be, en]
+  default_locale: ru
+
+collections:
+  - name: products
+    label: Модели
+    label_singular: Модель
+    icon: checkroom
+    folder: content/catalog/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    summary: "{{title_ru}} {{number}}"
+    sortable_fields: [order, number, title_ru]
+    view_groups:
+      - {label: Категория, field: category}
+    fields:
+      - label: Адрес страницы
+        name: slug
+        widget: string
+        hint: "Латиницей, цифрами и дефисом, например model-1396. После публикации лучше не менять: изменится ссылка на модель."
+        pattern: ['^[a-z0-9]+(-+[a-z0-9]+)*$', "Только строчная латиница, цифры и дефис"]
+      - label: Категория
+        name: category
+        widget: relation
+        collection: settings
+        file: categories
+        value_field: "categories.*.slug"
+        search_fields: ["categories.*.name_ru"]
+        display_fields: ["categories.*.name_ru"]
+      - label: Порядок в категории
+        name: order
+        widget: number
+        value_type: int
+        default: 1000
+        hint: "Модели в категории идут по возрастанию этого числа."
+      - label: Номер модели
+        name: number
+        widget: string
+        required: false
+        hint: "Например 1396 — на сайте будет «Модель 1396». Пусто — модель называется по названию изделия."
+      - {label: Название изделия (русский), name: title_ru, widget: string}
+      - {label: Название изделия (белорусский), name: title_be, widget: string}
+      - {label: Название изделия (английский), name: title_en, widget: string}
+      - label: Схема изделия
+        name: scheme
+        widget: image
+        hint: "Показывается, если для цвета нет фото, и всегда последней в галерее."
+      - label: Цвета ткани
+        name: colors
+        widget: list
+        required: false
+        field: {label: Цвет, name: color, widget: color}
+      - label: Фото
+        name: photos
+        widget: list
+        required: false
+        summary: "{{color}} — {{view}}"
+        hint: "Фото группируются по цвету и идут в этом порядке. Цвет должен быть в списке цветов выше."
+        fields:
+          - {label: Цвет, name: color, widget: color}
+          - label: Ракурс
+            name: view
+            widget: select
+            options:
+              - {label: "вид спереди", value: front}
+              - {label: "вид сзади", value: back}
+              - {label: "крупный план спереди", value: front-close}
+              - {label: "рукав", value: sleeve}
+              - {label: "детали", value: detail}
+          - {label: Фото, name: image, widget: image}
+      - label: Материалы и состав
+        name: specs
+        widget: list
+        required: false
+        summary: "{{key}}: {{value}}"
+        fields:
+          - label: Характеристика
+            name: key
+            widget: select
+            options:
+              - {label: "Ткань", value: fabric}
+              - {label: "Ткань верха", value: outer}
+              - {label: "Ткань защитных накладок", value: pads}
+              - {label: "Подкладка", value: lining}
+              - {label: "Съёмная подстёжка", value: liner}
+              - {label: "Утеплитель", value: insulation}
+              - {label: "Прикладные материалы", value: trims}
+              - {label: "Материал", value: material}
+              - {label: "Трикотаж", value: knit}
+              - {label: "Состав комплекта", value: set}
+          - {label: Значение (русский), name: value, widget: string}
+          - label: Значение (белорусский)
+            name: value_be
+            widget: string
+            required: false
+            hint: "Можно не заполнять: сайт переведёт по словарю терминов."
+          - label: Значение (английский)
+            name: value_en
+            widget: string
+            required: false
+            hint: "Можно не заполнять: сайт переведёт по словарю терминов."
+      - label: Технические регламенты
+        name: regulations
+        widget: list
+        required: false
+        field:
+          label: Регламент
+          name: regulation
+          widget: string
+          pattern: ['^ТР ТС 0\d\d/2011$', "В виде «ТР ТС 019/2011»"]
+      - label: Защитные свойства
+        name: protection
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - {label: "ЗМи — от общих производственных загрязнений и механических воздействий", value: "ЗМи"}
+          - {label: "ЗМиПн — от загрязнений, механических воздействий и нетоксичной пыли", value: "ЗМиПн"}
+          - {label: "Тн — от пониженных температур", value: "Тн"}
+          - {label: "Тр — от повышенных температур, искр и брызг", value: "Тр"}
+          - {label: "Тит — от теплового излучения и конвективной теплоты", value: "Тит"}
+          - {label: "Со — сигнальная одежда повышенной видимости", value: "Со"}
+          - {label: "Ми — от механических воздействий (истирания)", value: "Ми"}
+          - {label: "Мп — от проколов и порезов", value: "Мп"}
+          - {label: "Мв — от вибрации", value: "Мв"}
+          - {label: "Нл — от лёгких фракций нефти", value: "Нл"}
+          - {label: "Нм — от нефтяных масел", value: "Нм"}
+          - {label: "НлНм — от нефти и нефтепродуктов", value: "НлНм"}
+          - {label: "К50Щ50 — от растворов кислот и щелочей", value: "К50Щ50"}
+          - {label: "Эс — от статического электричества", value: "Эс"}
+          - {label: "С", value: "С"}
+      - label: Можно нанести логотип
+        name: logo_note
+        widget: boolean
+        default: false
+
+  - name: texts
+    label: Тексты страниц
+    icon: article
+    i18n: true
+    files:
+      - name: texts
+        label: Тексты страниц
+        file: content/texts.json
+        format: json
+        i18n: true
+        fields:
+          - {label: "Шапка: подзаголовок сайта", name: tagline, widget: string, i18n: true}
+          - {label: "Описание сайта для поисковиков", name: meta_description, widget: text, i18n: true}
+          - {label: "Полоса над шапкой", name: promo, widget: string, i18n: true}
+          - {label: "Главная: заголовок о предприятии", name: intro_title, widget: string, i18n: true}
+          - {label: "Главная: текст о предприятии", name: intro_text, widget: text, i18n: true}
+          - label: "Главная: панель 1, заголовок"
+            name: hero1_title
+            widget: string
+            i18n: true
+            maxlength: 20
+            hint: "До 20 знаков: заголовок должен поместиться в одну строку."
+          - {label: "Главная: панель 1, подпись", name: hero1_text, widget: string, i18n: true, maxlength: 42}
+          - {label: "Главная: панель 2, заголовок", name: hero2_title, widget: string, i18n: true, maxlength: 20}
+          - {label: "Главная: панель 2, подпись", name: hero2_text, widget: string, i18n: true, maxlength: 42}
+          - {label: "Каталог: вступление", name: catalog_lead, widget: text, i18n: true}
+          - {label: "Товар: примечание о цвете", name: color_note, widget: string, i18n: true}
+          - {label: "Товар: нанесение логотипа", name: branding_text, widget: text, i18n: true}
+          - {label: "Для предприятий: вступление", name: ws_page_lead, widget: text, i18n: true}
+          - label: "Для предприятий: шаги заказа"
+            name: ws_steps
+            widget: list
+            i18n: true
+            field: {label: Шаг, name: step, widget: text}
+          - {label: "О компании: заголовок", name: about_title, widget: string, i18n: true}
+          - label: "О компании: абзацы"
+            name: about_text
+            widget: list
+            i18n: true
+            field: {label: Абзац, name: paragraph, widget: text}
+          - {label: "О компании: цитата", name: about_quote, widget: string, i18n: true}
+          - {label: "Качество: заголовок", name: quality_title, widget: string, i18n: true}
+          - label: "Качество: абзацы"
+            name: quality_text
+            widget: list
+            i18n: true
+            field: {label: Абзац, name: paragraph, widget: text}
+          - {label: "Партнёры: заголовок", name: partners_title, widget: string, i18n: true}
+          - {label: "Партнёры: текст", name: partners_text, widget: string, i18n: true}
+          - {label: "Контакты: название предприятия", name: legal_name, widget: string, i18n: true}
+          - {label: "Контакты: адрес", name: address, widget: string, i18n: true}
+          - {label: "Контакты: подпись к факсу", name: fax_role, widget: string, i18n: true}
+
+  - name: settings
+    label: Настройки сайта
+    icon: settings
+    files:
+      - name: categories
+        label: Категории
+        file: content/catalog/categories.json
+        format: json
+        fields:
+          - label: Категории
+            name: categories
+            widget: list
+            summary: "{{name_ru}}"
+            hint: "Порядок категорий здесь — порядок на сайте. Пустая категория на сайте не показывается."
+            fields:
+              - label: Адрес страницы
+                name: slug
+                widget: string
+                pattern: ['^[a-z0-9]+(-+[a-z0-9]+)*$', "Только строчная латиница, цифры и дефис"]
+              - {label: Название (русский), name: name_ru, widget: string}
+              - {label: Название (белорусский), name: name_be, widget: string}
+              - {label: Название (английский), name: name_en, widget: string}
+
+      - name: home
+        label: Главная страница
+        file: content/home.json
+        format: json
+        fields:
+          - label: Модели на двух больших панелях
+            name: hero
+            widget: relation
+            collection: products
+            value_field: slug
+            search_fields: [title_ru, number, slug]
+            display_fields: ["{{title_ru}} {{number}}"]
+            multiple: true
+            min: 2
+            max: 2
+          - label: Модель на блоке «Для предприятий»
+            name: wholesale_image
+            widget: relation
+            collection: products
+            value_field: slug
+            search_fields: [title_ru, number, slug]
+            display_fields: ["{{title_ru}} {{number}}"]
+          - label: Популярные модели
+            name: featured
+            widget: relation
+            collection: products
+            value_field: slug
+            search_fields: [title_ru, number, slug]
+            display_fields: ["{{title_ru}} {{number}}"]
+            multiple: true
+
+      - name: contacts
+        label: Контакты
+        file: content/contacts.json
+        format: json
+        fields:
+          - label: Эл. почта
+            name: email
+            widget: string
+            pattern: ['^[\w.+-]+@[\w-]+(\.[\w-]+)+$', "Адрес вида name@example.com"]
+          - label: Телефоны
+            name: phones
+            widget: list
+            min: 1
+            summary: "{{display}} — {{role_ru}}"
+            fields:
+              - label: Номер для набора
+                name: tel
+                widget: string
+                pattern: ['^\+\d{7,15}$', "Цифры с плюсом, без пробелов: +375174235830"]
+              - {label: Как показывать, name: display, widget: string, hint: "Например +375 (174) 23 58 30"}
+              - {label: Кто отвечает (русский), name: role_ru, widget: string}
+              - {label: Кто отвечает (белорусский), name: role_be, widget: string}
+              - {label: Кто отвечает (английский), name: role_en, widget: string}
+          - {label: Факс, name: fax, widget: string}
+          - {label: УНП, name: unp, widget: string}
+          - label: Ссылка на карту
+            name: map_url
+            widget: string
+            pattern: ['^https://[\w.-]+/[\w./?&=%+-]*$', "Ссылка вида https://..."]
+
+      - name: partners
+        label: Партнёры
+        file: content/partners.json
+        format: json
+        fields:
+          - label: Логотипы партнёров
+            name: logos
+            widget: list
+            field: {label: Логотип, name: logo, widget: image}

@@ -1,0 +1,30 @@
+{
+  "slug": "model-1414",
+  "category": "fartuki",
+  "order": 40,
+  "number": "1414",
+  "title_ru": "Фартук",
+  "title_be": "Фартух",
+  "title_en": "Apron",
+  "scheme": "/media/products/fartuki__model-1414.jpg",
+  "colors": [
+    "#71717a",
+    "#ffffff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "material",
+      "value": "винилискожа, толщина 0,45 см",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "К50Щ50"
+  ],
+  "logo_note": false
+}

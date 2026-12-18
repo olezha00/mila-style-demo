@@ -1,0 +1,25 @@
+{
+  "slug": "model-1250",
+  "category": "bele-natelnoe",
+  "order": 10,
+  "number": "1250",
+  "title_ru": "Белье нательное",
+  "title_be": "Бялізна нацельная",
+  "title_en": "Thermal underwear set",
+  "scheme": "/media/products/bele-natelnoe__model-1250.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "model-998",
+  "category": "zhilety",
+  "order": 40,
+  "number": "998",
+  "title_ru": "Жилет утепленный",
+  "title_be": "Камізэлька ўцепленая",
+  "title_en": "Insulated vest",
+  "scheme": "/media/products/zhilety__model-998.jpg",
+  "colors": [
+    "#461bcf",
+    "#006666",
+    "#000000",
+    "#71717a"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

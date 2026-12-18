@@ -1,0 +1,43 @@
+{
+  "slug": "model-965r",
+  "category": "xalaty",
+  "order": 50,
+  "number": "965Р",
+  "title_ru": "Халат женский",
+  "title_be": "Халат жаночы",
+  "title_en": "Women's work coat",
+  "scheme": "/media/products/xalaty__model-965r.jpg",
+  "colors": [
+    "#bfdaed",
+    "#0033cc",
+    "#a3d6c4",
+    "#ffffff",
+    "#74d2bf",
+    "#cc3300",
+    "#0099ff",
+    "#cc3366",
+    "#663399",
+    "#ffff00",
+    "#0033ff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "fabric",
+      "value": "полиэфир 100%, плотность 100 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

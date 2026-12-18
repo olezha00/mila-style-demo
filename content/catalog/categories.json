@@ -1,0 +1,94 @@
+{
+  "categories": [
+    {
+      "slug": "kurtki-uteplennye",
+      "name_ru": "Куртки утеплённые",
+      "name_be": "Курткі ўцепленыя",
+      "name_en": "Insulated jackets"
+    },
+    {
+      "slug": "kostyumy-rabochie",
+      "name_ru": "Костюмы рабочие",
+      "name_be": "Касцюмы рабочыя",
+      "name_en": "Work suits"
+    },
+    {
+      "slug": "bryuki-uteplennye",
+      "name_ru": "Брюки утеплённые",
+      "name_be": "Штаны ўцепленыя",
+      "name_en": "Insulated trousers"
+    },
+    {
+      "slug": "kostyumy-uteplennye",
+      "name_ru": "Костюмы утеплённые",
+      "name_be": "Касцюмы ўцепленыя",
+      "name_en": "Insulated suits"
+    },
+    {
+      "slug": "golovnye-ubory",
+      "name_ru": "Головные уборы",
+      "name_be": "Галаўныя ўборы",
+      "name_en": "Headwear"
+    },
+    {
+      "slug": "zhilety",
+      "name_ru": "Жилеты",
+      "name_be": "Камізэлькі",
+      "name_en": "Vests"
+    },
+    {
+      "slug": "xalaty",
+      "name_ru": "Халаты",
+      "name_be": "Халаты",
+      "name_en": "Work coats and robes"
+    },
+    {
+      "slug": "fartuki",
+      "name_ru": "Фартуки",
+      "name_be": "Фартухі",
+      "name_en": "Aprons"
+    },
+    {
+      "slug": "rukavicy",
+      "name_ru": "Рукавицы",
+      "name_be": "Рукавіцы",
+      "name_en": "Mittens"
+    },
+    {
+      "slug": "bele-natelnoe",
+      "name_ru": "Бельё нательное",
+      "name_be": "Бялізна нацельная",
+      "name_en": "Underwear"
+    },
+    {
+      "slug": "bele-stolovoe",
+      "name_ru": "Бельё столовое",
+      "name_be": "Бялізна сталовая",
+      "name_en": "Table linen"
+    },
+    {
+      "slug": "bele-postelnoe",
+      "name_ru": "Бельё постельное",
+      "name_be": "Бялізна пасцельная",
+      "name_en": "Bed linen"
+    },
+    {
+      "slug": "suvenirnaya-produkciya",
+      "name_ru": "Сувенирная продукция",
+      "name_be": "Сувенірная прадукцыя",
+      "name_en": "Souvenirs"
+    },
+    {
+      "slug": "odezhda-dlya-personala-i-medicinskaya",
+      "name_ru": "Одежда для персонала и медицинская",
+      "name_be": "Адзенне для персаналу і медыцынскае",
+      "name_en": "Staff and medical clothing"
+    },
+    {
+      "slug": "kurtki",
+      "name_ru": "Куртки",
+      "name_be": "Курткі",
+      "name_en": "Jackets"
+    }
+  ]
+}

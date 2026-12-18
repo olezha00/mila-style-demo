@@ -1,0 +1,43 @@
+{
+  "slug": "model--1761",
+  "category": "kostyumy-rabochie",
+  "order": 260,
+  "number": "1761",
+  "title_ru": "Костюм мужской (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі (куртка, штаны)",
+  "title_en": "Men's suit (jacket, trousers)",
+  "scheme": "/media/products/kostyumy-rabochie__model--1761.jpg",
+  "colors": [
+    "#71717a",
+    "#003399"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 480 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "pads",
+      "value": "хлопок 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тр",
+    "Тит"
+  ],
+  "logo_note": false
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "model-1396",
+  "category": "kurtki-uteplennye",
+  "order": 10,
+  "number": "1396",
+  "title_ru": "Куртка утепленная",
+  "title_be": "Куртка ўцепленая",
+  "title_en": "Insulated jacket",
+  "scheme": "/media/products/kurtki-uteplennye__model-1396.jpg",
+  "colors": [
+    "#006666",
+    "#ffff00",
+    "#ff9933",
+    "#ff0000"
+  ],
+  "photos": [
+    {
+      "color": "#006666",
+      "view": "front",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/1-front.jpg"
+    },
+    {
+      "color": "#006666",
+      "view": "back",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/2-back.jpg"
+    },
+    {
+      "color": "#006666",
+      "view": "front-close",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/3-front-close.jpg"
+    },
+    {
+      "color": "#006666",
+      "view": "sleeve",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/4-sleeve.jpg"
+    },
+    {
+      "color": "#ffff00",
+      "view": "front",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/1-front.jpg"
+    },
+    {
+      "color": "#ffff00",
+      "view": "back",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/2-back.jpg"
+    },
+    {
+      "color": "#ffff00",
+      "view": "front-close",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/3-front-close.jpg"
+    },
+    {
+      "color": "#ffff00",
+      "view": "sleeve",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/4-sleeve.jpg"
+    },
+    {
+      "color": "#ff9933",
+      "view": "front",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/1-front.jpg"
+    },
+    {
+      "color": "#ff9933",
+      "view": "back",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/2-back.jpg"
+    },
+    {
+      "color": "#ff9933",
+      "view": "front-close",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/3-front-close.jpg"
+    },
+    {
+      "color": "#ff9933",
+      "view": "sleeve",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/4-sleeve.jpg"
+    },
+    {
+      "color": "#ff0000",
+      "view": "front",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/1-front.jpg"
+    },
+    {
+      "color": "#ff0000",
+      "view": "back",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/2-back.jpg"
+    },
+    {
+      "color": "#ff0000",
+      "view": "front-close",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/3-front-close.jpg"
+    },
+    {
+      "color": "#ff0000",
+      "view": "sleeve",
+      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/4-sleeve.jpg"
+    }
+  ],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 74%, полиэфир 26%, плотность 295 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "ватин полушерстяной, синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

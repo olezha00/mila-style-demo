@@ -1,0 +1,50 @@
+{
+  "slug": "model-975a",
+  "category": "xalaty",
+  "order": 30,
+  "number": "975А",
+  "title_ru": "Халат женский",
+  "title_be": "Халат жаночы",
+  "title_en": "Women's work coat",
+  "scheme": "/media/products/xalaty__model-975a.jpg",
+  "colors": [
+    "#ffffff",
+    "#bfdaed",
+    "#0033cc",
+    "#a3d6c4",
+    "#3366cc",
+    "#461bcf",
+    "#009999",
+    "#c8cdd0",
+    "#ffff00",
+    "#ff0000",
+    "#7be41a"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011",
+    "ТР ТС 019/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

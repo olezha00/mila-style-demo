@@ -1,0 +1,28 @@
+{
+  "slug": "model-1723",
+  "category": "fartuki",
+  "order": 160,
+  "number": "1723",
+  "title_ru": "Фартук",
+  "title_be": "Фартух",
+  "title_en": "Apron",
+  "scheme": "/media/products/fartuki__model-1723.jpg",
+  "colors": [
+    "#003399",
+    "#ffffff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 81%, полиэфир 19%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

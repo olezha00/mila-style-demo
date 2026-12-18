@@ -1,0 +1,25 @@
+{
+  "slug": "bele-postelnoe",
+  "category": "bele-postelnoe",
+  "order": 10,
+  "number": "",
+  "title_ru": "Белье постельное",
+  "title_be": "Бялізна пасцельная",
+  "title_en": "Bed linen set",
+  "scheme": "/media/products/bele-postelnoe__bele-postelnoe.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

@@ -46,6 +46,7 @@ def test_relative():
 def test_page_count(site):
     per_lang = 1 + 1 + 15 + 176 + 5 + 1  # главная, каталог, категории, товары, страницы, поиск
     assert len(site.pages) == per_lang * len(config.LANGS)
+    assert (site.out / "admin" / "index.html").is_file() and (site.out / "admin" / "config.yml").is_file()
 
 
 def test_internal_links_resolve(site):
@@ -131,7 +132,7 @@ def test_product_gallery_by_color(site):
     assert list(gallery) == product.colors
     for photos in gallery.values():
         assert [p["view"] for p in photos] == ["front", "back", "front-close", "sleeve", "scheme"]
-        assert photos[-1]["file"] == product.image.removeprefix("images/")
+        assert photos[-1]["file"] == product.image
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
     assert html.count('class="gallery"') == len(product.colors)
     assert "data-scheme" not in html  # фото есть у всех цветов
@@ -174,7 +175,7 @@ def test_card_shows_first_photo(site):
         html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
         assert 'class="ph full-photo"' in html and first_photo in html
     others = [p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS]
-    assert all(site.cover(p) == p.image.removeprefix("images/") for p in others)
+    assert all(site.cover(p) == p.image for p in others)
     search_page = site.out / "ru" / "search"
     entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
     assert sum(entry["photo"] for entry in entries) == len(PHOTO_MODELS)
