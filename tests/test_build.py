@@ -276,3 +276,10 @@ def test_gallery_nav_buttons(site, lang):
     without_photos = site.by_key[("staff", "apron")]
     html = (site.out / lang / without_photos.path / "index.html").read_text(encoding="utf-8")
     assert 'class="gnav"' not in html
+
+
+def test_admin_gets_color_group_names(site):
+    """Поле «Комбинация цветов» в админке подписывает списки названиями категорий из этого файла."""
+    published = json.loads((site.out / "admin" / "color-groups.json").read_text(encoding="utf-8"))
+    source = json.loads((FIXTURE_CONTENT / "catalog" / "color-groups.json").read_text(encoding="utf-8"))
+    assert published == source
