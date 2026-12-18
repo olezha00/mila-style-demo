@@ -1,5 +1,12 @@
-"""Данные каталога из content/catalog/ и их переводы."""
+"""Данные каталога и их переводы.
+
+Правило для тестов: настоящий контент (content/) правится в админке, поэтому на нём
+проверяется только то, что админка не даёт нарушить, и то, что сборка проверяет сама
+(иначе сохранённая в админке модель роняет пайплайн). Конкретное поведение — переводы,
+галереи и т. п. — проверяется на тестовом контенте tests/fixtures/content.
+"""
 import re
+from pathlib import Path
 
 import pytest
 
@@ -8,11 +15,23 @@ from build import CONTENT, catalog_rules
 from translate import TERMS, UI, Translator, plural_index
 
 CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
+FIXTURE_CONTENT = Path(__file__).parent / "fixtures" / "content"
+
+
+def products_of(categories):
+    return [p for c in categories for p in c.products]
 
 
 @pytest.fixture(scope="module")
 def categories():
+    """Настоящий каталог: только общие правила."""
     return catalog.load(CONTENT, catalog_rules())
+
+
+@pytest.fixture(scope="module")
+def fixture_categories():
+    """Тестовый каталог: проверки конкретного поведения."""
+    return catalog.load(FIXTURE_CONTENT, catalog_rules())
 
 
 def test_catalog_is_not_empty(categories):
@@ -25,15 +44,27 @@ def test_colors_are_safe_hex(categories):
 
 
 @pytest.mark.parametrize("lang", ["be", "en"])
-def test_every_product_is_translated(categories, lang):
+def test_every_product_has_title(categories, lang):
+    """Названия на трёх языках обязательны и в админке, и в сборке."""
     t = Translator(lang)
     for category in categories:
         assert t.category(category)
-        for product in category.products:
-            assert t.title(product), product.slug
-            if lang == "en":
-                texts = [t.name(product), t.title(product)] + [t.spec_value(s) for s in product.specs]
-                assert not any(CYRILLIC.search(text) for text in texts), (product.slug, texts)
+        assert all(t.title(product) for product in category.products)
+
+
+def test_specs_are_translated_by_dictionary(fixture_categories):
+    """Состав без ручного перевода переводится заменой терминов из словаря."""
+    t = Translator("en")
+    for product in products_of(fixture_categories):
+        texts = [t.name(product), t.title(product)] + [t.spec_value(s) for s in product.specs]
+        assert not any(CYRILLIC.search(text) for text in texts), (product.slug, texts)
+
+
+def test_unknown_words_stay_untranslated():
+    """Слово, которого нет в словаре, остаётся по-русски: админка это разрешает, сайт не падает."""
+    spec = catalog.Spec("fabric", "хлопок, тест", {})
+    assert Translator("en").spec_value(spec).endswith("тест")
+    assert Translator("en").spec_value(catalog.Spec("fabric", "тест", {"en": "test"})) == "test"
 
 
 def test_ui_languages_have_same_keys():
@@ -63,17 +94,6 @@ def test_every_protection_code_has_entry(categories):
     codes = {code for c in categories for p in c.products for code in p.protection}
     for code in codes:
         assert set(TERMS["protection"][code]) == {"ru", "be", "en"}, code
-
-
-def test_every_word_in_specs_has_term(categories):
-    """После замены всех терминов в составе не остаётся русских слов, значит перевод на be и en полный."""
-    terms = sorted(TERMS["terms"], key=len, reverse=True)
-    for product in (p for c in categories for p in c.products):
-        for spec in product.specs:
-            rest = spec.value
-            for term in terms:
-                rest = re.sub(rf"(?<!\w){re.escape(term)}(?!\w)", "", rest)
-            assert not CYRILLIC.search(rest), (product.slug, spec.value, rest)
 
 
 def test_dictionaries_are_complete():
