@@ -1,0 +1,16 @@
+{
+  "slug": "apron",
+  "category": "staff",
+  "order": 20,
+  "number": "",
+  "title_ru": "Фартук",
+  "title_be": "Фартух",
+  "title_en": "Apron",
+  "scheme": "/media/test/apron-scheme.jpg",
+  "colors": [],
+  "variants": [],
+  "specs": [],
+  "regulations": [],
+  "protection": [],
+  "logo_note": false
+}

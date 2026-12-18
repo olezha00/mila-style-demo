@@ -1,0 +1,23 @@
+{
+  "slug": "jacket-red",
+  "category": "kurtki",
+  "order": 20,
+  "number": "1002",
+  "title_ru": "Куртка",
+  "title_be": "Куртка",
+  "title_en": "Jacket",
+  "scheme": "/media/test/jacket-scheme.jpg",
+  "colors": [
+    {
+      "group": "color",
+      "values": [
+        "#ff0000"
+      ]
+    }
+  ],
+  "variants": [],
+  "specs": [],
+  "regulations": [],
+  "protection": [],
+  "logo_note": false
+}

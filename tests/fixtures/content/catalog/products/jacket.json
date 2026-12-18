@@ -1,0 +1,52 @@
+{
+  "slug": "jacket",
+  "category": "kurtki",
+  "order": 10,
+  "number": "1001",
+  "title_ru": "Куртка утепленная",
+  "title_be": "Куртка ўцепленая",
+  "title_en": "Insulated jacket",
+  "scheme": "/media/test/jacket-scheme.jpg",
+  "colors": [
+    {
+      "group": "main",
+      "values": [
+        "#006666"
+      ]
+    },
+    {
+      "group": "trim",
+      "values": [
+        "#ffff00",
+        "#ff9933"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "colors": [
+        "#006666",
+        "#ff9933"
+      ],
+      "images": [
+        "/media/test/jacket-photo-1.jpg",
+        "/media/test/jacket-photo-2.jpg"
+      ]
+    }
+  ],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

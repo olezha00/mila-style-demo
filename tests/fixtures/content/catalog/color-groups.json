@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "key": "color",
+      "name_ru": "Цвет",
+      "name_be": "Колер",
+      "name_en": "Colour"
+    },
+    {
+      "key": "main",
+      "name_ru": "Основная ткань",
+      "name_be": "Асноўная тканіна",
+      "name_en": "Main fabric"
+    },
+    {
+      "key": "trim",
+      "name_ru": "Отделка",
+      "name_be": "Аздабленне",
+      "name_en": "Trim"
+    }
+  ]
+}
