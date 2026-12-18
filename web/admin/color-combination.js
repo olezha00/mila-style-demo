@@ -17,14 +17,17 @@
   if (typeof window === "undefined" || !window.CMS) return;
   const h = window.h;
 
-  /** Ключ категории → русское название; заполняется один раз при загрузке админки. */
+  /** Ключ категории → русское название; загружается один раз при открытии админки. */
   const groupNames = {};
-  fetch("color-groups.json")
+  const namesLoaded = fetch("color-groups.json")
     .then((response) => (response.ok ? response.json() : { groups: [] }))
     .then((data) => {
       for (const group of data.groups || []) groupNames[group.key] = group.name_ru;
     })
-    .catch(() => {}); // без названий список всё равно работает, просто с ключами
+    .catch((error) => {
+      // Без названий поле всё равно работает, просто подписи — ключи категорий.
+      console.warn("Не удалось загрузить названия категорий цветов", error);
+    });
 
   /** Immutable.js-значения CMS → обычные массивы и объекты. */
   function plain(value) {
@@ -40,9 +43,16 @@
     }));
   }
 
-  /** По первому цвету каждой категории: так новая комбинация сразу корректна. */
-  function firstColors(groups) {
-    return groups.map((group) => group.values[0] || "");
+  /**
+   * Комбинация по числу категорий: лишние цвета (категорию удалили) отбрасываются,
+   * для новой категории подставляется её первый цвет. Так новая комбинация сразу корректна.
+   */
+  function fitToGroups(colors, groups) {
+    return groups.map((group, i) => colors[i] || group.values[0] || "");
+  }
+
+  function sameColors(a, b) {
+    return a.length === b.length && a.every((color, i) => color === b[i]);
   }
 
   function swatch(color) {
@@ -73,12 +83,32 @@
     h("select", { id, value: color, onChange: (event) => onPick(event.target.value) }, options));
   }
 
+  /** Текущее значение поля: «#rrggbb» в нижнем регистре. */
+  function currentColors(props) {
+    return (plain(props.value) || []).map((color) => String(color).toLowerCase());
+  }
+
   const Control = window.createClass({
     componentDidMount() {
-      // Новая комбинация: сразу подставляем первый цвет каждой категории.
+      this.fitValue();
+      namesLoaded.then(() => this.mounted && this.forceUpdate()); // подписи появились позже поля
+      this.mounted = true;
+    },
+
+    componentDidUpdate() {
+      this.fitValue(); // в «Цвета» добавили или удалили категорию
+    },
+
+    componentWillUnmount() {
+      this.mounted = false;
+    },
+
+    /** Подгоняет число цветов под число категорий, чтобы значение и предпросмотр совпадали с полем. */
+    fitValue() {
       const groups = productGroups(this.props.entry);
-      const value = plain(this.props.value) || [];
-      if (!value.length && groups.length) this.props.onChange(firstColors(groups));
+      const value = currentColors(this.props);
+      const fitted = fitToGroups(value, groups);
+      if (!sameColors(value, fitted)) this.props.onChange(fitted);
     },
 
     render() {
@@ -86,9 +116,9 @@
       if (!groups.length) {
         return h("p", null, "Сначала добавьте категории цветов в поле «Цвета» выше.");
       }
-      const value = (plain(this.props.value) || []).map((color) => String(color).toLowerCase());
+      const value = currentColors(this.props);
       const pick = (index, color) => {
-        const next = groups.map((_, i) => value[i] || "");
+        const next = fitToGroups(value, groups);
         next[index] = color;
         this.props.onChange(next);
       };
@@ -98,10 +128,7 @@
           color: value[index] || "",
           id: index === 0 ? this.props.forID : undefined,
           onPick: (color) => pick(index, color),
-        })),
-        value.length > groups.length
-          ? h("p", null, "В комбинации больше цветов, чем категорий: выберите цвет заново, лишние уберутся.")
-          : null);
+        })));
     },
   });
 
