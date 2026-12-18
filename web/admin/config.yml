@@ -107,6 +107,7 @@ collections:
             value_field: "groups.*.key"
             search_fields: ["groups.*.name_ru"]
             display_fields: ["groups.*.name_ru"]
+            dropdown_threshold: 0 # всегда выпадающий список (иначе при ≤5 вариантах CMS рисует кнопки-переключатели)
             hint: "Новую категорию добавьте в «Настройки сайта → Категории цветов»."
           - label: Цвета
             name: values
@@ -122,9 +123,8 @@ collections:
         fields:
           - label: Комбинация цветов
             name: colors
-            widget: list
-            field: {label: Цвет, name: color, widget: color}
-            hint: "По одному цвету из каждой категории, в том же порядке, что и категории выше. Например: зелёный (основная ткань), оранжевый (отделка). Удобнее всего скопировать код цвета (#rrggbb) из списка цветов выше."
+            widget: color_combination # своё поле: web/admin/color-combination.js
+            hint: "По цвету в каждой категории из поля «Цвета». Если поменяли категории или цвета, сохраните модель и откройте снова, чтобы списки обновились."
           - label: Фото
             name: images
             widget: image

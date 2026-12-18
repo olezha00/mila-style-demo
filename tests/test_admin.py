@@ -97,9 +97,10 @@ def test_media_paths_match_build():
 def test_admin_page_is_safe():
     html = (ADMIN / "index.html").read_text(encoding="utf-8")
     scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", html, re.S)
-    # CMS с unpkg и наши проверки перед сохранением; встроенного кода нет
+    # CMS с unpkg, проверки перед сохранением и поле «Комбинация цветов»; встроенного кода нет
     assert [(attrs.split('src="')[1].split('"')[0], body.strip()) for attrs, body in scripts] == [
-        ("https://unpkg.com/@sveltia/cms@5.11.0/dist/sveltia-cms.js", ""), ("checks.js", "")]
+        ("https://unpkg.com/@sveltia/cms@5.11.0/dist/sveltia-cms.js", ""), ("checks.js", ""),
+        ("color-combination.js", "")]
     attrs = scripts[0][0]
     # Версия закреплена, файл проверяется по хешу: подменённый на CDN код не запустится
     assert re.search(r'src="https://unpkg\.com/@sveltia/cms@\d+\.\d+\.\d+/dist/sveltia-cms\.js"', attrs)

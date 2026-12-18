@@ -149,6 +149,8 @@ class Site:
     def copy_assets(self):
         shutil.copytree(WEB / "static", self.out / "static")
         shutil.copytree(WEB / "admin", self.out / "admin")  # админка: страница CMS и её настройки
+        # Названия категорий цветов для поля «Комбинация цветов» (web/admin/color-combination.js)
+        shutil.copy(self.content / "catalog" / "color-groups.json", self.out / "admin" / "color-groups.json")
         shutil.copytree(self.content / "images", self.out / "media")
         colors = sorted({c for cat in self.categories for p in cat.products for c in p.colors})
         rules = "".join(f".{color_class(c)}{{background:{c}}}\n" for c in colors)
