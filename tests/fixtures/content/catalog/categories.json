@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "slug": "kurtki",
+      "name_ru": "Куртки",
+      "name_be": "Курткі",
+      "name_en": "Jackets"
+    },
+    {
+      "slug": "staff",
+      "name_ru": "Одежда для персонала",
+      "name_be": "Адзенне для персаналу",
+      "name_en": "Staff clothing"
+    }
+  ]
+}

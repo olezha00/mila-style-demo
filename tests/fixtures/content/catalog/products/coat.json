@@ -1,0 +1,34 @@
+{
+  "slug": "coat",
+  "category": "staff",
+  "order": 10,
+  "number": "2001",
+  "title_ru": "Халат",
+  "title_be": "Халат",
+  "title_en": "Coat",
+  "scheme": "/media/test/coat-scheme.jpg",
+  "colors": [
+    {
+      "group": "color",
+      "values": [
+        "#0033cc",
+        "#ffffff"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "colors": [
+        "#ffffff"
+      ],
+      "images": [
+        "/media/test/coat-photo-1.jpg",
+        "/media/test/coat-photo-2.jpg"
+      ]
+    }
+  ],
+  "specs": [],
+  "regulations": [],
+  "protection": [],
+  "logo_note": false
+}

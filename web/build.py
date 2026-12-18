@@ -42,13 +42,15 @@ def catalog_rules():
 
 
 class Site:
-    def __init__(self, out):
+    def __init__(self, out, content=CONTENT):
+        """content — папка с контентом; тесты передают свою, чтобы не зависеть от правок в админке."""
         self.out = Path(out)
-        self.categories = catalog.load(CONTENT, catalog_rules())
+        self.content = Path(content)
+        self.categories = catalog.load(self.content, catalog_rules())
         self.by_key = {(c.slug, p.slug): p for c in self.categories for p in c.products}
         self.by_slug = {c.slug: c for c in self.categories}
         self.product_by_slug = {p.slug: p for c in self.categories for p in c.products}
-        self.home = json.loads((CONTENT / "home.json").read_text(encoding="utf-8"))
+        self.home = json.loads((self.content / "home.json").read_text(encoding="utf-8"))
         self.env = Environment(
             loader=FileSystemLoader(WEB / "templates"),
             autoescape=select_autoescape(["html", "xml"]),
@@ -100,11 +102,11 @@ class Site:
         return product.image
 
     def certificates(self):
-        return sorted(p.name for p in (CONTENT / "images" / "site").glob("0[0-9][0-9].jpg"))
+        return sorted(p.name for p in (self.content / "images" / "site").glob("0[0-9][0-9].jpg"))
 
     def partner_logos(self):
-        logos = json.loads((CONTENT / "partners.json").read_text(encoding="utf-8"))["logos"]
-        return [catalog.media_file(logo, CONTENT, "content/partners.json") for logo in logos]
+        logos = json.loads((self.content / "partners.json").read_text(encoding="utf-8"))["logos"]
+        return [catalog.media_file(logo, self.content, "content/partners.json") for logo in logos]
 
     # --- вывод ---------------------------------------------------------------
 
@@ -147,7 +149,7 @@ class Site:
     def copy_assets(self):
         shutil.copytree(WEB / "static", self.out / "static")
         shutil.copytree(WEB / "admin", self.out / "admin")  # админка: страница CMS и её настройки
-        shutil.copytree(CONTENT / "images", self.out / "media")
+        shutil.copytree(self.content / "images", self.out / "media")
         colors = sorted({c for cat in self.categories for p in cat.products for c in p.colors})
         rules = "".join(f".{color_class(c)}{{background:{c}}}\n" for c in colors)
         self.write("static/css/colors.css", "/* Создаётся при сборке из цветов каталога. */\n" + rules)

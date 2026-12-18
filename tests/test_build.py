@@ -1,4 +1,9 @@
-"""Сборка сайта целиком: число страниц, ссылки, экранирование, политика безопасности."""
+"""Сборка сайта целиком: число страниц, ссылки, экранирование, политика безопасности.
+
+Поведение страниц проверяется на неизменном тестовом контенте (tests/fixtures/content),
+а не на настоящем: его правят в админке, и проверки не должны падать от новых моделей,
+фото или цветов. Настоящий контент проверяется только на общие правила (real_site).
+"""
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -26,9 +31,22 @@ class LinkCollector(HTMLParser):
             self.inline_styles += 1
 
 
+FIXTURE_CONTENT = Path(__file__).parent / "fixtures" / "content"
+
+
 @pytest.fixture(scope="module")
 def site(tmp_path_factory):
-    site = Site(tmp_path_factory.mktemp("site") / "out")
+    """Сайт из тестового контента: куртка с двумя категориями цветов и фото одной комбинации,
+    халат с фото только белого цвета, куртка и фартук без фото."""
+    site = Site(tmp_path_factory.mktemp("site") / "out", content=FIXTURE_CONTENT)
+    site.build()
+    return site
+
+
+@pytest.fixture(scope="module")
+def real_site(tmp_path_factory):
+    """Сайт из настоящего контента — для проверок, которые должны выполняться при любых правках."""
+    site = Site(tmp_path_factory.mktemp("real") / "out")
     site.build()
     return site
 
@@ -43,13 +61,17 @@ def test_relative():
     assert relative("", "") == "./"
 
 
-def test_page_count(site):
-    per_lang = 1 + 1 + 15 + 176 + 5 + 1  # главная, каталог, категории, товары, страницы, поиск
+def test_page_count(real_site):
+    site = real_site
+    products = sum(len(c.products) for c in site.categories)
+    per_lang = 1 + 1 + len(site.categories) + products + 5 + 1  # главная, каталог, категории, товары, страницы, поиск
     assert len(site.pages) == per_lang * len(config.LANGS)
     assert (site.out / "admin" / "index.html").is_file() and (site.out / "admin" / "config.yml").is_file()
 
 
-def test_internal_links_resolve(site):
+@pytest.mark.parametrize("name", ["site", "real_site"])
+def test_internal_links_resolve(name, request):
+    site = request.getfixturevalue(name)
     missing = []
     for page in html_files(site):
         if page.name == "404.html":
@@ -68,7 +90,9 @@ def test_internal_links_resolve(site):
     assert not missing, missing[:10]
 
 
-def test_no_inline_scripts_or_styles(site):
+@pytest.mark.parametrize("name", ["site", "real_site"])
+def test_no_inline_scripts_or_styles(name, request):
+    site = request.getfixturevalue(name)
     """CSP запрещает встроенные скрипты и стили, поэтому их не должно быть в разметке."""
     for page in html_files(site):
         collector = LinkCollector()
@@ -77,7 +101,8 @@ def test_no_inline_scripts_or_styles(site):
         assert collector.inline_styles == 0, page
 
 
-def test_csp_present(site):
+def test_csp_present(real_site):
+    site = real_site
     for page in html_files(site):
         assert "Content-Security-Policy" in page.read_text(encoding="utf-8"), page
 
@@ -115,7 +140,8 @@ def test_assets_are_versioned(site):
 
 
 @pytest.mark.parametrize("lang", config.LANGS)
-def test_search_index(site, lang):
+def test_search_index(real_site, lang):
+    site = real_site
     """В индексе поиска есть каждый товар, и все ссылки и картинки ведут на существующие файлы."""
     search_page = site.out / lang / "search"
     entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
@@ -126,8 +152,8 @@ def test_search_index(site, lang):
 
 
 def test_product_colors_by_group(site):
-    """У модели 1396 две категории цветов. Открыта комбинация с фото: зелёная ткань, оранжевая отделка."""
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    """Две категории цветов. Открыта комбинация с фото: зелёная ткань, оранжевая отделка."""
+    product = site.by_key[("kurtki", "jacket")]
     assert [g.key for g in product.color_groups] == ["main", "trim"]
     assert site.selected_colors(product) == ["#006666", "#ff9933"]
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
@@ -139,67 +165,65 @@ def test_product_colors_by_group(site):
 
 
 def test_card_shows_main_fabric_colors(site):
-    """В карточке каталога — цвета первой категории: у модели 1396 одна зелёная ткань, без цветов отделки."""
-    html = (site.out / "ru" / "catalog" / "kurtki-uteplennye" / "index.html").read_text(encoding="utf-8")
-    card = html[html.index('kurtki-uteplennye/model-1396/"'):]
+    """В карточке каталога — цвета первой категории (основной ткани), без цветов отделки."""
+    html = (site.out / "ru" / "catalog" / "kurtki" / "index.html").read_text(encoding="utf-8")
+    card = html[html.index('kurtki/jacket/"'):]
     card = card[:card.index("</a>")]
     assert card.count("<i class=") == 1 and "c-006666" in card
 
 
 def test_product_gallery_by_combination(site):
-    """Галерея на комбинацию с фото: 4 фото в порядке из админки и технический рисунок последним.
-    Для трёх других комбинаций — галерея с техническим рисунком."""
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    """Галерея комбинации с фото: фото в порядке из админки и технический рисунок последним.
+    Для комбинации без фото — галерея с техническим рисунком."""
+    product = site.by_key[("kurtki", "jacket")]
     [item] = site.gallery(product)
     assert item["variant"].key == "006666-ff9933"
-    assert [p["kind"] for p in item["photos"]] == ["photo"] * 4 + ["scheme"]
+    assert [p["kind"] for p in item["photos"]] == ["photo", "photo", "scheme"]
     assert item["photos"][-1]["file"] == product.image
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
     assert html.count('class="gallery" data-colors="006666-ff9933">') == 1
     assert html.count('class="gallery" data-scheme hidden') == 1
-    assert "Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 3, фото 4" in html
-    assert "Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 3, технический рисунок" in html
+    assert "Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 2, фото 2" in html
+    assert "Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 2, технический рисунок" in html
 
 
-# Товары, для которых загружены фото
-PHOTO_MODELS = {
-    ("kurtki-uteplennye", "model-1396"),
-    ("odezhda-dlya-personala-i-medicinskaya", "model-1781"),
-    ("odezhda-dlya-personala-i-medicinskaya", "model-1573"),
-}
-
-
-@pytest.mark.parametrize("slug", ["model-1781", "model-1573"])
-def test_product_gallery_single_color(site, slug):
+def test_product_gallery_single_color(site):
     """Одна категория цветов, фото только для белого; он и выбран при открытии страницы."""
-    product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", slug)]
+    product = site.by_key[("staff", "coat")]
     assert [item["variant"].colors for item in site.gallery(product)] == [("#ffffff",)]
     assert site.selected_colors(product) == ["#ffffff"]
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
     assert html.count('class="gallery" data-colors="ffffff">') == 1
-    assert html.count('class="gallery" data-scheme hidden') == 1  # технический рисунок для остальных цветов
-    white_number = product.colors.index("#ffffff") + 1
-    assert f"Цвет: цвет {white_number} из {len(product.colors)}, фото 1" in html
+    assert html.count('class="gallery" data-scheme hidden') == 1  # технический рисунок для синего
+    assert "Цвет: цвет 2 из 2, фото 1" in html
 
 
 def test_products_without_photos_keep_scheme(site):
-    others = [p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS]
-    assert all(site.gallery(p) == [] for p in others)
+    for key in [("kurtki", "jacket-red"), ("staff", "apron")]:
+        product = site.by_key[key]
+        assert site.gallery(product) == []
+        assert site.cover(product) == product.image
+        html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
+        assert 'class="gallery"' not in html
+
+
+def test_product_without_colors(site):
+    product = site.by_key[("staff", "apron")]
+    assert site.selected_colors(product) == []
+    html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
+    assert 'class="color-group"' not in html
 
 
 def test_card_shows_first_photo(site):
-    """Карточки товаров с фото показывают первое фото галереи, остальные товары — схему."""
-    for key in PHOTO_MODELS:
-        product = site.by_key[key]
-        first_photo = site.gallery(product)[0]["photos"][0]["file"]
-        assert site.cover(product) == first_photo
-        html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
+    """Карточки моделей с фото показывают первое фото, остальные — технический рисунок."""
+    for key, first_photo in [(("kurtki", "jacket"), "test/jacket-photo-1.jpg"),
+                             (("staff", "coat"), "test/coat-photo-1.jpg")]:
+        assert site.cover(site.by_key[key]) == first_photo
+        html = (site.out / "ru" / "catalog" / key[0] / "index.html").read_text(encoding="utf-8")
         assert 'class="ph full-photo"' in html and first_photo in html
-    others = [p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS]
-    assert all(site.cover(p) == p.image for p in others)
     search_page = site.out / "ru" / "search"
     entries = json.loads((search_page / "index.json").read_text(encoding="utf-8"))
-    assert sum(entry["photo"] for entry in entries) == len(PHOTO_MODELS)
+    assert sum(entry["photo"] for entry in entries) == 2
 
 
 def test_gallery_script_uses_full_photo_class(site):
@@ -209,22 +233,25 @@ def test_gallery_script_uses_full_photo_class(site):
     assert 'toggle("photo"' not in script
 
 
-def test_home_blocks_show_first_photo(site):
-    """На главной панель и плитка «Куртки утеплённые» показывают первое фото модели 1396."""
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
-    first_photo = site.cover(product)
-    html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
-    assert '<section class="ph panel full-photo">' in html
-    assert html.count(first_photo) >= 2  # панель первого экрана и плитка категории
-
-
-def test_home_staff_panel_shows_model_1573(site):
-    """Панель «Форма для персонала» на главной показывает первое фото модели 1573."""
-    product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", "model-1573")]
+def test_home_blocks_show_models_from_settings(site):
+    """Панели главной — модели из content/home.json с первым фото; удалённая модель из витрины пропускается."""
     html = (site.out / "ru" / "index.html").read_text(encoding="utf-8")
     hero = html[html.index('class="hero"'):html.index('class="chips')]
-    assert site.cover(product) in hero
-    assert "model-1781" not in hero
+    assert hero.count('<section class="ph panel full-photo">') == 2
+    assert "test/jacket-photo-1.jpg" in hero and "test/coat-photo-1.jpg" in hero
+    assert [p.slug for p in site.products(site.home["featured"])] == ["jacket", "coat"]
+
+
+def test_missing_hero_model_stops_build(tmp_path):
+    """Модель панели главной удалили из каталога — сборка останавливается с понятной ошибкой."""
+    import shutil
+    import catalog
+    content = tmp_path / "content"
+    shutil.copytree(FIXTURE_CONTENT, content)
+    (content / "home.json").write_text(json.dumps({"hero": ["jacket", "gone"], "wholesale_image": "apron",
+                                                  "featured": []}), encoding="utf-8")
+    with pytest.raises(catalog.ContentError, match="gone"):
+        Site(tmp_path / "out", content=content).build()
 
 
 @pytest.mark.parametrize("lang", config.LANGS)
@@ -241,11 +268,11 @@ def test_gallery_nav_buttons(site, lang):
     """Кнопки листания есть у каждой галереи с несколькими фото, подписаны на языке страницы
     и скрыты до запуска site.js. У товаров без фото кнопок нет."""
     ui = json.loads((Path(config.__file__).parent / "i18n" / "ui.json").read_text(encoding="utf-8"))[lang]
-    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    product = site.by_key[("kurtki", "jacket")]
     html = (site.out / lang / product.path / "index.html").read_text(encoding="utf-8")
     galleries = len(site.gallery(product))
     assert html.count(f'data-step="-1" aria-label="{ui["photo_prev"]}" hidden>') == galleries
     assert html.count(f'data-step="1" aria-label="{ui["photo_next"]}" hidden>') == galleries
-    without_photos = next(p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS)
+    without_photos = site.by_key[("staff", "apron")]
     html = (site.out / lang / without_photos.path / "index.html").read_text(encoding="utf-8")
     assert 'class="gnav"' not in html
