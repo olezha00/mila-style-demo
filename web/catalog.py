@@ -159,15 +159,23 @@ def hex_color(value, where):
     return color
 
 
-def load_colors(raw, group_names, where):
+def load_colors(raw, group_names, where, warnings):
     """Категории цветов модели: в каждой хотя бы один цвет, без повторов."""
     groups = []
     for item in raw.get("colors") or []:
-        key = choice(text(item, "group", where), group_names, where, "категория цветов")
+        key = text(item, "group", where)
+        if not SLUG.fullmatch(key):
+            raise ContentError(f"{where}: ключ категории цветов «{key}» — только латиница, цифры и дефис")
+        names = group_names.get(key)
+        if names is None:
+            # Категорию удалили в «Настройках», а у модели она осталась: админка это разрешает,
+            # поэтому сборка не падает, а подписывает категорию её ключом.
+            warnings.append(f"{where}: категории цветов «{key}» нет в настройках, на сайте она подписана ключом")
+            names = {lang: key for lang in LANGS}
         colors = unique([hex_color(c, where) for c in item.get("values") or []], where, "цвета")
         if not colors:
             raise ContentError(f"{where}: в категории цветов «{key}» нет ни одного цвета")
-        groups.append(ColorGroup(key, group_names[key], colors))
+        groups.append(ColorGroup(key, names, colors))
     unique([g.key for g in groups], where, "категории цветов")
     return groups
 
@@ -200,7 +208,7 @@ def load_categories(content_dir):
     return categories
 
 
-def load_product(path, content_dir, rules, group_names):
+def load_product(path, content_dir, rules, group_names, warnings):
     raw = read_json(path)
     where = f"content/catalog/products/{path.name}"
     slug = text(raw, "slug", where)
@@ -210,7 +218,7 @@ def load_product(path, content_dir, rules, group_names):
     if not isinstance(order, int) or isinstance(order, bool):
         raise ContentError(f"{where}: порядок должен быть целым числом")
 
-    color_groups = load_colors(raw, group_names, where)
+    color_groups = load_colors(raw, group_names, where, warnings)
 
     specs = []
     for spec in raw.get("specs") or []:
@@ -229,9 +237,13 @@ def load_product(path, content_dir, rules, group_names):
     for code in protection:
         choice(code, rules["protection"], where, "защитные свойства")
 
+    category_slug = text(raw, "category", where)
+    if not SLUG.fullmatch(category_slug):
+        raise ContentError(f"{where}: адрес категории «{category_slug}» — только латиница, цифры и дефис")
+
     return Product(
         slug=slug,
-        category_slug=text(raw, "category", where),
+        category_slug=category_slug,
         order=order,
         number=text(raw, "number", where, required=False),
         titles=translations(raw, "title", where),
@@ -245,18 +257,25 @@ def load_product(path, content_dir, rules, group_names):
     )
 
 
-def load(content_dir, rules):
+def load(content_dir, rules, warnings=None):
     """Категории с товарами по порядку. rules — допустимые значения полей:
-    {"spec_keys": ключи характеристик, "protection": коды защиты}."""
+    {"spec_keys": ключи характеристик, "protection": коды защиты}.
+
+    warnings — список, куда пишутся проблемы, которые админка допускает (удалили категорию,
+    на которую ссылаются модели): сборка их обходит, а не останавливается.
+    """
+    warnings = [] if warnings is None else warnings
     categories = load_categories(content_dir)
     group_names = load_color_groups(content_dir)
     by_slug = {c.slug: c for c in categories}
-    products = [load_product(p, content_dir, rules, group_names)
+    products = [load_product(p, content_dir, rules, group_names, warnings)
                 for p in sorted((Path(content_dir) / "catalog" / "products").glob("*.json"))]
     unique([p.slug for p in products], "content/catalog/products", "slug")
     for product in sorted(products, key=lambda p: (p.order, p.slug)):
         category = by_slug.get(product.category_slug)
         if category is None:
-            raise ContentError(f"Модель {product.slug}: нет категории «{product.category_slug}»")
+            warnings.append(f"Модель {product.slug}: категории «{product.category_slug}» нет в настройках, "
+                            "модель не показана на сайте. Выберите ей категорию в админке.")
+            continue
         category.products.append(product)
     return [c for c in categories if c.products]  # пустую категорию не показываем, пока в ней нет моделей
