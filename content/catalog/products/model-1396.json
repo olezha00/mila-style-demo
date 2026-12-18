@@ -25,7 +25,7 @@
     {
       "group": "color",
       "values": [
-        "#867979"
+        "#868686"
       ]
     }
   ],
@@ -33,7 +33,8 @@
     {
       "colors": [
         "#006666",
-        "#ff9933"
+        "#ff9933",
+        "#868686"
       ],
       "images": [
         "/media/photos/kurtki-uteplennye/model-1396/006666/1-front.jpg",
