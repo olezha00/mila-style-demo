@@ -92,8 +92,8 @@ def test_internal_links_resolve(name, request):
 
 @pytest.mark.parametrize("name", ["site", "real_site"])
 def test_no_inline_scripts_or_styles(name, request):
-    site = request.getfixturevalue(name)
     """CSP запрещает встроенные скрипты и стили, поэтому их не должно быть в разметке."""
+    site = request.getfixturevalue(name)
     for page in html_files(site):
         collector = LinkCollector()
         collector.feed(page.read_text(encoding="utf-8"))
