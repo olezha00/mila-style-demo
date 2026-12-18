@@ -8,15 +8,20 @@
   "title_en": "Blended-fabric apron",
   "scheme": "/media/products/fartuki__model-1365.jpg",
   "colors": [
-    "#71717a",
-    "#000000",
-    "#006666",
-    "#3366cc",
-    "#c8cdd0",
-    "#ff0000",
-    "#911b3c"
+    {
+      "group": "color",
+      "values": [
+        "#71717a",
+        "#000000",
+        "#006666",
+        "#3366cc",
+        "#c8cdd0",
+        "#ff0000",
+        "#911b3c"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

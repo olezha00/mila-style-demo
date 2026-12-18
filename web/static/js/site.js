@@ -15,26 +15,42 @@
     });
   }
 
-  // Выбор цвета ткани: подсвечиваем образец и запоминаем цвет в форме заявки
-  var swatches = document.querySelectorAll(".sw[data-color]");
-  swatches.forEach(function (button) {
-    button.addEventListener("click", function () {
-      swatches.forEach(function (other) { other.setAttribute("aria-pressed", "false"); });
-      button.setAttribute("aria-pressed", "true");
-      var colorField = document.querySelector('.inquiry input[name="color"]');
-      if (colorField) colorField.value = button.dataset.color;
-      showGallery(button.dataset.color);
+  // Выбор цвета: в каждой категории (основная ткань, отделка…) выбран один цвет.
+  // Выбранные цвета вместе дают комбинацию: показываем её фото и записываем её в форму заявки.
+  var colorGroups = document.querySelectorAll(".color-group");
+  colorGroups.forEach(function (group) {
+    var swatches = group.querySelectorAll(".sw[data-color]");
+    swatches.forEach(function (button) {
+      button.addEventListener("click", function () {
+        swatches.forEach(function (other) { other.setAttribute("aria-pressed", "false"); });
+        button.setAttribute("aria-pressed", "true");
+        var colorField = document.querySelector('.inquiry input[name="color"]');
+        if (colorField) colorField.value = selectedColors().map(function (choice) {
+          return choice.group + ": " + choice.color;
+        }).join("; ");
+        showGallery(selectedColors().map(function (choice) {
+          return choice.color.replace("#", "");
+        }).join("-"));
+      });
     });
   });
 
-  // Галерея фото: при выборе цвета показываем фото этого цвета,
-  // а если их нет — галерею со схемой (data-scheme)
-  function showGallery(color) {
+  // [{group: название категории, color: "#rrggbb"}] по порядку категорий
+  function selectedColors() {
+    return Array.prototype.map.call(colorGroups, function (group) {
+      var pressed = group.querySelector('.sw[aria-pressed="true"]');
+      return { group: group.dataset.name, color: pressed ? pressed.dataset.color : "" };
+    });
+  }
+
+  // Галерея фото: показываем фото выбранной комбинации цветов («006666-ff9933»),
+  // а если их нет — галерею с техническим рисунком (data-scheme)
+  function showGallery(key) {
     var galleries = document.querySelectorAll(".gallery");
     if (!galleries.length) return;
-    var match = Array.prototype.some.call(galleries, function (g) { return g.dataset.color === color; });
+    var match = Array.prototype.some.call(galleries, function (g) { return g.dataset.colors === key; });
     galleries.forEach(function (g) {
-      g.hidden = match ? g.dataset.color !== color : !g.hasAttribute("data-scheme");
+      g.hidden = match ? g.dataset.colors !== key : !g.hasAttribute("data-scheme");
     });
   }
 

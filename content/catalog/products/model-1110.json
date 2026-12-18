@@ -8,16 +8,21 @@
   "title_en": "Blended-fabric garrison cap",
   "scheme": "/media/products/golovnye-ubory__model-1110.jpg",
   "colors": [
-    "#ffffff",
-    "#3366cc",
-    "#461bcf",
-    "#009999",
-    "#c8cdd0",
-    "#ffff00",
-    "#ff0000",
-    "#7be41a"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff",
+        "#3366cc",
+        "#461bcf",
+        "#009999",
+        "#c8cdd0",
+        "#ffff00",
+        "#ff0000",
+        "#7be41a"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

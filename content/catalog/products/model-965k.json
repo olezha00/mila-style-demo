@@ -8,19 +8,24 @@
   "title_en": "Women's work coat",
   "scheme": "/media/products/xalaty__model-965k.jpg",
   "colors": [
-    "#bfdaed",
-    "#0033cc",
-    "#a3d6c4",
-    "#ffffff",
-    "#74d2bf",
-    "#cc3300",
-    "#0099ff",
-    "#cc3366",
-    "#663399",
-    "#ffff00",
-    "#0033ff"
+    {
+      "group": "color",
+      "values": [
+        "#bfdaed",
+        "#0033cc",
+        "#a3d6c4",
+        "#ffffff",
+        "#74d2bf",
+        "#cc3300",
+        "#0099ff",
+        "#cc3366",
+        "#663399",
+        "#ffff00",
+        "#0033ff"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

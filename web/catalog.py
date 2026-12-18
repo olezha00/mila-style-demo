@@ -17,6 +17,7 @@ REGULATION = re.compile(r"ТР ТС 0\d\d/2011")
 # SVG не принимаем: открытый напрямую, он выполняет скрипты на том же адресе, что и админка.
 MEDIA_PATH = re.compile(r"/media/((?:[\w-][\w.-]*/)*[\w-][\w.-]*\.(?:jpe?g|png|gif|webp))")
 LANGS = ("ru", "be", "en")
+MAX_IMAGES = 10  # фото на одну комбинацию цветов
 
 
 class ContentError(ValueError):
@@ -31,10 +32,23 @@ class Spec:
 
 
 @dataclass
-class Photo:
-    color: str
-    view: str  # ракурс, ключ photo_views в ui.json
-    file: str  # путь относительно content/images
+class ColorGroup:
+    """Категория цветов модели, например «Основная ткань» или «Отделка»."""
+    key: str
+    names: dict  # {"ru": ..., "be": ..., "en": ...}
+    colors: list  # «#rrggbb» по порядку
+
+
+@dataclass
+class Variant:
+    """Комбинация цветов (по одному из каждой категории модели) и её фото."""
+    colors: tuple
+    images: list  # пути относительно content/images
+
+    @property
+    def key(self):
+        """«006666-ff9933»: по этому ключу site.js находит галерею выбранной комбинации."""
+        return "-".join(c.lstrip("#") for c in self.colors)
 
 
 @dataclass
@@ -45,8 +59,8 @@ class Product:
     number: str  # «1396» из «Модель 1396»; пусто, если у изделия собственное имя
     titles: dict  # {"ru": ..., "be": ..., "en": ...}
     image: str  # схема изделия, путь относительно content/images
-    colors: list
-    photos: list
+    color_groups: list
+    variants: list
     specs: list
     regulations: list
     protection: list
@@ -55,6 +69,17 @@ class Product:
     @property
     def path(self):
         return f"catalog/{self.category_slug}/{self.slug}/"
+
+    @property
+    def colors(self):
+        return [color for group in self.color_groups for color in group.colors]
+
+    @property
+    def combinations_count(self):
+        count = 1
+        for group in self.color_groups:
+            count *= len(group.colors)
+        return count if self.color_groups else 0
 
 
 @dataclass
@@ -113,6 +138,56 @@ def unique(values, where, name):
     return values
 
 
+def load_color_groups(content_dir):
+    """Словарь категорий цветов: {ключ: названия на трёх языках}."""
+    where = "content/catalog/color-groups.json"
+    groups = {}
+    for raw in read_json(Path(content_dir) / "catalog" / "color-groups.json")["groups"]:
+        key = text(raw, "key", where)
+        if not SLUG.fullmatch(key):
+            raise ContentError(f"{where}: ключ «{key}» — только латиница, цифры и дефис")
+        if key in groups:
+            raise ContentError(f"{where}: ключ «{key}» повторяется")
+        groups[key] = translations(raw, "name", f"{where}, «{key}»")
+    return groups
+
+
+def hex_color(value, where):
+    color = value.lower() if isinstance(value, str) else ""
+    if not HEX_COLOR.fullmatch(color):
+        raise ContentError(f"{where}: цвет «{value}» должен быть в виде #rrggbb")
+    return color
+
+
+def load_colors(raw, group_names, where):
+    """Категории цветов модели: в каждой хотя бы один цвет, без повторов."""
+    groups = []
+    for item in raw.get("colors") or []:
+        key = choice(text(item, "group", where), group_names, where, "категория цветов")
+        colors = unique([hex_color(c, where) for c in item.get("values") or []], where, "цвета")
+        if not colors:
+            raise ContentError(f"{where}: в категории цветов «{key}» нет ни одного цвета")
+        groups.append(ColorGroup(key, group_names[key], colors))
+    unique([g.key for g in groups], where, "категории цветов")
+    return groups
+
+
+def load_variants(raw, groups, content_dir, where):
+    """Фото по комбинациям: в комбинации по одному цвету из каждой категории, в том же порядке."""
+    variants = []
+    for item in raw.get("variants") or []:
+        colors = tuple(hex_color(c, where) for c in item.get("colors") or [])
+        if len(colors) != len(groups) or any(c not in g.colors for c, g in zip(colors, groups)):
+            raise ContentError(f"{where}: комбинация {', '.join(colors) or '(пусто)'} должна содержать "
+                               "по одному цвету из каждой категории, в том же порядке, что и категории")
+        images = [media_file(image, content_dir, where) for image in item.get("images") or []]
+        if not 1 <= len(images) <= MAX_IMAGES:
+            raise ContentError(f"{where}: у комбинации {', '.join(colors)} должно быть от 1 до {MAX_IMAGES} фото")
+        variants.append(Variant(colors, images))
+    unique([v.colors for v in variants], where, "комбинации цветов")
+    return variants
+
+
 def load_categories(content_dir):
     where = "content/catalog/categories.json"
     categories = []
@@ -125,7 +200,7 @@ def load_categories(content_dir):
     return categories
 
 
-def load_product(path, content_dir, rules):
+def load_product(path, content_dir, rules, group_names):
     raw = read_json(path)
     where = f"content/catalog/products/{path.name}"
     slug = text(raw, "slug", where)
@@ -135,20 +210,7 @@ def load_product(path, content_dir, rules):
     if not isinstance(order, int) or isinstance(order, bool):
         raise ContentError(f"{where}: порядок должен быть целым числом")
 
-    colors = [c.lower() for c in raw.get("colors") or []]
-    for color in colors:
-        if not HEX_COLOR.fullmatch(color):
-            raise ContentError(f"{where}: цвет «{color}» должен быть в виде #rrggbb")
-    unique(colors, where, "colors")
-
-    photos = []
-    for photo in raw.get("photos") or []:
-        color = text(photo, "color", where).lower()
-        photos.append(Photo(
-            color=choice(color, colors, where, "фото: цвет (сначала добавьте цвет в список цветов)"),
-            view=choice(text(photo, "view", where), rules["views"], where, "фото: ракурс"),
-            file=media_file(photo.get("image"), content_dir, where),
-        ))
+    color_groups = load_colors(raw, group_names, where)
 
     specs = []
     for spec in raw.get("specs") or []:
@@ -174,8 +236,8 @@ def load_product(path, content_dir, rules):
         number=text(raw, "number", where, required=False),
         titles=translations(raw, "title", where),
         image=media_file(raw.get("scheme"), content_dir, where),
-        colors=colors,
-        photos=photos,
+        color_groups=color_groups,
+        variants=load_variants(raw, color_groups, content_dir, where),
         specs=specs,
         regulations=regulations,
         protection=protection,
@@ -185,10 +247,11 @@ def load_product(path, content_dir, rules):
 
 def load(content_dir, rules):
     """Категории с товарами по порядку. rules — допустимые значения полей:
-    {"views": ракурсы фото, "spec_keys": ключи характеристик, "protection": коды защиты}."""
+    {"spec_keys": ключи характеристик, "protection": коды защиты}."""
     categories = load_categories(content_dir)
+    group_names = load_color_groups(content_dir)
     by_slug = {c.slug: c for c in categories}
-    products = [load_product(p, content_dir, rules)
+    products = [load_product(p, content_dir, rules, group_names)
                 for p in sorted((Path(content_dir) / "catalog" / "products").glob("*.json"))]
     unique([p.slug for p in products], "content/catalog/products", "slug")
     for product in sorted(products, key=lambda p: (p.order, p.slug)):

@@ -8,9 +8,14 @@
   "title_en": "Cap",
   "scheme": "/media/products/golovnye-ubory__model-1452.jpg",
   "colors": [
-    "#ffffff"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

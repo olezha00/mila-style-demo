@@ -8,9 +8,14 @@
   "title_en": "Hygiene cap",
   "scheme": "/media/products/golovnye-ubory__model-996.jpg",
   "colors": [
-    "#ffffff"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

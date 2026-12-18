@@ -8,34 +8,30 @@
   "title_en": "Women's suit (jacket, trousers)",
   "scheme": "/media/products/odezhda-dlya-personala-i-medicinskaya__model-1781.jpg",
   "colors": [
-    "#ffffff",
-    "#a3d6c4",
-    "#c8cdd0",
-    "#bfdaed",
-    "#0033cc",
-    "#0099ff",
-    "#d3edff"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff",
+        "#a3d6c4",
+        "#c8cdd0",
+        "#bfdaed",
+        "#0033cc",
+        "#0099ff",
+        "#d3edff"
+      ]
+    }
   ],
-  "photos": [
+  "variants": [
     {
-      "color": "#ffffff",
-      "view": "front",
-      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/1-front.jpg"
-    },
-    {
-      "color": "#ffffff",
-      "view": "back",
-      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/2-back.jpg"
-    },
-    {
-      "color": "#ffffff",
-      "view": "front-close",
-      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/3-front-close.jpg"
-    },
-    {
-      "color": "#ffffff",
-      "view": "detail",
-      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/4-detail.jpg"
+      "colors": [
+        "#ffffff"
+      ],
+      "images": [
+        "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/1-front.jpg",
+        "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/2-back.jpg",
+        "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/3-front-close.jpg",
+        "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1781/ffffff/4-detail.jpg"
+      ]
     }
   ],
   "specs": [

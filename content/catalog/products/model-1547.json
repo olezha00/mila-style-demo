@@ -8,13 +8,18 @@
   "title_en": "Bandana",
   "scheme": "/media/products/golovnye-ubory__model-1547.jpg",
   "colors": [
-    "#c8cdd0",
-    "#0033cc",
-    "#ffffff",
-    "#bfdaed",
-    "#a3d6c4"
+    {
+      "group": "color",
+      "values": [
+        "#c8cdd0",
+        "#0033cc",
+        "#ffffff",
+        "#bfdaed",
+        "#a3d6c4"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

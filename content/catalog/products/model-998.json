@@ -8,12 +8,17 @@
   "title_en": "Insulated vest",
   "scheme": "/media/products/zhilety__model-998.jpg",
   "colors": [
-    "#461bcf",
-    "#006666",
-    "#000000",
-    "#71717a"
+    {
+      "group": "color",
+      "values": [
+        "#461bcf",
+        "#006666",
+        "#000000",
+        "#71717a"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

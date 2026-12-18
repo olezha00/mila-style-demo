@@ -125,21 +125,43 @@ def test_search_index(site, lang):
         assert (search_page / entry["image"]).resolve().is_file()
 
 
-def test_product_gallery_by_color(site):
-    """У модели 1396 своя галерея на каждый цвет: 4 фото в нужном порядке и схема последней."""
+def test_product_colors_by_group(site):
+    """У модели 1396 две категории цветов. Открыта комбинация с фото: зелёная ткань, оранжевая отделка."""
     product = site.by_key[("kurtki-uteplennye", "model-1396")]
-    gallery = site.gallery(product)
-    assert list(gallery) == product.colors
-    for photos in gallery.values():
-        assert [p["view"] for p in photos] == ["front", "back", "front-close", "sleeve", "scheme"]
-        assert photos[-1]["file"] == product.image
+    assert [g.key for g in product.color_groups] == ["main", "trim"]
+    assert site.selected_colors(product) == ["#006666", "#ff9933"]
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
-    assert html.count('class="gallery"') == len(product.colors)
-    assert "data-scheme" not in html  # фото есть у всех цветов
-    assert html.count(" hidden>") >= len(product.colors) - 1
+    assert html.count('class="color-group"') == 2
+    assert 'data-name="Основная ткань"' in html and 'data-name="Отделка"' in html
+    assert html.count('aria-pressed="true"') == 2  # по одному цвету в каждой категории
+    assert 'data-color="#ff9933" aria-pressed="true"' in html
+    assert 'name="color" value="Основная ткань: #006666; Отделка: #ff9933"' in html
 
 
-# Товары, для которых загружены фото (content/images/photos/)
+def test_card_shows_main_fabric_colors(site):
+    """В карточке каталога — цвета первой категории: у модели 1396 одна зелёная ткань, без цветов отделки."""
+    html = (site.out / "ru" / "catalog" / "kurtki-uteplennye" / "index.html").read_text(encoding="utf-8")
+    card = html[html.index('kurtki-uteplennye/model-1396/"'):]
+    card = card[:card.index("</a>")]
+    assert card.count("<i class=") == 1 and "c-006666" in card
+
+
+def test_product_gallery_by_combination(site):
+    """Галерея на комбинацию с фото: 4 фото в порядке из админки и технический рисунок последним.
+    Для трёх других комбинаций — галерея с техническим рисунком."""
+    product = site.by_key[("kurtki-uteplennye", "model-1396")]
+    [item] = site.gallery(product)
+    assert item["variant"].key == "006666-ff9933"
+    assert [p["kind"] for p in item["photos"]] == ["photo"] * 4 + ["scheme"]
+    assert item["photos"][-1]["file"] == product.image
+    html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
+    assert html.count('class="gallery" data-colors="006666-ff9933">') == 1
+    assert html.count('class="gallery" data-scheme hidden') == 1
+    assert "Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 3, фото 4" in html
+    assert "Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 3, технический рисунок" in html
+
+
+# Товары, для которых загружены фото
 PHOTO_MODELS = {
     ("kurtki-uteplennye", "model-1396"),
     ("odezhda-dlya-personala-i-medicinskaya", "model-1781"),
@@ -149,28 +171,27 @@ PHOTO_MODELS = {
 
 @pytest.mark.parametrize("slug", ["model-1781", "model-1573"])
 def test_product_gallery_single_color(site, slug):
-    """Фото только для белого цвета; подпись галереи — «Цвет K из N», как у кнопки цвета."""
+    """Одна категория цветов, фото только для белого; он и выбран при открытии страницы."""
     product = site.by_key[("odezhda-dlya-personala-i-medicinskaya", slug)]
-    gallery = site.gallery(product)
-    assert list(gallery) == ["#ffffff"]
-    assert [p["view"] for p in gallery["#ffffff"]] == ["front", "back", "front-close", "detail", "scheme"]
+    assert [item["variant"].colors for item in site.gallery(product)] == [("#ffffff",)]
+    assert site.selected_colors(product) == ["#ffffff"]
     html = (site.out / "ru" / product.path / "index.html").read_text(encoding="utf-8")
-    assert html.count('class="gallery" data-color') == 1
-    assert html.count('class="gallery" data-scheme hidden') == 1  # схема для остальных цветов
+    assert html.count('class="gallery" data-colors="ffffff">') == 1
+    assert html.count('class="gallery" data-scheme hidden') == 1  # технический рисунок для остальных цветов
     white_number = product.colors.index("#ffffff") + 1
-    assert f"Цвет {white_number} из {len(product.colors)}, детали" in html
+    assert f"Цвет: цвет {white_number} из {len(product.colors)}, фото 1" in html
 
 
 def test_products_without_photos_keep_scheme(site):
     others = [p for c in site.categories for p in c.products if (c.slug, p.slug) not in PHOTO_MODELS]
-    assert all(site.gallery(p) == {} for p in others)
+    assert all(site.gallery(p) == [] for p in others)
 
 
 def test_card_shows_first_photo(site):
     """Карточки товаров с фото показывают первое фото галереи, остальные товары — схему."""
     for key in PHOTO_MODELS:
         product = site.by_key[key]
-        first_photo = next(iter(site.gallery(product).values()))[0]["file"]
+        first_photo = site.gallery(product)[0]["photos"][0]["file"]
         assert site.cover(product) == first_photo
         html = (site.out / "ru" / "catalog" / product.category_slug / "index.html").read_text(encoding="utf-8")
         assert 'class="ph full-photo"' in html and first_photo in html

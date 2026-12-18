@@ -8,9 +8,14 @@
   "title_en": "Denim apron",
   "scheme": "/media/products/fartuki__model-1660.jpg",
   "colors": [
-    "#003399"
+    {
+      "group": "color",
+      "values": [
+        "#003399"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

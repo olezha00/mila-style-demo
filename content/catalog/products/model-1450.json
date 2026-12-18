@@ -8,16 +8,21 @@
   "title_en": "Visor",
   "scheme": "/media/products/golovnye-ubory__model-1450.jpg",
   "colors": [
-    "#ff0000",
-    "#ffffff",
-    "#3366cc",
-    "#461bcf",
-    "#009999",
-    "#c8cdd0",
-    "#ffff00",
-    "#7be41a"
+    {
+      "group": "color",
+      "values": [
+        "#ff0000",
+        "#ffffff",
+        "#3366cc",
+        "#461bcf",
+        "#009999",
+        "#c8cdd0",
+        "#ffff00",
+        "#7be41a"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

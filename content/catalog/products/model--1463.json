@@ -8,13 +8,18 @@
   "title_en": "Women's cap",
   "scheme": "/media/products/golovnye-ubory__model--1463.jpg",
   "colors": [
-    "#ffffff",
-    "#bfdaed",
-    "#0033cc",
-    "#a3d6c4",
-    "#c8cdd0"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff",
+        "#bfdaed",
+        "#0033cc",
+        "#a3d6c4",
+        "#c8cdd0"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

@@ -16,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 import catalog
 import config
-from translate import TERMS, UI, Translator
+from translate import TERMS, Translator
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -36,7 +36,6 @@ def color_class(color):
 def catalog_rules():
     """Допустимые значения полей товара: те, для которых есть подписи и переводы."""
     return {
-        "views": set(UI[config.DEFAULT_LANG]["photo_views"]) - {"scheme"},
         "spec_keys": set(TERMS["spec_labels"]) - {"regulations"},
         "protection": set(TERMS["protection"]),
     }
@@ -80,24 +79,24 @@ class Site:
         return others[: config.SIMILAR_COUNT]
 
     def gallery(self, product):
-        """Фото товара по цветам в порядке списка цветов: {цвет: [фото..., схема]}.
+        """Галереи комбинаций цветов, для которых загружены фото: [{"variant", "photos"}].
 
-        Фото идут в том порядке, в каком их расставили в админке. Схема товара всегда последняя.
+        Фото идут в том порядке, в каком их расставили в админке, технический рисунок — последним.
         """
-        scheme = {"file": product.image, "view": "scheme"}
-        result = {}
-        for color in product.colors:
-            photos = [{"file": p.file, "view": p.view} for p in product.photos if p.color == color]
-            if photos:
-                result[color] = photos + [scheme]
-        return result
+        scheme = {"file": product.image, "kind": "scheme"}
+        return [{"variant": v, "photos": [{"file": f, "kind": "photo"} for f in v.images] + [scheme]}
+                for v in product.variants]
+
+    def selected_colors(self, product):
+        """Цвета, выбранные при открытии страницы: первая комбинация с фото, иначе первый цвет каждой категории."""
+        if product.variants:
+            return list(product.variants[0].colors)
+        return [group.colors[0] for group in product.color_groups]
 
     def cover(self, product):
-        """Картинка для карточки товара: первое фото галереи, а без фото — схема."""
-        gallery = self.gallery(product)
-        if gallery:
-            first_color = next(iter(gallery.values()))
-            return first_color[0]["file"]
+        """Картинка для карточки товара: первое фото первой комбинации, а без фото — схема."""
+        if product.variants:
+            return product.variants[0].images[0]
         return product.image
 
     def certificates(self):
@@ -164,7 +163,8 @@ class Site:
             self.render(lang, category.path, "category.html", category=category, **common)
             for product in category.products:
                 self.render(lang, product.path, "product.html", product=product, category=category,
-                            similar=self.similar(product), gallery=self.gallery(product), **common)
+                            similar=self.similar(product), gallery=self.gallery(product),
+                            selected=self.selected_colors(product), **common)
         self.render(lang, "wholesale/", "wholesale.html", wholesale_image=wholesale_image, **common)
         self.render(lang, "about/", "about.html", **common)
         self.render(lang, "quality/", "quality.html", certificates=self.certificates(), **common)
@@ -187,7 +187,7 @@ class Site:
                     "category": t.category(category),
                     "url": relative(search_page, f"{lang}/{product.path}"),
                     "image": relative(search_page, "media/" + cover),
-                    "photo": cover.startswith("photos/"),
+                    "photo": bool(product.variants),
                 })
         self.write(search_page + "index.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
 

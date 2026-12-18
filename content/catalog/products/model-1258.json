@@ -8,16 +8,21 @@
   "title_en": "Nylon apron",
   "scheme": "/media/products/fartuki__model-1258.jpg",
   "colors": [
-    "#cc3300",
-    "#74d2bf",
-    "#ffffff",
-    "#0099ff",
-    "#cc3366",
-    "#663399",
-    "#ffff00",
-    "#0033ff"
+    {
+      "group": "color",
+      "values": [
+        "#cc3300",
+        "#74d2bf",
+        "#ffffff",
+        "#0099ff",
+        "#cc3366",
+        "#663399",
+        "#ffff00",
+        "#0033ff"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

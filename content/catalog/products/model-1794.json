@@ -8,13 +8,18 @@
   "title_en": "Men's suit (jacket, trousers)",
   "scheme": "/media/products/kostyumy-rabochie__model-1794.jpg",
   "colors": [
-    "#71717a",
-    "#003399",
-    "#000000",
-    "#d3edff",
-    "#ff0000"
+    {
+      "group": "color",
+      "values": [
+        "#71717a",
+        "#003399",
+        "#000000",
+        "#d3edff",
+        "#ff0000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

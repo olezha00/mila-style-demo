@@ -8,13 +8,18 @@
   "title_en": "Men's insulated vest",
   "scheme": "/media/products/zhilety__model-1586.jpg",
   "colors": [
-    "#080808",
-    "#c8cdd0",
-    "#003399",
-    "#660033",
-    "#663366"
+    {
+      "group": "color",
+      "values": [
+        "#080808",
+        "#c8cdd0",
+        "#003399",
+        "#660033",
+        "#663366"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

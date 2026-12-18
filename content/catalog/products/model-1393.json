@@ -8,16 +8,21 @@
   "title_en": "Men's suit (jacket, bib overalls)",
   "scheme": "/media/products/kostyumy-rabochie__model-1393.jpg",
   "colors": [
-    "#006666",
-    "#71717a",
-    "#911b3c",
-    "#003399",
-    "#ffcc00",
-    "#ffff00",
-    "#3366cc",
-    "#ff0000"
+    {
+      "group": "color",
+      "values": [
+        "#006666",
+        "#71717a",
+        "#911b3c",
+        "#003399",
+        "#ffcc00",
+        "#ffff00",
+        "#3366cc",
+        "#ff0000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",
