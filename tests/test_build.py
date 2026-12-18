@@ -242,16 +242,52 @@ def test_home_blocks_show_models_from_settings(site):
     assert [p.slug for p in site.products(site.home["featured"])] == ["jacket", "coat"]
 
 
-def test_missing_hero_model_stops_build(tmp_path):
-    """Модель панели главной удалили из каталога — сборка останавливается с понятной ошибкой."""
+def edited_content(tmp_path, path, change):
+    """Копия тестового контента, где в JSON-файле path изменено то, что делает change(data)."""
     import shutil
-    import catalog
     content = tmp_path / "content"
     shutil.copytree(FIXTURE_CONTENT, content)
-    (content / "home.json").write_text(json.dumps({"hero": ["jacket", "gone"], "wholesale_image": "apron",
-                                                  "featured": []}), encoding="utf-8")
-    with pytest.raises(catalog.ContentError, match="gone"):
-        Site(tmp_path / "out", content=content).build()
+    file = content / path
+    data = json.loads(file.read_text(encoding="utf-8"))
+    change(data)
+    file.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return content
+
+
+def test_deleted_home_model_is_replaced(tmp_path):
+    """Модель с главной удалили в админке: сборка не падает, место занимает другая модель."""
+    content = edited_content(tmp_path, "home.json", lambda home: home.update(
+        hero=["jacket", "gone"], wholesale_image="gone-too"))
+    site = Site(tmp_path / "out", content=content)
+    site.build()
+    hero = site.home_products(site.home["hero"], 2)
+    assert hero[0].slug == "jacket" and hero[1].slug != "jacket"
+    assert any("gone" in w for w in site.warnings) and any("gone-too" in w for w in site.warnings)
+
+
+def test_deleted_category_hides_its_models(tmp_path):
+    """Категорию каталога удалили в «Настройках», а модели в ней остались: они не показываются, сборка идёт."""
+    def drop_first(data):
+        data["categories"] = data["categories"][1:]
+    original = json.loads((FIXTURE_CONTENT / "catalog" / "categories.json").read_text(encoding="utf-8"))
+    dropped = original["categories"][0]["slug"]
+    content = edited_content(tmp_path, "catalog/categories.json", drop_first)
+    site = Site(tmp_path / "out", content=content)
+    site.build()
+    assert dropped not in site.by_slug
+    assert any(dropped in w for w in site.warnings)
+
+
+def test_deleted_color_group_is_named_by_key(tmp_path):
+    """Категорию цветов удалили в «Настройках», а у модели она выбрана: сборка идёт, подпись — ключ."""
+    def drop_trim(data):
+        data["groups"] = [g for g in data["groups"] if g["key"] != "trim"]
+    content = edited_content(tmp_path, "catalog/color-groups.json", drop_trim)
+    site = Site(tmp_path / "out", content=content)
+    site.build()
+    jacket = site.product_by_slug["jacket"]
+    assert [g.names["ru"] for g in jacket.color_groups if g.key == "trim"] == ["trim"]
+    assert any("trim" in w for w in site.warnings)
 
 
 @pytest.mark.parametrize("lang", config.LANGS)

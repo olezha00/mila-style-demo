@@ -74,11 +74,9 @@ def test_manual_spec_translation_wins():
     {"scheme": "/media/products/model-1.svg"},  # SVG может содержать скрипт
     {"slug": "../model-1"},
     {"slug": "Model 1"},
-    {"category": "nope"},
     {"colors": [{"group": "main", "values": ["red"]}], "variants": []},
     {"colors": [{"group": "main", "values": ["#ff0000", "#FF0000"]}], "variants": []},  # повтор цвета
     {"colors": [{"group": "main", "values": []}], "variants": []},  # пустая категория
-    {"colors": [{"group": "size", "values": ["#ff0000"]}], "variants": []},  # нет такой категории
     {"colors": [{"group": "main", "values": ["#ff0000"]}, {"group": "main", "values": ["#00ff00"]}],
      "variants": []},  # категория дважды
     {"variants": [{"colors": ["#ff0000"], "images": [IMAGE]}]},  # цвет не из каждой категории
@@ -97,6 +95,8 @@ def test_manual_spec_translation_wins():
     {"order": "10"},
 ])
 def test_invalid_product_stops_build(tmp_path, changes):
+    """Ошибки, которые админка не даёт сохранить. Ссылки на удалённые категории сборка обходит
+    (см. test_deleted_* в test_build.py), потому что удаление в «Настройках» админка разрешает."""
     with pytest.raises(catalog.ContentError):
         catalog.load(make_content(tmp_path, [product(**changes)]), RULES)
 

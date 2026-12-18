@@ -46,7 +46,8 @@ class Site:
         """content — папка с контентом; тесты передают свою, чтобы не зависеть от правок в админке."""
         self.out = Path(out)
         self.content = Path(content)
-        self.categories = catalog.load(self.content, catalog_rules())
+        self.warnings = []  # что админка разрешила, а сайт обошёл; выводится в лог сборки
+        self.categories = catalog.load(self.content, catalog_rules(), self.warnings)
         self.by_key = {(c.slug, p.slug): p for c in self.categories for p in c.products}
         self.by_slug = {c.slug: c for c in self.categories}
         self.product_by_slug = {p.slug: p for c in self.categories for p in c.products}
@@ -64,11 +65,22 @@ class Site:
 
     # --- данные для шаблонов -------------------------------------------------
 
-    def product(self, slug):
-        """Модель, выбранная в настройках главной (content/home.json)."""
-        if slug not in self.product_by_slug:
-            raise catalog.ContentError(f"content/home.json: нет модели «{slug}»")
-        return self.product_by_slug[slug]
+    def home_products(self, slugs, count):
+        """Модели для блоков главной (content/home.json), ровно count штук.
+
+        Модель, выбранную на главной, могут удалить из каталога: админка это разрешает.
+        Тогда её место занимает первая подходящая модель каталога, а в лог идёт предупреждение.
+        """
+        chosen = []
+        for slug in slugs:
+            if slug in self.product_by_slug:
+                chosen.append(self.product_by_slug[slug])
+            else:
+                self.warnings.append(f"content/home.json: модели «{slug}» нет в каталоге, на главной показана другая")
+        spare = (p for p in self.product_by_slug.values() if p not in chosen)
+        while len(chosen) < count:
+            chosen.append(next(spare))
+        return chosen[:count]
 
     def products(self, slugs):
         """Модели для витрины; удалённые из каталога пропускаем, чтобы не ломать главную."""
@@ -158,8 +170,8 @@ class Site:
 
     def render_language(self, lang):
         common = {"categories": self.categories}
-        wholesale_image = self.product(self.home["wholesale_image"])
-        self.render(lang, "", "home.html", hero=[self.product(slug) for slug in self.home["hero"]],
+        [wholesale_image] = self.home_products([self.home["wholesale_image"]], 1)
+        self.render(lang, "", "home.html", hero=self.home_products(self.home["hero"], 2),
                     featured=self.products(self.home["featured"]),
                     wholesale_image=wholesale_image, **common)
         self.render(lang, "catalog/", "catalog.html", **common)
@@ -217,6 +229,8 @@ def main():
     args = parser.parse_args()
     site = Site(args.out)
     site.build()
+    for warning in dict.fromkeys(site.warnings):  # без повторов: главная строится на каждом языке
+        print(f"::warning::{warning}")  # GitHub Actions показывает такие строки на странице запуска
     print(f"Готово: {len(site.pages)} страниц в {site.out}")
 
 

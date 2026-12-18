@@ -18,6 +18,8 @@ backend:
     deleteMedia: "Сайт: удалён файл {{path}}"
 
 # Картинки лежат в content/images/ и на сайте доступны как /media/...
+# У каждого поля картинки accept: только форматы, которые принимает сборка (MEDIA_PATH в web/catalog.py).
+# SVG не разрешён: он может содержать скрипт.
 media_folder: content/images
 public_folder: /media
 media_libraries:
@@ -91,6 +93,7 @@ collections:
       - label: Технический рисунок
         name: scheme
         widget: image
+        accept: "image/jpeg,image/png,image/webp,image/gif"
         hint: "Показывается, если для выбранной комбинации цветов нет фото, и всегда последним в галерее."
       - label: Цвета
         name: colors
@@ -131,6 +134,7 @@ collections:
           - label: Фото
             name: images
             widget: image
+            accept: "image/jpeg,image/png,image/webp,image/gif"
             multiple: true
             min: 1
             max: 10
@@ -365,4 +369,4 @@ collections:
           - label: Логотипы партнёров
             name: logos
             widget: list
-            field: {label: Логотип, name: logo, widget: image}
+            field: {label: Логотип, name: logo, widget: image, accept: "image/jpeg,image/png,image/webp,image/gif"}

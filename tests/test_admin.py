@@ -119,3 +119,23 @@ def test_color_combination_is_checked_by_script():
     поэтому полноту комбинации проверяет checks.js, а не флаг required."""
     combination = field(field(collection("products")["fields"], "variants")["fields"], "colors")
     assert combination["widget"] == "color_combination" and combination["required"] is False
+
+
+def image_fields(fields):
+    """Все поля-картинки, включая вложенные в списки."""
+    for item in fields:
+        if item.get("widget") == "image":
+            yield item
+        yield from image_fields(item.get("fields", []) + ([item["field"]] if "field" in item else []))
+
+
+def test_image_formats_match_build():
+    """Админка даёт загрузить только те форматы, которые принимает сборка: иначе картинка уронит пайплайн."""
+    fields = [f for c in CONFIG["collections"] for f in image_fields(
+        c.get("fields", []) + [x for file in c.get("files", []) for x in file["fields"]])]
+    assert len(fields) == 3
+    for item in fields:
+        formats = [mime.removeprefix("image/") for mime in item["accept"].split(",")]
+        assert "svg+xml" not in formats, item["name"]
+        for extension in formats:
+            assert catalog.MEDIA_PATH.fullmatch(f"/media/photo.{extension}"), (item["name"], extension)
