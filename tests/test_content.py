@@ -93,6 +93,8 @@ def test_manual_spec_translation_wins():
     {"title_en": ""},
     {"title_ru": ["список"]},
     {"order": "10"},
+    {"category": "bad\n::error::x"},  # ссылки на категории — тоже только slug
+    {"colors": [{"group": "Bad Key", "values": ["#ff0000"]}], "variants": []},
 ])
 def test_invalid_product_stops_build(tmp_path, changes):
     """Ошибки, которые админка не даёт сохранить. Ссылки на удалённые категории сборка обходит

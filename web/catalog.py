@@ -164,6 +164,8 @@ def load_colors(raw, group_names, where, warnings):
     groups = []
     for item in raw.get("colors") or []:
         key = text(item, "group", where)
+        if not SLUG.fullmatch(key):
+            raise ContentError(f"{where}: ключ категории цветов «{key}» — только латиница, цифры и дефис")
         names = group_names.get(key)
         if names is None:
             # Категорию удалили в «Настройках», а у модели она осталась: админка это разрешает,
@@ -235,9 +237,13 @@ def load_product(path, content_dir, rules, group_names, warnings):
     for code in protection:
         choice(code, rules["protection"], where, "защитные свойства")
 
+    category_slug = text(raw, "category", where)
+    if not SLUG.fullmatch(category_slug):
+        raise ContentError(f"{where}: адрес категории «{category_slug}» — только латиница, цифры и дефис")
+
     return Product(
         slug=slug,
-        category_slug=text(raw, "category", where),
+        category_slug=category_slug,
         order=order,
         number=text(raw, "number", where, required=False),
         titles=translations(raw, "title", where),

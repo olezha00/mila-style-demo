@@ -230,7 +230,9 @@ def main():
     site = Site(args.out)
     site.build()
     for warning in dict.fromkeys(site.warnings):  # без повторов: главная строится на каждом языке
-        print(f"::warning::{warning}")  # GitHub Actions показывает такие строки на странице запуска
+        # GitHub Actions показывает такие строки на странице запуска. Перевод строки из данных
+        # начал бы новую строку лога, а значит и новую команду Actions, поэтому он заменяется пробелом.
+        print("::warning::" + " ".join(warning.splitlines()))
     print(f"Готово: {len(site.pages)} страниц в {site.out}")
 
 
