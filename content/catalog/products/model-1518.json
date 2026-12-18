@@ -8,16 +8,21 @@
   "title_en": "Women's suit (jacket, trousers)",
   "scheme": "/media/products/odezhda-dlya-personala-i-medicinskaya__model-1518.jpg",
   "colors": [
-    "#a3d6c4",
-    "#c8cdd0",
-    "#bfdaed",
-    "#ffffff",
-    "#0033cc",
-    "#ffe0c1",
-    "#a5f2db",
-    "#33cc66"
+    {
+      "group": "color",
+      "values": [
+        "#a3d6c4",
+        "#c8cdd0",
+        "#bfdaed",
+        "#ffffff",
+        "#0033cc",
+        "#ffe0c1",
+        "#a5f2db",
+        "#33cc66"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

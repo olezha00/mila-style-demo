@@ -6,18 +6,17 @@
 {{ m.crumbs(t, lang_url, [(t.ui.nav_catalog, 'catalog/'), (t.category(category), category.path), (t.name(product), None)]) }}
 <div class="pd">
   {% if gallery %}
-  {# Галерея на каждый цвет ткани. Видна галерея первого цвета; site.js показывает
-     галерею выбранного цвета. Фото скрытых галерей с loading="lazy" не грузятся,
-     пока цвет не выбран. Без JS миниатюры — обычные ссылки на полные фото. #}
+  {# Галерея на каждую комбинацию цветов с фото. Видна галерея комбинации, выбранной
+     при открытии страницы; site.js показывает галерею выбранной комбинации, а для
+     комбинации без фото — технический рисунок. Фото скрытых галерей с loading="lazy"
+     не грузятся, пока комбинация не выбрана. Без JS миниатюры — обычные ссылки на фото. #}
   <div class="pd-media">
-    {% for color, photos in gallery.items() %}
-    {% set first = photos[0] %}
-    {# Номер цвета — как у кнопки цвета: фото может быть не у всех цветов #}
-    {% set color_label = t.ui.color_option.format(n=product.colors.index(color) + 1, total=product.colors | length) %}
-    <div class="gallery" data-color="{{ color }}"{% if not loop.first %} hidden{% endif %}>
+    {% for item in gallery %}
+    {% set combination = t.combination(product, item.variant.colors) %}
+    <div class="gallery" data-colors="{{ item.variant.key }}"{% if not loop.first %} hidden{% endif %}>
       <div class="ph pd-image full-photo">
-        <img src="{{ url('media/' ~ first.file) }}" alt="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[first.view] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
-        {% if photos | length > 1 %}
+        <img src="{{ url('media/' ~ item.photos[0].file) }}" alt="{{ t.name(product) }}, {{ combination }}, {{ t.ui.photo_n.format(n=1) }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+        {% if item.photos | length > 1 %}
         {# Листание фото. Кнопки скрыты, пока site.js их не включит: без JS они бы не работали.
            При одном фото их нет вовсе. #}
         <button type="button" class="gnav" data-step="-1" aria-label="{{ t.ui.photo_prev }}" hidden>{{ m.icon("prev") }}</button>
@@ -26,14 +25,15 @@
         {% endif %}
       </div>
       <ul class="thumbs">
-        {% for photo in photos %}
-        <li><a href="{{ url('media/' ~ photo.file) }}" data-kind="{{ 'scheme' if photo.view == 'scheme' else 'photo' }}" aria-label="{{ t.name(product) }}, {{ color_label }}, {{ t.ui.photo_views[photo.view] }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ url('media/' ~ photo.file) }}" alt="" loading="lazy" decoding="async"></a></li>
+        {% for photo in item.photos %}
+        {% set caption = t.ui.scheme_label if photo.kind == "scheme" else t.ui.photo_n.format(n=loop.index) %}
+        <li><a href="{{ url('media/' ~ photo.file) }}" data-kind="{{ photo.kind }}" aria-label="{{ t.name(product) }}, {{ combination }}, {{ caption }}"{% if loop.first %} aria-current="true"{% endif %}><img src="{{ url('media/' ~ photo.file) }}" alt="" loading="lazy" decoding="async"></a></li>
         {% endfor %}
       </ul>
     </div>
     {% endfor %}
-    {% if gallery | length < product.colors | length %}
-    {# Для цветов без фото — схема: фото другого цвета ввело бы в заблуждение #}
+    {% if gallery | length < product.combinations_count %}
+    {# Для комбинаций без фото — технический рисунок: фото другой комбинации ввело бы в заблуждение #}
     <div class="gallery" data-scheme hidden>
       <div class="ph pd-image">{{ m.product_image(product, t) }}</div>
     </div>
@@ -47,16 +47,18 @@
     {% if product.number %}<p class="t">{{ t.title(product) }}</p>{% endif %}
     <p class="price">{{ t.ui.price }}</p>
 
-    {% if product.colors %}
-    <div>
-      <p class="label" id="colors-label">{{ t.ui.fabric_color }}</p>
-      <ul class="swl" aria-labelledby="colors-label">
-        {% for c in product.colors %}
-        <li><button type="button" class="sw" data-color="{{ c }}" aria-pressed="false" aria-label="{{ t.ui.color_option.format(n=loop.index, total=loop.length) }}"><span class="{{ color_class(c) }}"></span></button></li>
+    {# По одному цвету в каждой категории; вместе они дают комбинацию для галереи #}
+    {% for group in product.color_groups %}
+    {% set group_index = loop.index0 %}
+    <div class="color-group" data-name="{{ group.names[lang] }}">
+      <p class="label" id="colors-{{ loop.index }}">{{ group.names[lang] }}</p>
+      <ul class="swl" aria-labelledby="colors-{{ loop.index }}">
+        {% for c in group.colors %}
+        <li><button type="button" class="sw" data-color="{{ c }}" aria-pressed="{{ 'true' if c == selected[group_index] else 'false' }}" aria-label="{{ t.ui.color_option.format(n=loop.index, total=loop.length) }}"><span class="{{ color_class(c) }}"></span></button></li>
         {% endfor %}
       </ul>
     </div>
-    {% endif %}
+    {% endfor %}
     <p class="note">{{ t.ui.color_note }}</p>
 
     <div class="actions">
@@ -83,7 +85,8 @@
       </details>
       <details id="request">
         <summary>{{ t.ui.leave_request }}</summary>
-        {{ m.inquiry_form(t, "product-form", model=t.name(product) ~ " — " ~ t.title(product) if product.number else t.name(product)) }}
+        {{ m.inquiry_form(t, "product-form", model=t.name(product) ~ " — " ~ t.title(product) if product.number else t.name(product),
+                           color=t.color_choice(product, selected)) }}
       </details>
     </div>
   </div>

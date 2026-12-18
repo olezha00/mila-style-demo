@@ -8,12 +8,17 @@
   "title_en": "Men's insulated trousers",
   "scheme": "/media/products/bryuki-uteplennye__model-936.jpg",
   "colors": [
-    "#003399",
-    "#461bcf",
-    "#006666",
-    "#000000"
+    {
+      "group": "color",
+      "values": [
+        "#003399",
+        "#461bcf",
+        "#006666",
+        "#000000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

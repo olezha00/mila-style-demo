@@ -8,14 +8,19 @@
   "title_en": "Insulated jacket",
   "scheme": "/media/products/kurtki-uteplennye__model-1323.jpg",
   "colors": [
-    "#461bcf",
-    "#006666",
-    "#000000",
-    "#ffff00",
-    "#ff9933",
-    "#ff0000"
+    {
+      "group": "color",
+      "values": [
+        "#461bcf",
+        "#006666",
+        "#000000",
+        "#ffff00",
+        "#ff9933",
+        "#ff0000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

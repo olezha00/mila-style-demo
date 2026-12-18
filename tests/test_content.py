@@ -6,7 +6,12 @@ import pytest
 import catalog
 import config
 
-RULES = {"views": {"front", "back"}, "spec_keys": {"fabric", "set"}, "protection": {"Тн"}}
+RULES = {"spec_keys": {"fabric", "set"}, "protection": {"Тн"}}
+IMAGE = "/media/products/model-1.jpg"
+COLOR_GROUPS = [
+    {"key": "main", "name_ru": "Основная ткань", "name_be": "Асноўная тканіна", "name_en": "Main fabric"},
+    {"key": "trim", "name_ru": "Отделка", "name_be": "Аздабленне", "name_en": "Trim"},
+]
 
 
 def product(**changes):
@@ -14,8 +19,8 @@ def product(**changes):
         "slug": "model-1", "category": "kurtki", "order": 10, "number": "1",
         "title_ru": "Куртка", "title_be": "Куртка", "title_en": "Jacket",
         "scheme": "/media/products/model-1.jpg",
-        "colors": ["#FF0000"],
-        "photos": [{"color": "#ff0000", "view": "front", "image": "/media/products/model-1.jpg"}],
+        "colors": [{"group": "main", "values": ["#FF0000", "#00ff00"]}, {"group": "trim", "values": ["#0000ff"]}],
+        "variants": [{"colors": ["#ff0000", "#0000FF"], "images": [IMAGE, IMAGE]}],
         "specs": [{"key": "fabric", "value": "хлопок 100%", "value_be": "", "value_en": "cotton"}],
         "regulations": ["ТР ТС 019/2011"], "protection": ["Тн"], "logo_note": True,
     }
@@ -30,6 +35,7 @@ def make_content(root, products, categories=None):
     (root / "catalog" / "products").mkdir(parents=True)
     categories = categories or [{"slug": "kurtki", "name_ru": "Куртки", "name_be": "Курткі", "name_en": "Jackets"}]
     (root / "catalog" / "categories.json").write_text(json.dumps({"categories": categories}), encoding="utf-8")
+    (root / "catalog" / "color-groups.json").write_text(json.dumps({"groups": COLOR_GROUPS}), encoding="utf-8")
     for index, record in enumerate(products):
         (root / "catalog" / "products" / f"{index}.json").write_text(json.dumps(record), encoding="utf-8")
     return root
@@ -38,9 +44,14 @@ def make_content(root, products, categories=None):
 def test_valid_product(tmp_path):
     [category] = catalog.load(make_content(tmp_path, [product()]), RULES)
     item = category.products[0]
-    assert item.colors == ["#ff0000"]  # цвет из админки приводится к нижнему регистру
+    assert [g.key for g in item.color_groups] == ["main", "trim"]
+    assert item.color_groups[0].names["en"] == "Main fabric"
+    assert item.colors == ["#ff0000", "#00ff00", "#0000ff"]  # цвет из админки приводится к нижнему регистру
+    assert item.combinations_count == 2
     assert item.image == "products/model-1.jpg"
-    assert item.photos[0].file == "products/model-1.jpg"
+    assert item.variants[0].colors == ("#ff0000", "#0000ff")
+    assert item.variants[0].key == "ff0000-0000ff"
+    assert item.variants[0].images == ["products/model-1.jpg"] * 2
     assert item.specs[0].translations == {"en": "cotton"}  # пустой перевод — значит, переводит словарь
     assert item.titles == {"ru": "Куртка", "be": "Куртка", "en": "Jacket"}
 
@@ -64,10 +75,19 @@ def test_manual_spec_translation_wins():
     {"slug": "../model-1"},
     {"slug": "Model 1"},
     {"category": "nope"},
-    {"colors": ["red"]},
-    {"colors": ["#ff0000", "#FF0000"]},  # повтор цвета
-    {"photos": [{"color": "#00ff00", "view": "front", "image": "/media/products/model-1.jpg"}]},  # цвета нет в списке
-    {"photos": [{"color": "#ff0000", "view": "top", "image": "/media/products/model-1.jpg"}]},
+    {"colors": [{"group": "main", "values": ["red"]}], "variants": []},
+    {"colors": [{"group": "main", "values": ["#ff0000", "#FF0000"]}], "variants": []},  # повтор цвета
+    {"colors": [{"group": "main", "values": []}], "variants": []},  # пустая категория
+    {"colors": [{"group": "size", "values": ["#ff0000"]}], "variants": []},  # нет такой категории
+    {"colors": [{"group": "main", "values": ["#ff0000"]}, {"group": "main", "values": ["#00ff00"]}],
+     "variants": []},  # категория дважды
+    {"variants": [{"colors": ["#ff0000"], "images": [IMAGE]}]},  # цвет не из каждой категории
+    {"variants": [{"colors": ["#0000ff", "#ff0000"], "images": [IMAGE]}]},  # не тот порядок
+    {"variants": [{"colors": ["#123456", "#0000ff"], "images": [IMAGE]}]},  # цвета нет в категории
+    {"variants": [{"colors": ["#ff0000", "#0000ff"], "images": []}]},  # без фото
+    {"variants": [{"colors": ["#ff0000", "#0000ff"], "images": [IMAGE] * 11}]},  # больше 10 фото
+    {"variants": [{"colors": ["#ff0000", "#0000ff"], "images": ["/media/../x.jpg"]}]},
+    {"variants": [{"colors": ["#ff0000", "#0000ff"], "images": [IMAGE]}] * 2},  # комбинация дважды
     {"specs": [{"key": "price", "value": "100"}]},
     {"specs": [{"key": "fabric", "value": ""}]},
     {"protection": ["XX"]},

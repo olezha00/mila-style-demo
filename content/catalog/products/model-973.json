@@ -8,13 +8,18 @@
   "title_en": "Cotton apron",
   "scheme": "/media/products/fartuki__model-973.jpg",
   "colors": [
-    "#ffffff",
-    "#000000",
-    "#003399",
-    "#009999",
-    "#ff0000"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff",
+        "#000000",
+        "#003399",
+        "#009999",
+        "#ff0000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

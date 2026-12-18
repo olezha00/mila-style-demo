@@ -8,12 +8,17 @@
   "title_en": "Men's work coat",
   "scheme": "/media/products/xalaty__model-997.jpg",
   "colors": [
-    "#ffffff",
-    "#0033ff",
-    "#0033cc",
-    "#009999"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff",
+        "#0033ff",
+        "#0033cc",
+        "#009999"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

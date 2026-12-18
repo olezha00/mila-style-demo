@@ -8,16 +8,21 @@
   "title_en": "Women's apron",
   "scheme": "/media/products/fartuki__model-1059.jpg",
   "colors": [
-    "#3366cc",
-    "#ffffff",
-    "#461bcf",
-    "#009999",
-    "#c8cdd0",
-    "#ffff00",
-    "#ff0000",
-    "#7be41a"
+    {
+      "group": "color",
+      "values": [
+        "#3366cc",
+        "#ffffff",
+        "#461bcf",
+        "#009999",
+        "#c8cdd0",
+        "#ffff00",
+        "#ff0000",
+        "#7be41a"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

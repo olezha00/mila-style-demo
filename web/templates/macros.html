@@ -26,7 +26,7 @@
 {%- endmacro %}
 
 {# Доп. класс рамки, если картинка — фото товара, а не схема #}
-{% macro photo_class(file) %}{% if file.startswith('photos/') %} full-photo{% endif %}{% endmacro %}
+{% macro photo_class(product) %}{% if product.variants %} full-photo{% endif %}{% endmacro %}
 
 {% macro color_dots(product, t) -%}
 {% if product.colors %}
@@ -40,7 +40,7 @@
 {% macro item(product, t, lang_url) -%}
 <a class="item" href="{{ lang_url(product.path) }}">
   {% set file = cover(product) %}
-  <span class="ph{{ photo_class(file) }}">{{ product_image(product, t, file=file) }}</span>
+  <span class="ph{{ photo_class(product) }}">{{ product_image(product, t, file=file) }}</span>
   <span class="info"><b>{{ t.name(product) }}</b><span>{{ t.title(product) }}</span>{{ color_dots(product, t) }}</span>
 </a>
 {%- endmacro %}
@@ -56,14 +56,14 @@
   Форма заявки. Без настроенного обработчика (config.FORM_ENDPOINT) заявка уходит письмом:
   site.js собирает текст и открывает почтовую программу, а без JS браузер сам отправит форму на mailto.
 #}
-{% macro inquiry_form(t, form_id, model="") -%}
+{% macro inquiry_form(t, form_id, model="", color="") -%}
 {% set endpoint = config.FORM_ENDPOINT %}
 <form class="inquiry" id="{{ form_id }}" method="post"
   {% if endpoint %}action="{{ endpoint }}"{% else %}action="mailto:{{ config.CONTACTS.email }}" enctype="text/plain" data-mailto="{{ config.CONTACTS.email }}" data-subject="{{ t.ui.mail_subject }}"{% endif %}
   data-need-contact="{{ t.ui.form_need_contact }}">
   {% if model %}
   <label>{{ t.ui.form_model }}<input name="model" value="{{ model }}" readonly maxlength="120"></label>
-  <input type="hidden" name="color" value="" data-label="{{ t.ui.fabric_color }}">
+  <input type="hidden" name="color" value="{{ color }}" data-label="{{ t.ui.fabric_color }}">
   {% endif %}
   <label>{{ t.ui.form_name }}<input name="name" autocomplete="organization" required maxlength="120"></label>
   <div class="pair">

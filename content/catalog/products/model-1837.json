@@ -8,10 +8,15 @@
   "title_en": "Thermal underwear set",
   "scheme": "/media/products/bele-natelnoe__model-1837.jpg",
   "colors": [
-    "#a6bfae",
-    "#d1dad6"
+    {
+      "group": "color",
+      "values": [
+        "#a6bfae",
+        "#d1dad6"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

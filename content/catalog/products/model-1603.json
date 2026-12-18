@@ -8,9 +8,14 @@
   "title_en": "Terry bathrobe",
   "scheme": "/media/products/xalaty__model-1603.jpg",
   "colors": [
-    "#ffffff"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

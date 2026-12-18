@@ -8,12 +8,17 @@
   "title_en": "Apron",
   "scheme": "/media/products/fartuki__model-1569.jpg",
   "colors": [
-    "#a67458",
-    "#ffe0c1",
-    "#7be41a",
-    "#a5f2db"
+    {
+      "group": "color",
+      "values": [
+        "#a67458",
+        "#ffe0c1",
+        "#7be41a",
+        "#a5f2db"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

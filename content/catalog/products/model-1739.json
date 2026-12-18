@@ -8,12 +8,17 @@
   "title_en": "Women's work coat",
   "scheme": "/media/products/xalaty__model-1739.jpg",
   "colors": [
-    "#ffffff",
-    "#ffe0c1",
-    "#33cc66",
-    "#a5f2db"
+    {
+      "group": "color",
+      "values": [
+        "#ffffff",
+        "#ffe0c1",
+        "#33cc66",
+        "#a5f2db"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

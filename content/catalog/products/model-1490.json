@@ -8,13 +8,18 @@
   "title_en": "Men's suit (jacket, trousers)",
   "scheme": "/media/products/odezhda-dlya-personala-i-medicinskaya__model-1490.jpg",
   "colors": [
-    "#a3d6c4",
-    "#c8cdd0",
-    "#bfdaed",
-    "#ffffff",
-    "#0033cc"
+    {
+      "group": "color",
+      "values": [
+        "#a3d6c4",
+        "#c8cdd0",
+        "#bfdaed",
+        "#ffffff",
+        "#0033cc"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

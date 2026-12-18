@@ -16,7 +16,7 @@
   {% for product in hero %}
   {% set n = loop.index %}
   {% set file = cover(product) %}
-  <section class="ph panel{{ m.photo_class(file) }}">
+  <section class="ph panel{{ m.photo_class(product) }}">
     {{ m.product_image(product, t, loading="eager", file=file) }}
     <div class="txt">
       <h2>{{ t.ui["hero%d_title" % n] }}</h2>

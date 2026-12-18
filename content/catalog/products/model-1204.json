@@ -8,15 +8,20 @@
   "title_en": "Men's insulated suit (jacket, trousers)",
   "scheme": "/media/products/kostyumy-uteplennye__model-1204.jpg",
   "colors": [
-    "#003399",
-    "#71717a",
-    "#000000",
-    "#006666",
-    "#ff0000",
-    "#ffff00",
-    "#009999"
+    {
+      "group": "color",
+      "values": [
+        "#003399",
+        "#71717a",
+        "#000000",
+        "#006666",
+        "#ff0000",
+        "#ffff00",
+        "#009999"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

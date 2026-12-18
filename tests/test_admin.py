@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from translate import TERMS, UI
+import catalog
+from translate import TERMS
 
 ROOT = Path(__file__).resolve().parent.parent
 ADMIN = ROOT / "web" / "admin"
@@ -41,20 +42,17 @@ def read(path):
 def test_product_fields_match_files():
     """CMS сохраняет только описанные поля: поле, которого нет в настройках, пропало бы при сохранении."""
     fields = collection("products")["fields"]
-    photo_fields = names(field(fields, "photos")["fields"])
-    spec_fields = names(field(fields, "specs")["fields"])
+    nested = {name: names(field(fields, name)["fields"]) for name in ("colors", "variants", "specs")}
     for path in (CONTENT / "catalog" / "products").glob("*.json"):
         record = read(path)
         assert set(record) == names(fields), path.name
-        assert all(set(photo) == photo_fields for photo in record["photos"]), path.name
-        assert all(set(spec) == spec_fields for spec in record["specs"]), path.name
+        for name, item_fields in nested.items():
+            assert all(set(item) == item_fields for item in record[name]), (path.name, name)
 
 
 def test_product_choices_match_dictionaries():
     """Варианты в выпадающих списках — ровно те, для которых на сайте есть подписи на трёх языках."""
     fields = collection("products")["fields"]
-    photo = field(fields, "photos")["fields"]
-    assert options(field(photo, "view")) == set(UI["ru"]["photo_views"]) - {"scheme"}
     assert options(field(field(fields, "specs")["fields"], "key")) == set(TERMS["spec_labels"]) - {"regulations"}
     assert options(field(fields, "protection")) == set(TERMS["protection"])
 
@@ -70,6 +68,7 @@ def test_texts_fields_match_file():
 
 @pytest.mark.parametrize("name, path", [
     ("categories", "catalog/categories.json"),
+    ("color_groups", "catalog/color-groups.json"),
     ("home", "home.json"),
     ("contacts", "contacts.json"),
     ("partners", "partners.json"),
@@ -82,6 +81,11 @@ def test_settings_fields_match_files(name, path):
     for top in entry["fields"]:
         if top["widget"] == "list" and "fields" in top:
             assert all(set(item) == names(top["fields"]) for item in data[top["name"]]), top["name"]
+
+
+def test_variant_photo_limit():
+    images = field(field(collection("products")["fields"], "variants")["fields"], "images")
+    assert images["multiple"] and images["max"] == catalog.MAX_IMAGES
 
 
 def test_media_paths_match_build():

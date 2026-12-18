@@ -8,12 +8,17 @@
   "title_en": "Women's insulated vest",
   "scheme": "/media/products/zhilety__model-1529a.jpg",
   "colors": [
-    "#c8cdd0",
-    "#003399",
-    "#660033",
-    "#663366"
+    {
+      "group": "color",
+      "values": [
+        "#c8cdd0",
+        "#003399",
+        "#660033",
+        "#663366"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

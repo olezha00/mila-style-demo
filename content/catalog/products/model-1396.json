@@ -8,91 +8,33 @@
   "title_en": "Insulated jacket",
   "scheme": "/media/products/kurtki-uteplennye__model-1396.jpg",
   "colors": [
-    "#006666",
-    "#ffff00",
-    "#ff9933",
-    "#ff0000"
+    {
+      "group": "main",
+      "values": [
+        "#006666"
+      ]
+    },
+    {
+      "group": "trim",
+      "values": [
+        "#ffff00",
+        "#ff9933",
+        "#ff0000"
+      ]
+    }
   ],
-  "photos": [
+  "variants": [
     {
-      "color": "#006666",
-      "view": "front",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/1-front.jpg"
-    },
-    {
-      "color": "#006666",
-      "view": "back",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/2-back.jpg"
-    },
-    {
-      "color": "#006666",
-      "view": "front-close",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/3-front-close.jpg"
-    },
-    {
-      "color": "#006666",
-      "view": "sleeve",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/006666/4-sleeve.jpg"
-    },
-    {
-      "color": "#ffff00",
-      "view": "front",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/1-front.jpg"
-    },
-    {
-      "color": "#ffff00",
-      "view": "back",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/2-back.jpg"
-    },
-    {
-      "color": "#ffff00",
-      "view": "front-close",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/3-front-close.jpg"
-    },
-    {
-      "color": "#ffff00",
-      "view": "sleeve",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ffff00/4-sleeve.jpg"
-    },
-    {
-      "color": "#ff9933",
-      "view": "front",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/1-front.jpg"
-    },
-    {
-      "color": "#ff9933",
-      "view": "back",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/2-back.jpg"
-    },
-    {
-      "color": "#ff9933",
-      "view": "front-close",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/3-front-close.jpg"
-    },
-    {
-      "color": "#ff9933",
-      "view": "sleeve",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff9933/4-sleeve.jpg"
-    },
-    {
-      "color": "#ff0000",
-      "view": "front",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/1-front.jpg"
-    },
-    {
-      "color": "#ff0000",
-      "view": "back",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/2-back.jpg"
-    },
-    {
-      "color": "#ff0000",
-      "view": "front-close",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/3-front-close.jpg"
-    },
-    {
-      "color": "#ff0000",
-      "view": "sleeve",
-      "image": "/media/photos/kurtki-uteplennye/model-1396/ff0000/4-sleeve.jpg"
+      "colors": [
+        "#006666",
+        "#ff9933"
+      ],
+      "images": [
+        "/media/photos/kurtki-uteplennye/model-1396/006666/1-front.jpg",
+        "/media/photos/kurtki-uteplennye/model-1396/006666/2-back.jpg",
+        "/media/photos/kurtki-uteplennye/model-1396/006666/3-front-close.jpg",
+        "/media/photos/kurtki-uteplennye/model-1396/006666/4-sleeve.jpg"
+      ]
     }
   ],
   "specs": [

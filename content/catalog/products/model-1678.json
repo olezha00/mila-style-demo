@@ -8,13 +8,18 @@
   "title_en": "Women's insulated vest",
   "scheme": "/media/products/zhilety__model-1678.jpg",
   "colors": [
-    "#660033",
-    "#c8cdd0",
-    "#003399",
-    "#663366",
-    "#000000"
+    {
+      "group": "color",
+      "values": [
+        "#660033",
+        "#c8cdd0",
+        "#003399",
+        "#663366",
+        "#000000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

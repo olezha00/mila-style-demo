@@ -2,7 +2,7 @@
 # Настройки админки сайта (Sveltia CMS): какие файлы из content/ редактируются и какими полями.
 # Документация: https://sveltiacms.app/docs
 #
-# Списки вариантов (ракурсы фото, характеристики, коды защиты) совпадают со словарями
+# Списки вариантов (характеристики, коды защиты) совпадают со словарями
 # web/i18n/ui.json и web/i18n/catalog_terms.json — это проверяет tests/test_admin.py.
 # Новый вариант сначала добавляют в словарь с переводами, потом сюда.
 
@@ -56,6 +56,7 @@ collections:
     identifier_field: slug
     slug: "{{fields.slug}}"
     summary: "{{title_ru}} {{number}}"
+    thumbnail: ["variants.*.images.*", "scheme"] # первое фото, а без фото — технический рисунок
     sortable_fields: [order, number, title_ru]
     view_groups:
       - {label: Категория, field: category}
@@ -87,33 +88,50 @@ collections:
       - {label: Название изделия (русский), name: title_ru, widget: string}
       - {label: Название изделия (белорусский), name: title_be, widget: string}
       - {label: Название изделия (английский), name: title_en, widget: string}
-      - label: Схема изделия
+      - label: Технический рисунок
         name: scheme
         widget: image
-        hint: "Показывается, если для цвета нет фото, и всегда последней в галерее."
-      - label: Цвета ткани
+        hint: "Показывается, если для выбранной комбинации цветов нет фото, и всегда последним в галерее."
+      - label: Цвета
         name: colors
         widget: list
         required: false
-        field: {label: Цвет, name: color, widget: color}
-      - label: Фото
-        name: photos
+        summary: "{{group}}: {{values}}"
+        hint: "Категории цветов (основная ткань, отделка…) и цвета в каждой. Покупатель выбирает по одному цвету в каждой категории."
+        fields:
+          - label: Категория цветов
+            name: group
+            widget: relation
+            collection: settings
+            file: color_groups
+            value_field: "groups.*.key"
+            search_fields: ["groups.*.name_ru"]
+            display_fields: ["groups.*.name_ru"]
+            hint: "Новую категорию добавьте в «Настройки сайта → Категории цветов»."
+          - label: Цвета
+            name: values
+            widget: list
+            min: 1
+            field: {label: Цвет, name: value, widget: color}
+      - label: Фото по комбинациям цветов
+        name: variants
         widget: list
         required: false
-        summary: "{{color}} — {{view}}"
-        hint: "Фото группируются по цвету и идут в этом порядке. Цвет должен быть в списке цветов выше."
+        summary: "{{colors}}"
+        hint: "Если для комбинации нет фото, на сайте показывается технический рисунок."
         fields:
-          - {label: Цвет, name: color, widget: color}
-          - label: Ракурс
-            name: view
-            widget: select
-            options:
-              - {label: "вид спереди", value: front}
-              - {label: "вид сзади", value: back}
-              - {label: "крупный план спереди", value: front-close}
-              - {label: "рукав", value: sleeve}
-              - {label: "детали", value: detail}
-          - {label: Фото, name: image, widget: image}
+          - label: Комбинация цветов
+            name: colors
+            widget: list
+            field: {label: Цвет, name: color, widget: color}
+            hint: "По одному цвету из каждой категории, в том же порядке, что и категории выше. Например: зелёный (основная ткань), оранжевый (отделка)."
+          - label: Фото
+            name: images
+            widget: image
+            multiple: true
+            min: 1
+            max: 10
+            hint: "До 10 фото. Первое фото показывается в каталоге."
       - label: Материалы и состав
         name: specs
         widget: list
@@ -252,6 +270,25 @@ collections:
                 name: slug
                 widget: string
                 pattern: ['^[a-z0-9]+(-+[a-z0-9]+)*$', "Только строчная латиница, цифры и дефис"]
+              - {label: Название (русский), name: name_ru, widget: string}
+              - {label: Название (белорусский), name: name_be, widget: string}
+              - {label: Название (английский), name: name_en, widget: string}
+
+      - name: color_groups
+        label: Категории цветов
+        file: content/catalog/color-groups.json
+        format: json
+        fields:
+          - label: Категории цветов
+            name: groups
+            widget: list
+            summary: "{{name_ru}}"
+            hint: "Например «Основная ткань», «Отделка». Ключ не меняйте, если категория уже выбрана у моделей."
+            fields:
+              - label: Ключ
+                name: key
+                widget: string
+                pattern: ['^[a-z0-9]+(-+[a-z0-9]+)*$', "Только строчная латиница, цифры и дефис, например trim"]
               - {label: Название (русский), name: name_ru, widget: string}
               - {label: Название (белорусский), name: name_be, widget: string}
               - {label: Название (английский), name: name_en, widget: string}

@@ -8,13 +8,18 @@
   "title_en": "Linen apron",
   "scheme": "/media/products/fartuki__model-1668.jpg",
   "colors": [
-    "#ffff00",
-    "#7be41a",
-    "#911b3c",
-    "#3366cc",
-    "#ffcc00"
+    {
+      "group": "color",
+      "values": [
+        "#ffff00",
+        "#7be41a",
+        "#911b3c",
+        "#3366cc",
+        "#ffcc00"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "fabric",

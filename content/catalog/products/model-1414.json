@@ -8,10 +8,15 @@
   "title_en": "Apron",
   "scheme": "/media/products/fartuki__model-1414.jpg",
   "colors": [
-    "#71717a",
-    "#ffffff"
+    {
+      "group": "color",
+      "values": [
+        "#71717a",
+        "#ffffff"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "material",

@@ -77,6 +77,18 @@ class Translator:
             return TERMS["model"][self.lang].format(n=number)
         return self.title(product)
 
+    def combination(self, product, colors):
+        """Подпись комбинации для фото: «Основная ткань: цвет 1 из 1, Отделка: цвет 2 из 3»."""
+        parts = []
+        for group, color in zip(product.color_groups, colors):
+            option = self.ui["color_option"].format(n=group.colors.index(color) + 1, total=len(group.colors))
+            parts.append(f"{group.names[self.lang]}: {option.lower()}")
+        return ", ".join(parts)
+
+    def color_choice(self, product, colors):
+        """Выбранные цвета для заявки: «Основная ткань: #006666; Отделка: #ff9933». Так же пишет site.js."""
+        return "; ".join(f"{group.names[self.lang]}: {color}" for group, color in zip(product.color_groups, colors))
+
     def spec_label(self, key):
         return TERMS["spec_labels"][key][self.lang]
 

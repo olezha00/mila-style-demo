@@ -8,15 +8,20 @@
   "title_en": "Men's insulated suit (jacket, bib overalls)",
   "scheme": "/media/products/kostyumy-uteplennye__model-1583.jpg",
   "colors": [
-    "#003399",
-    "#71717a",
-    "#000000",
-    "#006666",
-    "#ffff00",
-    "#ffcc00",
-    "#ff0000"
+    {
+      "group": "color",
+      "values": [
+        "#003399",
+        "#71717a",
+        "#000000",
+        "#006666",
+        "#ffff00",
+        "#ffcc00",
+        "#ff0000"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",

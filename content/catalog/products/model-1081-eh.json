@@ -8,13 +8,18 @@
   "title_en": "Anorak",
   "scheme": "/media/products/kurtki__model-1081-eh.jpg",
   "colors": [
-    "#000000",
-    "#c8cdcf",
-    "#003399",
-    "#660033",
-    "#663366"
+    {
+      "group": "color",
+      "values": [
+        "#000000",
+        "#c8cdcf",
+        "#003399",
+        "#660033",
+        "#663366"
+      ]
+    }
   ],
-  "photos": [],
+  "variants": [],
   "specs": [
     {
       "key": "outer",
