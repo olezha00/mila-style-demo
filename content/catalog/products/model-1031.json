@@ -1,0 +1,34 @@
+{
+  "slug": "model-1031",
+  "category": "fartuki",
+  "order": 70,
+  "number": "1031",
+  "title_ru": "Фартук нейлоновый",
+  "title_be": "Фартух нейлонавы",
+  "title_en": "Nylon apron",
+  "scheme": "/media/products/fartuki__model-1031.jpg",
+  "colors": [
+    "#74d2bf",
+    "#cc3300",
+    "#ffffff",
+    "#0099ff",
+    "#cc3366",
+    "#663399",
+    "#ffff00",
+    "#0033ff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 100%, плотность 100 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

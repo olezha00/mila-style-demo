@@ -1,0 +1,27 @@
+{
+  "slug": "model-996",
+  "category": "golovnye-ubory",
+  "order": 130,
+  "number": "996",
+  "title_ru": "Колпак",
+  "title_be": "Каўпак",
+  "title_en": "Hygiene cap",
+  "scheme": "/media/products/golovnye-ubory__model-996.jpg",
+  "colors": [
+    "#ffffff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

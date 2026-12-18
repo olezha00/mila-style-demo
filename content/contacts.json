@@ -1,0 +1,29 @@
+{
+  "email": "soligorsk.milastyle@gmail.com",
+  "phones": [
+    {
+      "tel": "+375174235830",
+      "display": "+375 (174) 23 58 30",
+      "role_ru": "руководитель",
+      "role_be": "кіраўнік",
+      "role_en": "director"
+    },
+    {
+      "tel": "+375174235832",
+      "display": "+375 (174) 23 58 32",
+      "role_ru": "заместитель руководителя",
+      "role_be": "намеснік кіраўніка",
+      "role_en": "deputy director"
+    },
+    {
+      "tel": "+375174235833",
+      "display": "+375 (174) 23 58 33",
+      "role_ru": "бухгалтерия",
+      "role_be": "бухгалтэрыя",
+      "role_en": "accounting"
+    }
+  ],
+  "fax": "+375 (174) 23 58 31",
+  "unp": "690293215",
+  "map_url": "https://www.openstreetmap.org/search?query=%D0%A1%D0%BE%D0%BB%D0%B8%D0%B3%D0%BE%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2027"
+}

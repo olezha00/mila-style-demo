@@ -1,0 +1,41 @@
+{
+  "slug": "model-1278",
+  "category": "zhilety",
+  "order": 20,
+  "number": "1278",
+  "title_ru": "Жилет женский утепленный",
+  "title_be": "Камізэлька жаночая ўцепленая",
+  "title_en": "Women's insulated vest",
+  "scheme": "/media/products/zhilety__model-1278.jpg",
+  "colors": [
+    "#0033cc",
+    "#c8cdd0",
+    "#009999"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 67%, вискоза 33%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

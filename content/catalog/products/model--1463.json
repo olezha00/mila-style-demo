@@ -1,0 +1,31 @@
+{
+  "slug": "model--1463",
+  "category": "golovnye-ubory",
+  "order": 50,
+  "number": "1463",
+  "title_ru": "Колпак женский",
+  "title_be": "Каўпак жаночы",
+  "title_en": "Women's cap",
+  "scheme": "/media/products/golovnye-ubory__model--1463.jpg",
+  "colors": [
+    "#ffffff",
+    "#bfdaed",
+    "#0033cc",
+    "#a3d6c4",
+    "#c8cdd0"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

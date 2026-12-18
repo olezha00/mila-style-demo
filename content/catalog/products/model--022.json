@@ -1,0 +1,33 @@
+{
+  "slug": "model--022",
+  "category": "rukavicy",
+  "order": 40,
+  "number": "022",
+  "title_ru": "Рукавицы двупалые утепленные",
+  "title_be": "Рукавіцы двухпальцавыя ўцепленыя",
+  "title_en": "Insulated two-finger mittens",
+  "scheme": "/media/products/rukavicy__model--022.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 71%, полиэфир 29%, плотность 375 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "хлопок 100%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "ЗМи"
+  ],
+  "logo_note": false
+}

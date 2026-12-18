@@ -1,0 +1,33 @@
+{
+  "slug": "model-1661",
+  "category": "fartuki",
+  "order": 90,
+  "number": "1661",
+  "title_ru": "Фартук смесовый",
+  "title_be": "Фартух з сумесевай тканіны",
+  "title_en": "Blended-fabric apron",
+  "scheme": "/media/products/fartuki__model-1661.jpg",
+  "colors": [
+    "#71717a",
+    "#000000",
+    "#006666",
+    "#3366cc",
+    "#c8cdd0",
+    "#ff0000",
+    "#911b3c"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

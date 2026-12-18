@@ -22,7 +22,7 @@
 
 {# file — путь внутри media/; по умолчанию схема товара #}
 {% macro product_image(product, t, loading="lazy", file=None) -%}
-<img src="{{ url('media/' ~ (file or product.image.removeprefix('images/'))) }}" alt="{% if product.number %}{{ t.name(product) }}, {% endif %}{{ t.title(product) }}" loading="{{ loading }}" decoding="async">
+<img src="{{ url('media/' ~ (file or product.image)) }}" alt="{% if product.number %}{{ t.name(product) }}, {% endif %}{{ t.title(product) }}" loading="{{ loading }}" decoding="async">
 {%- endmacro %}
 
 {# Доп. класс рамки, если картинка — фото товара, а не схема #}

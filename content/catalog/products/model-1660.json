@@ -1,0 +1,27 @@
+{
+  "slug": "model-1660",
+  "category": "fartuki",
+  "order": 130,
+  "number": "1660",
+  "title_ru": "Фартук джинсовый",
+  "title_be": "Фартух джынсавы",
+  "title_en": "Denim apron",
+  "scheme": "/media/products/fartuki__model-1660.jpg",
+  "colors": [
+    "#003399"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 81%, полиэфир 19%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

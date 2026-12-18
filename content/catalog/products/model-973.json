@@ -1,0 +1,31 @@
+{
+  "slug": "model-973",
+  "category": "fartuki",
+  "order": 20,
+  "number": "973",
+  "title_ru": "Фартук х/б",
+  "title_be": "Фартух баваўняны",
+  "title_en": "Cotton apron",
+  "scheme": "/media/products/fartuki__model-973.jpg",
+  "colors": [
+    "#ffffff",
+    "#000000",
+    "#003399",
+    "#009999",
+    "#ff0000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 100%, плотность 140 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

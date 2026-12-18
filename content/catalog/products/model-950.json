@@ -1,0 +1,43 @@
+{
+  "slug": "model-950",
+  "category": "kostyumy-uteplennye",
+  "order": 10,
+  "number": "950",
+  "title_ru": "Костюм мужской утепленный (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі ўцеплены (куртка, штаны)",
+  "title_en": "Men's insulated suit (jacket, trousers)",
+  "scheme": "/media/products/kostyumy-uteplennye__model-950.jpg",
+  "colors": [
+    "#003366",
+    "#71717a",
+    "#000000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "ватин полушерстяной, синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

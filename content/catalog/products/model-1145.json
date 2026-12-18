@@ -1,0 +1,37 @@
+{
+  "slug": "model-1145",
+  "category": "kurtki",
+  "order": 30,
+  "number": "1145",
+  "title_ru": "Куртка неутепленная",
+  "title_be": "Куртка няўцепленая",
+  "title_en": "Non-insulated jacket",
+  "scheme": "/media/products/kurtki__model-1145.jpg",
+  "colors": [
+    "#000000",
+    "#c8cdcf",
+    "#003399",
+    "#660033",
+    "#663366"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 100%, плотность 170 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

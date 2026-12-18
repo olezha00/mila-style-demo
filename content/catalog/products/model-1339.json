@@ -1,0 +1,48 @@
+{
+  "slug": "model-1339",
+  "category": "bryuki-uteplennye",
+  "order": 30,
+  "number": "1339",
+  "title_ru": "Брюки мужские утепленные",
+  "title_be": "Штаны мужчынскія ўцепленыя",
+  "title_en": "Men's insulated trousers",
+  "scheme": "/media/products/bryuki-uteplennye__model-1339.jpg",
+  "colors": [
+    "#006666",
+    "#3366cc"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 71%, полиэфир 29%, плотность 295 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "ватин полушерстяной 250 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

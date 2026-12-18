@@ -1,0 +1,116 @@
+{
+  "ru": {
+    "tagline": "Швейное производство в Солигорске",
+    "meta_description": "Мила-Стиль: пошив спецодежды, формы для персонала, медицинской одежды, постельного и столового белья и сувенирной продукции в Солигорске для предприятий и организаций.",
+    "promo": "Шьём партии для предприятий с вашим логотипом.",
+    "intro_title": "Швейное производство в Солигорске",
+    "intro_text": "Более 20 лет шьём спецодежду, одежду для персонала, постельное и столовое бельё. Разрабатываем модели под задачи заказчика и наносим логотипы вышивкой и печатью.",
+    "hero1_title": "Зима? Мы готовы",
+    "hero1_text": "Утеплённые куртки, костюмы и брюки.",
+    "hero2_title": "Форма для персонала",
+    "hero2_text": "Медицинская одежда и форма для сервиса.",
+    "catalog_lead": "Спецодежда, форма для персонала, бельё и сувенирная продукция. Любую модель сошьём в нужном цвете и из подходящей ткани.",
+    "color_note": "Возможен выбор другого цвета и материала.",
+    "branding_text": "Нанесём логотип вашей компании вышивкой или прямой печатью.",
+    "ws_page_lead": "Одеваем коллективы предприятий: шьём партии спецодежды и формы по каталогу или вашему техническому заданию, подбираем ткань и защитные свойства под условия работы, наносим фирменный логотип.",
+    "ws_steps": [
+      "Оставьте заявку: модели, количество и желаемые сроки.",
+      "Мы уточним детали, подберём ткани и рассчитаем стоимость.",
+      "Сошьём партию и согласуем передачу заказа."
+    ],
+    "about_title": "О компании",
+    "about_text": [
+      "Унитарное предприятие «Мила-Стиль» более 20 лет занимается производством высококачественной спецодежды.",
+      "Главная задача спецодежды — защищать работников от вредных воздействий на производстве. Мы стремимся создавать комфортную, практичную и современную одежду, поэтому разрабатываем и шьём рабочую одежду индивидуально для каждого клиента.",
+      "Кроме спецодежды, мы шьём комплекты постельного и столового белья, сувенирную продукцию и изделия из давальческого сырья. Наносим логотипы вышивкой и прямой печатью. Производство работает на современном оборудовании, с качественными тканями и материалами.",
+      "Продукция соответствует техническим регламентам ТР ТС 017/2011 и ТР ТС 019/2011, что подтверждено сертификатами и декларациями."
+    ],
+    "about_quote": "Мы ценим каждого клиента.",
+    "quality_title": "Качество",
+    "quality_text": [
+      "Качество выпускаемой продукции подтверждено необходимыми сертификатами и декларациями.",
+      "Изделия соответствуют техническим регламентам Таможенного союза ТР ТС 017/2011 «О безопасности продукции лёгкой промышленности» и ТР ТС 019/2011 «О безопасности средств индивидуальной защиты»."
+    ],
+    "partners_title": "Наши партнёры",
+    "partners_text": "Предприятия, с которыми мы работаем.",
+    "legal_name": "Производственное унитарное предприятие «Мила-Стиль»",
+    "address": "223710, Беларусь, Минская обл., г. Солигорск, ул. М. Горького, 27",
+    "fax_role": "приёмная"
+  },
+  "be": {
+    "tagline": "Швейная вытворчасць у Салігорску",
+    "meta_description": "Міла-Стыль: пашыў спецадзення, формы для персаналу, медыцынскага адзення, пасцельнай і сталовай бялізны і сувенірнай прадукцыі ў Салігорску для прадпрыемстваў і арганізацый.",
+    "promo": "Шыем партыі для прадпрыемстваў з вашым лагатыпам.",
+    "intro_title": "Швейная вытворчасць у Салігорску",
+    "intro_text": "Больш за 20 гадоў шыем спецадзенне, адзенне для персаналу, пасцельную і сталовую бялізну. Распрацоўваем мадэлі пад задачы заказчыка і наносім лагатыпы вышыўкай і друкам.",
+    "hero1_title": "Зіма? Мы гатовыя",
+    "hero1_text": "Уцепленыя курткі, касцюмы і штаны.",
+    "hero2_title": "Форма для персаналу",
+    "hero2_text": "Медыцынскае адзенне і форма для сэрвісу.",
+    "catalog_lead": "Спецадзенне, форма для персаналу, бялізна і сувенірная прадукцыя. Любую мадэль пашыем у патрэбным колеры і з адпаведнай тканіны.",
+    "color_note": "Магчымы выбар іншага колеру і матэрыялу.",
+    "branding_text": "Нанясём лагатып вашай кампаніі вышыўкай або прамым друкам.",
+    "ws_page_lead": "Апранаем калектывы прадпрыемстваў: шыем партыі спецадзення і формы па каталогу або вашым тэхнічным заданні, падбіраем тканіну і ахоўныя ўласцівасці пад умовы працы, наносім фірмовы лагатып.",
+    "ws_steps": [
+      "Пакіньце заяўку: мадэлі, колькасць і пажаданыя тэрміны.",
+      "Мы ўдакладнім дэталі, падбяром тканіны і разлічым кошт.",
+      "Пашыем партыю і ўзгоднім перадачу заказу."
+    ],
+    "about_title": "Пра кампанію",
+    "about_text": [
+      "Унітарнае прадпрыемства «Міла-Стыль» больш за 20 гадоў займаецца вытворчасцю высакаякаснага спецадзення.",
+      "Галоўная задача спецадзення — абараняць работнікаў ад шкодных уздзеянняў на вытворчасці. Мы імкнёмся ствараць зручнае, практычнае і сучаснае адзенне, таму распрацоўваем і шыем рабочае адзенне індывідуальна для кожнага кліента.",
+      "Акрамя спецадзення, мы шыем камплекты пасцельнай і сталовай бялізны, сувенірную прадукцыю і вырабы з давальніцкай сыравіны. Наносім лагатыпы вышыўкай і прамым друкам. Вытворчасць працуе на сучасным абсталяванні, з якаснымі тканінамі і матэрыяламі.",
+      "Прадукцыя адпавядае тэхнічным рэгламентам ТР ТС 017/2011 і ТР ТС 019/2011, што пацверджана сертыфікатамі і дэкларацыямі."
+    ],
+    "about_quote": "Мы цэнім кожнага кліента.",
+    "quality_title": "Якасць",
+    "quality_text": [
+      "Якасць прадукцыі пацверджана неабходнымі сертыфікатамі і дэкларацыямі.",
+      "Вырабы адпавядаюць тэхнічным рэгламентам Мытнага саюза ТР ТС 017/2011 «Аб бяспецы прадукцыі лёгкай прамысловасці» і ТР ТС 019/2011 «Аб бяспецы сродкаў індывідуальнай абароны»."
+    ],
+    "partners_title": "Нашы партнёры",
+    "partners_text": "Прадпрыемствы, з якімі мы працуем.",
+    "legal_name": "Вытворчае унітарнае прадпрыемства «Міла-Стыль»",
+    "address": "223710, Беларусь, Мінская вобл., г. Салігорск, вул. М. Горкага, 27",
+    "fax_role": "прыёмная"
+  },
+  "en": {
+    "tagline": "Garment factory in Soligorsk, Belarus",
+    "meta_description": "Mila-Style makes workwear, staff uniforms, medical clothing, bed and table linen and souvenir textiles in Soligorsk, Belarus, for companies and organisations.",
+    "promo": "We sew batches for companies, with your logo.",
+    "intro_title": "Garment factory in Soligorsk",
+    "intro_text": "For more than 20 years we have been making workwear, staff uniforms, bed and table linen. We develop models for each client’s needs and apply logos by embroidery and printing.",
+    "hero1_title": "Winter? We’re ready",
+    "hero1_text": "Insulated jackets, suits and trousers.",
+    "hero2_title": "Staff uniforms",
+    "hero2_text": "Medical wear and service uniforms.",
+    "catalog_lead": "Workwear, staff uniforms, linen and souvenir textiles. We can make any model in the colour and fabric you need.",
+    "color_note": "Other colours and materials are available.",
+    "branding_text": "We can add your company logo by embroidery or direct printing.",
+    "ws_page_lead": "We dress whole teams: batches of workwear and uniforms from our catalog or to your specification, with fabric and protective properties chosen for the job and your company logo applied.",
+    "ws_steps": [
+      "Send a request with the models, quantities and preferred dates.",
+      "We clarify the details, choose fabrics and prepare a price.",
+      "We sew the batch and arrange delivery of the order."
+    ],
+    "about_title": "About us",
+    "about_text": [
+      "Mila-Style has been making high-quality workwear for more than 20 years.",
+      "The main purpose of workwear is to protect people from hazards at work. We aim to make clothing that is comfortable, practical and modern, so we design and sew workwear individually for each client.",
+      "Besides workwear, we make bed and table linen sets, souvenir textiles and products from customer-supplied materials. We apply logos by embroidery and direct printing. Our production runs on modern equipment with quality fabrics and materials.",
+      "Our products comply with technical regulations TR CU 017/2011 and TR CU 019/2011, confirmed by certificates and declarations."
+    ],
+    "about_quote": "We value every client.",
+    "quality_title": "Quality",
+    "quality_text": [
+      "The quality of our products is confirmed by the required certificates and declarations.",
+      "Our products comply with the Customs Union technical regulations TR CU 017/2011 “On the safety of light industry products” and TR CU 019/2011 “On the safety of personal protective equipment”."
+    ],
+    "partners_title": "Our partners",
+    "partners_text": "Companies we work with.",
+    "legal_name": "Production Unitary Enterprise Mila-Style",
+    "address": "27 M. Gorkogo St., Soligorsk, Minsk Region, 223710, Belarus",
+    "fax_role": "reception"
+  }
+}

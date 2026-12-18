@@ -4,16 +4,43 @@ import re
 from pathlib import Path
 
 I18N = Path(__file__).parent / "i18n"
+# Тексты страниц, которые правятся в админке. Остальные надписи интерфейса — в i18n/ui.json.
+TEXTS_FILE = Path(__file__).parent.parent / "content" / "texts.json"
 
 
-def load_json(name):
-    return json.loads((I18N / name).read_text(encoding="utf-8"))
+def load_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-UI = load_json("ui.json")
+# Тексты из админки могут быть строкой или списком строк (абзацы, шаги).
+LIST_TEXTS = {"ws_steps", "about_text", "quality_text"}
+
+
+def check_texts(texts, ui):
+    """Тексты из админки: те же ключи на каждом языке, без пересечения с надписями интерфейса."""
+    keys = set(texts["ru"])
+    for lang in ui:
+        if set(texts.get(lang, {})) != keys:
+            raise ValueError(f"{TEXTS_FILE}: на языке «{lang}» другой набор текстов, чем на русском")
+        if keys & set(ui[lang]):
+            raise ValueError(f"{TEXTS_FILE}: ключи {sorted(keys & set(ui[lang]))} уже есть в ui.json")
+        for key, value in texts[lang].items():
+            is_list = isinstance(value, list) and all(isinstance(item, str) for item in value)
+            if not (is_list if key in LIST_TEXTS else isinstance(value, str)):
+                raise ValueError(f"{TEXTS_FILE}: неверный тип значения «{key}» ({lang})")
+
+
+def load_ui():
+    """Надписи интерфейса вместе с текстами страниц: {язык: {ключ: текст}}."""
+    ui, texts = load_json(I18N / "ui.json"), load_json(TEXTS_FILE)
+    check_texts(texts, ui)
+    return {lang: {**labels, **texts[lang]} for lang, labels in ui.items()}
+
+
+UI = load_ui()
 # Буквы в артикулах моделей («2002-2К», «1081-Э») для английской версии.
 ARTICLE_LETTERS = str.maketrans({"А": "A", "К": "K", "С": "S", "Р": "R", "Э": "E"})
-TERMS = load_json("catalog_terms.json")
+TERMS = load_json(I18N / "catalog_terms.json")
 
 
 def plural_index(lang, n):
@@ -39,13 +66,10 @@ class Translator:
         return f"{n} {self.ui['models_forms'][plural_index(self.lang, n)]}"
 
     def category(self, category):
-        return TERMS["categories"][category.slug][self.lang]
+        return category.names[self.lang]
 
     def title(self, product):
-        if self.lang == "ru":
-            key = product.title_key
-            return key[:1].upper() + key[1:]
-        return TERMS["titles"][product.title_key][self.lang]
+        return product.titles[self.lang]
 
     def name(self, product):
         if product.number:
@@ -56,9 +80,13 @@ class Translator:
     def spec_label(self, key):
         return TERMS["spec_labels"][key][self.lang]
 
-    def spec_value(self, value):
+    def spec_value(self, spec):
+        """Значение характеристики: перевод, заданный в админке, а без него — замена терминов по словарю."""
         if self.lang == "ru":
-            return value
+            return spec.value
+        if self.lang in spec.translations:
+            return spec.translations[self.lang]
+        value = spec.value
         for pattern, replacement in self._terms:
             value = pattern.sub(replacement, value)
         if self.lang == "en":

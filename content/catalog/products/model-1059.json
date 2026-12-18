@@ -1,0 +1,34 @@
+{
+  "slug": "model-1059",
+  "category": "fartuki",
+  "order": 60,
+  "number": "1059",
+  "title_ru": "Фартук женский",
+  "title_be": "Фартух жаночы",
+  "title_en": "Women's apron",
+  "scheme": "/media/products/fartuki__model-1059.jpg",
+  "colors": [
+    "#3366cc",
+    "#ffffff",
+    "#461bcf",
+    "#009999",
+    "#c8cdd0",
+    "#ffff00",
+    "#ff0000",
+    "#7be41a"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

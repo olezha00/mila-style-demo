@@ -1,0 +1,28 @@
+{
+  "slug": "model-016",
+  "category": "rukavicy",
+  "order": 50,
+  "number": "016",
+  "title_ru": "Рукавицы брезентовые с крагами",
+  "title_be": "Рукавіцы брызентавыя з крагамі",
+  "title_en": "Canvas gauntlet mittens",
+  "scheme": "/media/products/rukavicy__model-016.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "лен 100%, плотность 495 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Ми",
+    "Мп"
+  ],
+  "logo_note": false
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "model-1572",
+  "category": "golovnye-ubory",
+  "order": 110,
+  "number": "1572",
+  "title_ru": "Пилотка",
+  "title_be": "Пілотка",
+  "title_en": "Garrison cap",
+  "scheme": "/media/products/golovnye-ubory__model-1572.jpg",
+  "colors": [
+    "#ffffff",
+    "#bfdaed",
+    "#0033cc",
+    "#a3d6c4",
+    "#c8cdd0"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "model-1668",
+  "category": "fartuki",
+  "order": 100,
+  "number": "1668",
+  "title_ru": "Фартук льняной",
+  "title_be": "Фартух льняны",
+  "title_en": "Linen apron",
+  "scheme": "/media/products/fartuki__model-1668.jpg",
+  "colors": [
+    "#ffff00",
+    "#7be41a",
+    "#911b3c",
+    "#3366cc",
+    "#ffcc00"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "лен 100%",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

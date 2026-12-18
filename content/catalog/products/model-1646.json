@@ -1,0 +1,31 @@
+{
+  "slug": "model-1646",
+  "category": "odezhda-dlya-personala-i-medicinskaya",
+  "order": 250,
+  "number": "1646",
+  "title_ru": "Костюм мужской (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі (куртка, штаны)",
+  "title_en": "Men's suit (jacket, trousers)",
+  "scheme": "/media/products/odezhda-dlya-personala-i-medicinskaya__model-1646.jpg",
+  "colors": [
+    "#0033cc",
+    "#a3d6c4",
+    "#c8cdd0",
+    "#ff0000",
+    "#ffffff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

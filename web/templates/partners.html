@@ -9,6 +9,6 @@
   <p>{{ t.ui.partners_text }}</p>
 </div>
 <ul class="logos">
-  {% for file in logos %}<li><img src="{{ url('media/site/' ~ file) }}" alt="{{ t.ui.partner_alt }}" loading="lazy" decoding="async"></li>{% endfor %}
+  {% for file in logos %}<li><img src="{{ url('media/' ~ file) }}" alt="{{ t.ui.partner_alt }}" loading="lazy" decoding="async"></li>{% endfor %}
 </ul>
 {% endblock %}

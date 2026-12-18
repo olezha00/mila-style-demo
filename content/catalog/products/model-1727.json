@@ -1,0 +1,45 @@
+{
+  "slug": "model-1727",
+  "category": "zhilety",
+  "order": 80,
+  "number": "1727",
+  "title_ru": "Жилет сигнальный утепленный",
+  "title_be": "Камізэлька сігнальная ўцепленая",
+  "title_en": "Insulated high-visibility vest",
+  "scheme": "/media/products/zhilety__model-1727.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Со"
+  ],
+  "logo_note": false
+}

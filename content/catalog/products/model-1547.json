@@ -1,0 +1,31 @@
+{
+  "slug": "model-1547",
+  "category": "golovnye-ubory",
+  "order": 120,
+  "number": "1547",
+  "title_ru": "Бандана",
+  "title_be": "Бандана",
+  "title_en": "Bandana",
+  "scheme": "/media/products/golovnye-ubory__model-1547.jpg",
+  "colors": [
+    "#c8cdd0",
+    "#0033cc",
+    "#ffffff",
+    "#bfdaed",
+    "#a3d6c4"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

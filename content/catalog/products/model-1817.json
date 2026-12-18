@@ -1,0 +1,32 @@
+{
+  "slug": "model-1817",
+  "category": "kostyumy-uteplennye",
+  "order": 60,
+  "number": "1817",
+  "title_ru": "Костюм мужской утепленный (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі ўцеплены (куртка, штаны)",
+  "title_en": "Men's insulated suit (jacket, trousers)",
+  "scheme": "/media/products/kostyumy-uteplennye__model-1817.jpg",
+  "colors": [
+    "#71717a",
+    "#006666",
+    "#911b3c"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 71%, полиэфир 29%, плотность 375 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тр",
+    "Тит"
+  ],
+  "logo_note": false
+}

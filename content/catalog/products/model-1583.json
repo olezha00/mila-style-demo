@@ -1,0 +1,53 @@
+{
+  "slug": "model-1583",
+  "category": "kostyumy-uteplennye",
+  "order": 40,
+  "number": "1583",
+  "title_ru": "Костюм мужской утепленный (куртка, полукомбинезон)",
+  "title_be": "Касцюм мужчынскі ўцеплены (куртка, паўкамбінезон)",
+  "title_en": "Men's insulated suit (jacket, bib overalls)",
+  "scheme": "/media/products/kostyumy-uteplennye__model-1583.jpg",
+  "colors": [
+    "#003399",
+    "#71717a",
+    "#000000",
+    "#006666",
+    "#ffff00",
+    "#ffcc00",
+    "#ff0000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "Тн"
+  ],
+  "logo_note": false
+}

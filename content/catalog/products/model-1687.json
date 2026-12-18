@@ -1,0 +1,40 @@
+{
+  "slug": "model-1687",
+  "category": "kostyumy-rabochie",
+  "order": 350,
+  "number": "1687",
+  "title_ru": "Костюм мужской (куртка, брюки)",
+  "title_be": "Касцюм мужчынскі (куртка, штаны)",
+  "title_en": "Men's suit (jacket, trousers)",
+  "scheme": "/media/products/kostyumy-rabochie__model-1687.jpg",
+  "colors": [
+    "#006666",
+    "#3366cc",
+    "#911b3c",
+    "#71717a",
+    "#003399",
+    "#000000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "trims",
+      "value": "лента светоотражающая",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "ЗМи"
+  ],
+  "logo_note": false
+}

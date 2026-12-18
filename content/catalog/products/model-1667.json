@@ -1,0 +1,31 @@
+{
+  "slug": "model-1667",
+  "category": "xalaty",
+  "order": 110,
+  "number": "1667",
+  "title_ru": "Халат женский",
+  "title_be": "Халат жаночы",
+  "title_en": "Women's work coat",
+  "scheme": "/media/products/xalaty__model-1667.jpg",
+  "colors": [
+    "#ffffff",
+    "#a3d6c4",
+    "#c8cdd0",
+    "#bfdaed",
+    "#0033cc"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 65%, вискоза 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

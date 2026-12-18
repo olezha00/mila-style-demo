@@ -1,0 +1,37 @@
+{
+  "slug": "model-1470",
+  "category": "zhilety",
+  "order": 10,
+  "number": "1470",
+  "title_ru": "Жилет утепленный",
+  "title_be": "Камізэлька ўцепленая",
+  "title_en": "Insulated vest",
+  "scheme": "/media/products/zhilety__model-1470.jpg",
+  "colors": [],
+  "photos": [],
+  "specs": [
+    {
+      "key": "outer",
+      "value": "хлопок 50%, полиэфир 50%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "lining",
+      "value": "полиэфир 100%",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "insulation",
+      "value": "синтепон",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

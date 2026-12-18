@@ -1,0 +1,61 @@
+{
+  "slug": "model-1573",
+  "category": "odezhda-dlya-personala-i-medicinskaya",
+  "order": 160,
+  "number": "1573",
+  "title_ru": "Костюм женский (куртка, брюки)",
+  "title_be": "Касцюм жаночы (куртка, штаны)",
+  "title_en": "Women's suit (jacket, trousers)",
+  "scheme": "/media/products/odezhda-dlya-personala-i-medicinskaya__model-1573.jpg",
+  "colors": [
+    "#a3d6c4",
+    "#c8cdd0",
+    "#bfdaed",
+    "#ffffff",
+    "#0033cc",
+    "#ffe0c1",
+    "#a5f2db",
+    "#33cc66"
+  ],
+  "photos": [
+    {
+      "color": "#ffffff",
+      "view": "front",
+      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1573/ffffff/1-front.jpg"
+    },
+    {
+      "color": "#ffffff",
+      "view": "back",
+      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1573/ffffff/2-back.jpg"
+    },
+    {
+      "color": "#ffffff",
+      "view": "front-close",
+      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1573/ffffff/3-front-close.jpg"
+    },
+    {
+      "color": "#ffffff",
+      "view": "detail",
+      "image": "/media/photos/odezhda-dlya-personala-i-medicinskaya/model-1573/ffffff/4-detail.jpg"
+    }
+  ],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 65%, полиэфир 35%, плотность 176 г/м²",
+      "value_be": "",
+      "value_en": ""
+    },
+    {
+      "key": "fabric",
+      "value": "хлопок 53%, полиэфир 44%, спандекс 3%, плотность 160 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

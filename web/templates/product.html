@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
 {% block title %}{{ t.name(product) }}{% if product.number %}, {{ t.title(product) }}{% endif %}{% endblock %}
-{% block description %}{{ t.title(product) }}. {% for s in product.specs[:1] %}{{ t.spec_label(s.key) }}: {{ t.spec_value(s.value) }}. {% endfor %}{{ t.ui.color_note }}{% endblock %}
+{% block description %}{{ t.title(product) }}. {% for s in product.specs[:1] %}{{ t.spec_label(s.key) }}: {{ t.spec_value(s) }}. {% endfor %}{{ t.ui.color_note }}{% endblock %}
 {% block content %}
 {{ m.crumbs(t, lang_url, [(t.ui.nav_catalog, 'catalog/'), (t.category(category), category.path), (t.name(product), None)]) }}
 <div class="pd">
@@ -67,7 +67,7 @@
       <details open>
         <summary>{{ t.ui.materials }}</summary>
         <dl>
-          {% for s in product.specs %}<div><dt>{{ t.spec_label(s.key) }}</dt><dd>{{ t.spec_value(s.value) }}</dd></div>{% endfor %}
+          {% for s in product.specs %}<div><dt>{{ t.spec_label(s.key) }}</dt><dd>{{ t.spec_value(s) }}</dd></div>{% endfor %}
           {% if product.regulations %}<div><dt>{{ t.spec_label("regulations") }}</dt><dd>{% for r in product.regulations %}{{ t.regulation(r) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
         </dl>
       </details>

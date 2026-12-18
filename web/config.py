@@ -1,7 +1,14 @@
 """Настройки сайта. Значения можно переопределить переменными окружения при сборке."""
+import json
 import os
 import re
+from pathlib import Path
 from urllib.parse import urlparse
+
+CONTENT = Path(__file__).resolve().parent.parent / "content"
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+PHONE = re.compile(r"\+\d{7,15}")
+MAP_URL = re.compile(r"https://[\w.-]+/[\w./?&=%+-]*")
 
 # Полный адрес сайта без завершающего слеша: нужен для canonical, hreflang и sitemap.
 SITE_URL = os.environ.get("SITE_URL", "https://olezha00.github.io/mila-style-demo").rstrip("/")
@@ -25,29 +32,21 @@ LANGS = ["ru", "be", "en"]
 LANG_LABELS = {"ru": "RU", "be": "BY", "en": "EN"}
 DEFAULT_LANG = "ru"
 
-CONTACTS = {
-    "email": "soligorsk.milastyle@gmail.com",
-    "phones": [  # порядок совпадает с phone_roles в ui.json
-        {"tel": "+375174235830", "display": "+375 (174) 23 58 30"},
-        {"tel": "+375174235832", "display": "+375 (174) 23 58 32"},
-        {"tel": "+375174235833", "display": "+375 (174) 23 58 33"},
-    ],
-    "fax": "+375 (174) 23 58 31",
-    "unp": "690293215",
-    "map_url": "https://www.openstreetmap.org/search?query=%D0%A1%D0%BE%D0%BB%D0%B8%D0%B3%D0%BE%D1%80%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE%2C%2027",
-}
 
-# Витрина на главной: (категория, модель).
-HERO = [("kurtki-uteplennye", "model-1396"), ("odezhda-dlya-personala-i-medicinskaya", "model-1573")]
-WHOLESALE_IMAGE = ("kostyumy-rabochie", "model-1740")
-FEATURED = [
-    ("kurtki-uteplennye", "model-1396"),
-    ("kostyumy-rabochie", "model-1740"),
-    ("xalaty", "model-1269"),
-    ("odezhda-dlya-personala-i-medicinskaya", "model-1781"),
-    ("zhilety", "model-1462-a"),
-    ("fartuki", "model-1249"),
-    ("kostyumy-uteplennye", "model-1582"),
-    ("golovnye-ubory", "model-1547"),
-]
+def load_contacts(path=CONTENT / "contacts.json"):
+    """Контакты из content/contacts.json (правятся в админке). Значения попадают в ссылки
+    tel:, mailto: и на карту, поэтому формат проверяем строго."""
+    contacts = json.loads(path.read_text(encoding="utf-8"))
+    checks = [("email", contacts["email"], EMAIL), ("map_url", contacts["map_url"], MAP_URL)]
+    checks += [("phones: tel", phone["tel"], PHONE) for phone in contacts["phones"]]
+    for name, value, pattern in checks:
+        if not isinstance(value, str) or not pattern.fullmatch(value):
+            raise ValueError(f"{path}: неверное значение поля «{name}»: {value!r}")
+    if not contacts["phones"]:
+        raise ValueError(f"{path}: нужен хотя бы один телефон")
+    return contacts
+
+
+CONTACTS = load_contacts()
+
 SIMILAR_COUNT = 4

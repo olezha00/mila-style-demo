@@ -1,0 +1,34 @@
+{
+  "slug": "model-1043",
+  "category": "kostyumy-rabochie",
+  "order": 30,
+  "number": "1043",
+  "title_ru": "Костюм мужской (куртка, полукомбинезон)",
+  "title_be": "Касцюм мужчынскі (куртка, паўкамбінезон)",
+  "title_en": "Men's suit (jacket, bib overalls)",
+  "scheme": "/media/products/kostyumy-rabochie__model-1043.jpg",
+  "colors": [
+    "#3366cc",
+    "#911b3c",
+    "#006666",
+    "#71717a",
+    "#003399",
+    "#000000"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "хлопок 51%, полиэфир 49%, плотность 210 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 019/2011"
+  ],
+  "protection": [
+    "ЗМи"
+  ],
+  "logo_note": false
+}

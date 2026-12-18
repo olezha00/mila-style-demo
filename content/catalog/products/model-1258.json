@@ -1,0 +1,34 @@
+{
+  "slug": "model-1258",
+  "category": "fartuki",
+  "order": 50,
+  "number": "1258",
+  "title_ru": "Фартук нейлоновый",
+  "title_be": "Фартух нейлонавы",
+  "title_en": "Nylon apron",
+  "scheme": "/media/products/fartuki__model-1258.jpg",
+  "colors": [
+    "#cc3300",
+    "#74d2bf",
+    "#ffffff",
+    "#0099ff",
+    "#cc3366",
+    "#663399",
+    "#ffff00",
+    "#0033ff"
+  ],
+  "photos": [],
+  "specs": [
+    {
+      "key": "fabric",
+      "value": "полиэфир 100%, плотность 100 г/м²",
+      "value_be": "",
+      "value_en": ""
+    }
+  ],
+  "regulations": [
+    "ТР ТС 017/2011"
+  ],
+  "protection": [],
+  "logo_note": false
+}

@@ -11,7 +11,7 @@
       <div><dt>{{ t.ui.legal_name_label }}</dt><dd>{{ t.ui.legal_name }}</dd></div>
       <div><dt>{{ t.ui.address_label }}</dt><dd>{{ t.ui.address }}<br><a href="{{ config.CONTACTS.map_url }}" rel="noopener noreferrer" target="_blank">{{ t.ui.open_map }}</a></dd></div>
       <div><dt>{{ t.ui.phones_label }}</dt><dd>
-        {% for phone in config.CONTACTS.phones %}<a href="tel:{{ phone.tel }}">{{ phone.display }}</a> — {{ t.ui.phone_roles[loop.index0] }}<br>{% endfor %}
+        {% for phone in config.CONTACTS.phones %}<a href="tel:{{ phone.tel }}">{{ phone.display }}</a> — {{ phone["role_" ~ lang] }}<br>{% endfor %}
       </dd></div>
       <div><dt>{{ t.ui.fax_label }}</dt><dd>{{ config.CONTACTS.fax }} — {{ t.ui.fax_role }}</dd></div>
       <div><dt>{{ t.ui.email_label }}</dt><dd><a href="mailto:{{ config.CONTACTS.email }}">{{ config.CONTACTS.email }}</a></dd></div>
