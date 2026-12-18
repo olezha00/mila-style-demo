@@ -112,3 +112,10 @@ def test_admin_page_is_safe():
     assert "script-src 'self' https://unpkg.com/@sveltia/ https://unpkg.com/@shikijs/ https://unpkg.com/@sindresorhus/ https://unpkg.com/immutable@5.2.1/;" in csp
     assert "object-src 'none'" in csp and "base-uri 'none'" in csp
     assert '<meta name="robots" content="noindex">' in html
+
+
+def test_color_combination_is_checked_by_script():
+    """CMS хранит список цветов по элементам и с required считала бы поле пустым (ошибка при каждом выборе),
+    поэтому полноту комбинации проверяет checks.js, а не флаг required."""
+    combination = field(field(collection("products")["fields"], "variants")["fields"], "colors")
+    assert combination["widget"] == "color_combination" and combination["required"] is False
