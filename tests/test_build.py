@@ -138,6 +138,14 @@ def test_product_colors_by_group(site):
     assert 'name="color" value="Основная ткань: #006666; Отделка: #ff9933"' in html
 
 
+def test_card_shows_main_fabric_colors(site):
+    """В карточке каталога — цвета первой категории: у модели 1396 одна зелёная ткань, без цветов отделки."""
+    html = (site.out / "ru" / "catalog" / "kurtki-uteplennye" / "index.html").read_text(encoding="utf-8")
+    card = html[html.index('kurtki-uteplennye/model-1396/"'):]
+    card = card[:card.index("</a>")]
+    assert card.count("<i class=") == 1 and "c-006666" in card
+
+
 def test_product_gallery_by_combination(site):
     """Галерея на комбинацию с фото: 4 фото в порядке из админки и технический рисунок последним.
     Для трёх других комбинаций — галерея с техническим рисунком."""

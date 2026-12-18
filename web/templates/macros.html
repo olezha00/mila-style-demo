@@ -28,11 +28,13 @@
 {# Доп. класс рамки, если картинка — фото товара, а не схема #}
 {% macro photo_class(product) %}{% if product.variants %} full-photo{% endif %}{% endmacro %}
 
+{# Цвета первой категории (обычно основная ткань): цвета отделки в карточке не показываем #}
 {% macro color_dots(product, t) -%}
-{% if product.colors %}
-<span class="dots" aria-label="{{ t.ui.colors_label.format(n=product.colors | length) }}">
-{% for c in product.colors[:5] %}<i class="{{ color_class(c) }}"></i>{% endfor %}
-{% if product.colors | length > 5 %}<small>+{{ product.colors | length - 5 }}</small>{% endif %}
+{% if product.color_groups %}
+{% set colors = product.color_groups[0].colors %}
+<span class="dots" aria-label="{{ t.ui.colors_label.format(n=colors | length) }}">
+{% for c in colors[:5] %}<i class="{{ color_class(c) }}"></i>{% endfor %}
+{% if colors | length > 5 %}<small>+{{ colors | length - 5 }}</small>{% endif %}
 </span>
 {% endif %}
 {%- endmacro %}
